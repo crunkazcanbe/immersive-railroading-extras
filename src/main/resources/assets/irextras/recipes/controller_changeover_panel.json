@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CLC",
+  "RPR",
+  "IFI"
+ ],
+ "key": {
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "L": {
+   "item": "minecraft:lever"
+  },
+  "R": {
+   "item": "minecraft:repeater"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  }
+ },
+ "result": {
+  "item": "irextras:controller_changeover_panel"
+ }
+}

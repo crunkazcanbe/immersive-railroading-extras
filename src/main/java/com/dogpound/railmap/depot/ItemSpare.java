@@ -53,7 +53,7 @@ public class ItemSpare extends Item {
 
     public static Spare of(ItemStack s) { Spare[] p = Spare.values(); return p[Math.min(p.length - 1, Math.max(0, s.getMetadata()))]; }
     /** a serviceable spare of this kind (a used core waiting for remanufacture is not) */
-    public static boolean is(ItemStack s, Spare p) { return !s.isEmpty() && s.getItem() instanceof ItemSpare && s.getMetadata() == p.ordinal() && !isCore(s); }
+    public static boolean is(ItemStack s, Spare p) { return !s.isEmpty() && s.getItem() instanceof ItemSpare && s.getMetadata() == p.ordinal() && !isCore(s) && !(s.hasTagCompound() && s.getTagCompound().getBoolean("wdmg")); }   // a card a megger destroyed (batch 7 F #76) is not serviceable
     /** a used component taken off in the depot (her 48-next list #24): NBT "core" = its condition % */
     public static boolean isCore(ItemStack s) { return !s.isEmpty() && s.getItem() instanceof ItemSpare && s.hasTagCompound() && s.getTagCompound().hasKey("core"); }
 
@@ -92,6 +92,12 @@ public class ItemSpare extends Item {
         if (isCore(s)) t.add(String.format(java.util.Locale.ROOT, "§6Core: %.0f%% condition §8- strip it at a Remanufacturing Bench%s", s.getTagCompound().getFloat("core"),
                 s.getTagCompound().getString("from").isEmpty() ? "" : " · off " + s.getTagCompound().getString("from")));
         if (s.hasTagCompound() && s.getTagCompound().hasKey("grade")) t.add("§bRemanufactured, grade " + s.getTagCompound().getString("grade") + " §8(as good as new in service)");
+        if (s.hasTagCompound() && s.getTagCompound().hasKey("wtest")) t.add((s.getTagCompound().getString("wtest").startsWith("PASS") ? "§a" : "§c") + "Wiring test: " + s.getTagCompound().getString("wtest"));   // batch 7 F #76
+        if (s.hasTagCompound() && s.getTagCompound().getBoolean("wdmg")) t.add("§cDamaged by a 1000 V insulation test");
+        if (s.hasTagCompound() && s.getTagCompound().hasKey("wash")) t.add(String.format(java.util.Locale.ROOT, "§bWashed: %.0f %% clean%s", s.getTagCompound().getFloat("wash") * 100, s.getTagCompound().getBoolean("wet") ? " §e(wet - not dried)" : ""));   // batch 7 F #77
+        if (s.hasTagCompound() && s.getTagCompound().hasKey("p7cert"))   // batch 7 D test benches (power7.TestBench)
+            t.add("§a✔ Test certificate: §7" + s.getTagCompound().getString("p7cert") + " §8(" + s.getTagCompound().getString("p7certAt") + ")");
+        if (s.hasTagCompound() && s.getTagCompound().hasKey("e9rec")) t.add("§8Built at the motor works: " + s.getTagCompound().getString("e9rec"));   // batch 9 #9
         if (s.hasTagCompound() && s.getTagCompound().hasKey("serial"))
             t.add(String.format(java.util.Locale.ROOT, "§8Serial %s · %.1f km run", s.getTagCompound().getString("serial"), s.getTagCompound().getDouble("km")));
     }

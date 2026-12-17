@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RCR",
+  "MFM",
+  "HPH"
+ ],
+ "key": {
+  "R": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "H": {
+   "item": "irextras:part",
+   "data": 4
+  },
+  "P": {
+   "item": "minecraft:piston"
+  }
+ },
+ "result": {
+  "item": "irextras:cold_galv_line"
+ }
+}

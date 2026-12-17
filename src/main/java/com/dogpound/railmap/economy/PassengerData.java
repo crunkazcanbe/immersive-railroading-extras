@@ -364,7 +364,7 @@ public final class PassengerData extends WorldSavedData {
                 long d = e.getKey();
                 double want = pass == 0 ? ((double[]) e.getValue())[0] : (Double) e.getValue();
                 long via = stops.contains(d) ? d : changeFor(rd, line, st, d);
-                if (via == Long.MIN_VALUE || want < 0.01) continue;
+                if (via == Long.MIN_VALUE || via == st || want < 0.01) continue;   // R4: via == here = their connection leaves from here
                 double take = Math.min(want, free);
                 if (take < want) left += want - take;
                 if (take <= 0) continue;
@@ -398,6 +398,7 @@ public final class PassengerData extends WorldSavedData {
         s.evadersDay += boarded * evade;
         s.leftDay += left;
         s.revenueDay += fareSum;
+        a.fares += fareSum;
         s.clean = Math.max(0, s.clean - boarded * 0.03);
         if (left > 0) { s.reasons[5] += left * 0.05; s.complaintsDay += left * 0.05; }
         if (op != null && fareSum > 0) CompanyData.get(w).credit(w, op, Company.Kind.FARES, fareSum, "Fares at " + s.name + " (" + Math.round(boarded) + " aboard)");
@@ -418,6 +419,9 @@ public final class PassengerData extends WorldSavedData {
 
     /** a station on this train's line where the trip to d can change onto another line (not here) */
     private static long changeFor(RailwayData rd, RailwayData.Line line, long here, long d) {
+        // R4: a line from HERE already goes there - wait for it (they used to be sent to the other end of this line and
+        // back for ever, filling every seat with non-paying "changers" so nobody new could board)
+        for (RailwayData.Line m : rd.lines().values()) if (m != line && m.stations.contains(d) && m.stations.contains(here)) return here;
         for (RailwayData.Line m : rd.lines().values()) {
             if (m == line || !m.stations.contains(d)) continue;
             for (long t : line.stations) if (t != here && m.stations.contains(t)) return t;

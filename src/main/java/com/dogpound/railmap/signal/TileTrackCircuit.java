@@ -230,7 +230,9 @@ public class TileTrackCircuit extends TileEntity implements ITickable, com.dogpo
     }
 
     /** Registered tile type for the detector variant. */
-    public static class Circuit extends TileTrackCircuit implements com.dogpound.railmap.wire.IWiredGear {
+    @net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+    public static class Circuit extends TileTrackCircuit implements com.dogpound.railmap.wire.IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
         public Circuit() { super(false); }
     }
 }

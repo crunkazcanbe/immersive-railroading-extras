@@ -1,0 +1,217 @@
+@chapter progression | Progression Order | irextras:jaw_crusher | 20
+What to build first, and what to build last. Every machine is crafted from Industrial Parts, and the later machines make those parts far cheaper. So each tier pays for the next one.
+
+The tiers below follow the real recipes. You do not have to follow them exactly, but if you do, you will never be stuck waiting on a part you cannot make.
+
+@entry progression_overview | The Big Picture | irextras:jaw_crusher
+There are eight tiers:
+
+- **Tier 0**: hand tools and hand-crafted parts. See [[prog_t0]].
+- **Tier 1**: power. Intake, cables, transformer, breaker, 12 V UPS. See [[prog_t1]].
+- **Tier 2**: first machines. Sawmill, crusher, wire drawer, welding cell. See [[prog_t2]].
+- **Tier 3**: the ore chain. Crush, wash, float, smelt: up to 8 ingots per ore. See [[prog_t3]].
+- **Tier 4**: steel. Coke oven, blast furnace, BOF, ladle furnace, caster, strip mill. See [[prog_t4]].
+- **Tier 5**: rail making. Rail mill, sleeper plants, turnout shop. See [[prog_t5]].
+- **Tier 6**: rolling-stock works. Foundry, forge, wheelsets, bogies, bodies, engines, final assembly. See [[prog_t6]].
+- **Tier 7**: trains, logistics and the endgame plants. See [[prog_t7]].
+
+@tip Almost every machine is built for 480 V 3-phase. Build one good 480 V supply early and grow it. See [[pw_ladder]].
+
+@entry prog_t0 | Tier 0: Hands and Parts | irextras:part@0
+Everything here is made in a crafting table.
+
+@item irextras:screwdriver irextras:signal_wrench irextras:multimeter
+
+**First**: Reinforced Steel Plates (iron, obsidian, an iron block). Then Machine Frames, Steel Shafts, Ball Bearings, Springs and Rubber Seals. See [[start_parts]].
+
+**Then** the electrical parts: Copper Windings (gold and redstone for now), Insulators, Control Circuits. With those you can make a Motor Core, a Gearbox and a Hydraulic Cylinder.
+
+**Tools**: the screwdriver first (a shaft, an iron ingot, yellow dye). The Signal Wrench is cheap too. The Multimeter needs a Display Screen, two Meter Movements and a Battery Cell, so build it once you have gold to spare.
+
+@warn Hand-made Copper Windings cost 4 gold ingots for 2. Do not hand-make many. The Wire Drawing Machine in tier 2 makes 4 from one copper ingot.
+
+@entry prog_t1 | Tier 1: Power | irextras:grid_intake
+No machine runs without power. Build this before your first machine.
+
+@item irextras:grid_intake irextras:grid_cable irextras:grid_transformer irextras:grid_breaker irextras:grid_earthing irextras:grid_ups
+
+**Grid Intake**: takes Forge Energy from any mod's cables or generators. Its output is medium voltage (`13.8 kV` out of the box).
+
+**Feeder Cable**: leather and Copper Windings, 8 a craft.
+
+**Power Transformer**: steps `13.8 kV` down to the `480 V` your machines want. Needs a Transformer Core, Windings, Insulators and a Cooling Fan.
+
+**Circuit Breaker**: protects a cable run. Needs two Relay Contactors and Springs.
+
+**12 V Battery Charger / UPS**: makes the `12 V DC` for control wiring, and keeps it up when the mains fails.
+
+@page
+**Electric Motor** (`irextras:grid_motor`): factory plants that turn a shaft (crushers, mills, saws) take their drive from this motor on their Drive Coupling.
+
+@item irextras:grid_motor irextras:grid_battery irextras:grid_diesel
+
+Battery Storage holds energy for when the intake runs dry. A Diesel Generator gives you power far from anything else.
+
+Read [[pw_ladder]] for the voltage levels and [[pw_wiring_tutorial]] for a full worked example. [[pw_inlet_ports]] shows where the cable goes on each machine.
+
+@entry prog_t2 | Tier 2: First Machines | irextras:sawmill
+These are cheap, and each one makes something the next tier needs.
+
+@item irextras:machine_casing irextras:drive_coupling irextras:item_input_hatch irextras:item_output_hatch irextras:water_inlet irextras:power_inlet
+
+Factory plants are built from **Machine Casings** with hatches in the right places. See [[factory_building]].
+
+@item irextras:sawmill irextras:wire_drawer irextras:welding_cell irextras:rolling_mill irextras:assembly_line irextras:crate_packer
+
+- [[m_factory_sawmill|Sawmill]]: 1 log to 6 planks and 2 sawdust.
+- [[m_factory_wire_drawer|Wire Drawing Machine]]: copper to Copper Windings (4 an ingot), iron to Instrument Wire. Build this early.
+- [[m_factory_welding_cell|Robotic Welding Cell]]: steel to plates, frames and shafts. Needs a `480 V` Power Inlet.
+- [[m_factory_rolling_mill|Rolling Mill]]: 1 steel ingot to 1 plate. On its RAIL pass, steel to rail sections.
+- [[m_factory_assembly_line|Assembly Line]]: casings, motors, cables, hatches, insulators, transformer cores, breakers, spares.
+- [[m_factory_crate_packer|Crate Packer]]: packs a stack into one Shipping Crate.
+
+@page
+**Utilities**
+
+@item irextras:borehole_pump irextras:water_tower irextras:windmill irextras:oil_press irextras:refinery
+
+- [[m_factory_borehole_pump|Borehole Pump]] and [[m_factory_water_tower|Water Tower]]: water for washing, flotation and cooling.
+- [[m_factory_windmill|Grain Windmill]]: grain to flour, no electricity.
+- [[m_factory_oil_press|Oil Press]] then [[m_factory_refinery|Refinery]]: seeds to plant oil to diesel, for gensets and diesel locos.
+
+The simple **industries** (Quarry, Logging Camp, Farm, Coal Mine, Iron Mine) come from a **Construction Site Office**: trains bring the materials and it builds the industry. See [[m_industry_quarry]], [[m_industry_logging_camp]], [[m_industry_coal_mine]].
+
+@item irextras:construction_site
+
+@entry prog_t3 | Tier 3: The Ore Chain | irextras:jaw_crusher
+Raw ore smelted in a furnace gives 1 ingot. This chain gives up to 8.
+
+@item irextras:jaw_crusher irextras:washing_plant irextras:flotation irextras:smelter
+
+**1. [[m_factory_jaw_crusher|Jaw Crusher]]**: 1 ore (any mod's) to 2 crushed ore.
+
+**2. [[m_factory_washing_plant|Washing Plant]]**: 1 crushed to 2 washed ore. 250 mB of water each.
+
+**3. [[m_factory_flotation|Flotation Cells]]**: 2 washed to 3 concentrate. 500 mB of water a batch.
+
+**4. [[m_factory_smelter|Induction Smelter]]**: melts it at 1,450 °C. Crushed or washed ore gives 1 ingot a piece. 3 concentrate give 4 ingots.
+
+@table Stop after | Ingots per ore
+@table Crusher | 2
+@table Washing | 4
+@table Flotation | 8
+
+@tip You can stop at any stage and smelt. Start with just the crusher and smelter, and add the washing plant and flotation cells when you have water.
+
+@page
+The smelter can also hold the melt for pipes instead of casting ingots. Molten iron piped from it is the hot metal the [[m_bof|Basic Oxygen Furnace]] wants.
+
+Water comes from a [[m_factory_borehole_pump|Borehole Pump]] through pipes and a Water Inlet on the plant.
+
+@item irextras:pipe irextras:gate_valve irextras:water_inlet irextras:fluid_output_hatch
+
+@entry prog_t4 | Tier 4: Steel | irextras:blast_furnace
+Steel ingots (`ingotSteel`) are what the late machines eat. There are three ways to make them, from simple to real steelworks.
+
+**Simple steel**
+
+@item irextras:coke_oven irextras:blast_furnace irextras:arc_furnace irextras:electrolyser
+
+- [[m_factory_coke_oven|Coke Oven Battery]]: coal to coke, creosote to the fluid hatch.
+- [[m_factory_blast_furnace|Blast Furnace]]: 1 iron + 1 coke = 1 steel.
+- [[m_factory_arc_furnace|Electric Arc Furnace]]: iron + coke to steel, faster. Plugs into `13.8 kV`. Burns graphite electrodes.
+- [[m_factory_electrolyser|Electrolysis Plant]]: water to hydrogen and oxygen. Needs `750 V DC`.
+
+@page
+**The real steelworks** (batch 8)
+
+@item irextras:bof irextras:ladle_crane irextras:ladle_furnace irextras:continuous_caster irextras:hot_strip_mill irextras:cold_galv_line
+
+1. [[m_bof|Basic Oxygen Furnace]]: scrap and molten iron, blown with oxygen.
+2. [[m_ladle_crane|220 t Ladle Crane]]: carries the ladle between stations.
+3. [[m_ladle_furnace|Ladle Furnace]]: brings the steel to grade and temperature.
+4. [[m_continuous_caster|Continuous Caster]]: slabs or billets.
+5. [[m_hot_strip_mill|Hot Strip Mill]]: slabs to coils, or sheared into Reinforced Steel Plates.
+6. [[m_cold_galv_line|Cold Rolling + Galvanizing Line]]: finished sheet.
+
+@warn The BOF, cold line and forge run on 4.16 kV; the ladle furnace, strip mill and arc furnace on 13.8 kV. Medium-voltage plant can explode on a fault.
+
+@entry prog_t5 | Tier 5: Rail Making | irextras:rail_mill
+Now build the railway out of your own steel. Immersive Railroading track takes our rails (`irRail`) and sleepers (`irTie`).
+
+@item irextras:rail_mill irextras:sleeper_plant irextras:tie_plant irextras:turnout_shop
+
+- [[m_rail_mill|Rail Rolling Mill]]: caster billets to certified flat-bottom rail.
+- [[m_sleeper_plant|Concrete Sleeper Plant]]: prestressed concrete sleepers.
+- [[m_factory_tie_plant|Sleeper Treatment Plant]]: planks and creosote (from the coke oven) to creosoted timber sleepers.
+- [[m_turnout_shop|Turnout Shop]]: frogs, switch blades and whole turnouts.
+
+The simpler path: the [[m_factory_rolling_mill|Rolling Mill]] RAIL pass makes rail sections from steel ingots, and the [[m_factory_assembly_line|Assembly Line]] makes rail clips, point machines, signals and catenary masts.
+
+@entry prog_t6 | Tier 6: Rolling-Stock Works | irextras:wheelset_shop
+Build your own trains, from casting to test track.
+
+**Parts shops**
+
+@item irextras:foundry irextras:forge_press irextras:cnc_center irextras:sheet_metal_shop
+
+- [[m_foundry|Railway Foundry]]: brake blocks, knuckles, wheel castings.
+- [[m_forge_press|Forge Shop]]: axles, crankshafts, gear blanks.
+- [[m_cnc_center|CNC Turn-Mill Center]] and [[m_sheet_metal_shop|Sheet Metal Shop]].
+
+@page
+**Running gear**
+
+@item irextras:wheelset_shop irextras:bogie_frame_shop irextras:bogie_assembly irextras:wheel_lathe
+
+1. [[m_wheelset_shop|Wheelset Shop]]: wheel castings + forged axles to certified wheelsets.
+2. [[m_bogie_frame_shop|Bogie Frame Shop]]: steel plate to a welded, measured H-frame.
+3. [[m_bogie_assembly|Bogie Assembly Line]]: frame + wheelsets + springs, load tested.
+4. [[m_wheel_lathe|Underfloor Wheel Lathe]]: re-profiles worn wheels in the depot.
+
+**Bodies and power**
+
+@item irextras:boiler_shop irextras:carbody_hall irextras:engine_works irextras:motor_works irextras:paint_booth irextras:curing_oven
+
+- [[m_boiler_shop|Boiler Shop]] (steam) and [[m_carbody_hall|Carbody Welding Hall]].
+- [[m_engine_works|Diesel Engine Works]] and [[m_motor_works|Traction Motor Works]].
+- [[m_paint_booth|Paint Booth]] and [[m_curing_oven|Paint Curing Oven]].
+
+@page
+**Final assembly**
+
+@item irextras:loco_workshop irextras:final_assembly_hall irextras:static_test_bay irextras:reman_bench
+
+1. [[m_loco_workshop|Locomotive Design + Rebuild Workshop]].
+2. [[m_final_assembly_hall|Final Assembly Hall]]: body onto bogies, then piping, wiring and fit-out.
+3. [[m_static_test_bay|Static Test Bay]]: brake, insulation, doors, lighting, HVAC tests.
+4. [[m_reman_bench|Remanufacturing Bench]]: rebuilds used parts.
+
+See [[rw_overview]] for the whole works.
+
+@entry prog_t7 | Tier 7: Trains, Logistics, Endgame | irextras:car_dumper
+**Loading and unloading trains**
+
+@item irextras:bulk_loader irextras:unloader irextras:overhead_loader irextras:car_dumper irextras:tank_loader irextras:tank_unloader
+
+[[m_factory_bulk_loader|Bulk Loading Station]], [[m_factory_unloader|Rail Unloading Pit]], [[m_factory_overhead_loader|Overhead Loading Silo]], [[m_factory_car_dumper|Rotary Car Dumper]], [[m_factory_tank_loader|Tank Car Loading Arm]] and [[m_factory_tank_unloader|Tank Car Unloading Station]]. Depots: [[m_train_wash|Train Wash Plant]] and [[m_washout_plant|Washout Plant]]. See [[ft_overview]].
+
+@page
+**Endgame plants**
+
+@item irextras:cement_kiln irextras:glass_float_line irextras:chem_reactor irextras:paper_mill irextras:plastic_moulding irextras:textile_mill
+
+Process plants: [[m_cement_kiln|Cement Kiln]], [[m_glass_float_line|Glass Float Line]], [[m_chem_reactor|Chemical Reactor]], [[m_paper_mill|Paper Mill]], [[m_plastic_moulding|Plastics Moulding]], [[m_textile_mill|Textile Mill]], [[m_dye_vat|Dye Vat]].
+
+@item irextras:fab_cleanroom irextras:wafer_prober irextras:cell_electrode_line irextras:formation_rack irextras:h2_compressor irextras:appliance_electronics
+
+High tech: [[m_fab_cleanroom|Semiconductor Fab]], [[m_wafer_prober|Wafer Prober]], [[m_cell_electrode_line|Battery Cell Factory]], [[m_formation_rack|Formation Rack]], [[m_h2_compressor|Hydrogen Compressor]], [[m_appliance_electronics|Appliance Electronics]].
+
+@page
+**Furniture and goods**
+
+@item irextras:pf_sawmill irextras:pf_lathe_cnc irextras:pf_finish_line irextras:pf_upholstery irextras:pf_glass_shop irextras:furniture_assembly_line
+
+[[m_pf_sawmill|Panel Saw Line]], [[m_pf_lathe_cnc|Wood Lathe + CNC]], [[m_pf_finish_line|Finishing Line]], [[m_pf_upholstery|Upholstery]], [[m_pf_glass_shop|Glass Shop]], [[m_furniture_assembly_line|Furniture Assembly]], plus [[m_stone_fab_shop|Stone Fabrication]], [[m_porcelain_works|Porcelain Works]], [[m_bottling_line|Bottling Line]] and [[m_grain_dryer|Grain Dryer]].
+
+@tip The bigger the plant, the bigger its fault. Read [[faults_overview]] before you run medium-voltage plant.

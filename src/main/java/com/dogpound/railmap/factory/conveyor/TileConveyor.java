@@ -35,7 +35,9 @@ import java.util.Map;
  * own controls (START / STOP / SPEED / E-STOP / RESET) for Control Buttons, gauges and the computer: lay Instrument Wire
  * beside a belt and a terminal box pops up on its side and takes that colour.
  */
-public class TileConveyor extends TileEntity implements ITickable, com.dogpound.railmap.wire.IWiredMachine {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileConveyor extends TileEntity implements ITickable, com.dogpound.railmap.wire.IWiredMachine, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     public static final int CAPACITY = 4;
     public static final float GAP = 1f / CAPACITY;
     public static final double SURFACE = 5.05 / 16;           // belt top, in blocks
@@ -256,6 +258,11 @@ public class TileConveyor extends TileEntity implements ITickable, com.dogpound.
     }
 
     private ItemStack handOver(ItemStack s) {
+        return world.getTileEntity(pos.up()) instanceof TileBeltTunnel tn ? tn.route(this, s) : forward(s);
+    }
+
+    /** off the delivery end: onto the next belt, into the hatch / inventory there, or spilled off an open end */
+    ItemStack forward(ItemStack s) {
         EnumFacing f = facing();
         BlockPos next = BlockConveyor.target(world, pos, f);
         TileEntity t = world.getTileEntity(next);

@@ -18,9 +18,11 @@ import java.util.List;
  * channels. Plain redstone drives one channel (or is driven by one); bundled cables drive or are driven
  * by a run of 16 channels.
  */
-@net.minecraftforge.fml.common.Optional.Interface(iface = "mrtjp.projectred.api.IBundledTile", modid = "projectred-core")
+@net.minecraftforge.fml.common.Optional.InterfaceList({@net.minecraftforge.fml.common.Optional.Interface(iface = "mrtjp.projectred.api.IBundledTile", modid = "projectred-core"),
+        @net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")})
 public class TileChannelIO extends TileEntity implements ITickable, ISettingsHolder, mrtjp.projectred.api.IBundledTile,
-        com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+        com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- 12 V terminal + working LEDs (requested feature): the cabinet runs on 12 V DC; the module LEDs show the real
     // channels: IN = the channels it reads into, OUT = the outputs it drives, BUS 1 = any of its channels on, BUS 2 =
     // bundled cable bus connected, PSU = 12 V in.

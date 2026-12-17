@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/master_console",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-0.25, -2.25, 0], "scale": [0.3, 0.3, 0.3]}}
+}

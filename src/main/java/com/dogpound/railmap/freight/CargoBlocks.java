@@ -18,7 +18,7 @@ public final class CargoBlocks {
                 new DepotBlock("reefer_plug", TileReeferPlug::new, new double[]{2, 0, 3, 14, 16, 13},
                         "Reefer Plug Post: four reefer container sockets + a trackside shore supply for reefer wagons",
                         "Containers go in the RACK; socket keys ON. CAR SUPPLY feeds the wagon standing within 8 blocks. SETPOINT + APPLY, PTI, FUEL, ACK. Mains + 12 V"),
-                new DepotBlock("washout_plant", TileWashoutPlant::new, new double[]{0, 0, 0, 16, 16, 16},
+                new com.dogpound.railmap.big.BlockBigUnit("washout_plant", net.minecraft.block.material.Material.IRON, TileWashoutPlant::new, new double[]{0, 0, 0, 16, 16, 16}, false,
                         "Wagon + Container Washout Plant: RINSE, DETERGENT or STEAM (certifies food-grade after hazardous loads)",
                         "Stop a wagon beside it or fill the BOX BAY, pick PROGRAM, WASH. Water main / bucket, slime-ball detergent, coal for the boiler, DRAIN the effluent. Mains + 12 V"),
                 new DepotBlock("axle_weighbridge", TileAxleWeighbridge::new, new double[]{1, 0, 4, 15, 16, 14},

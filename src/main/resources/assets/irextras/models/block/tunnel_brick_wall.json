@@ -80,12 +80,12 @@
 "__comment": "plinth course",
 "from": [
 0,
-0,
-5.6
+-1,
+5
 ],
 "to": [
 16,
-0.6,
+0,
 6
 ],
 "faces": {

@@ -136,7 +136,7 @@ public final class IndustryLink {
         GridData.Net n = null;
         for (EnumFacing f : EnumFacing.values()) {
             BlockPos q = at.offset(f);
-            if (!w.isBlockLoaded(q) || !(w.getTileEntity(q) instanceof TileGrid)) continue;
+            if (!w.isBlockLoaded(q) || d.node(q) == null) continue;               // a plain cable counts (no tile entity)
             n = d.netAt(q, f.getOpposite());
             if (n != null) break;
         }

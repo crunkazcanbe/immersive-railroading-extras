@@ -1,0 +1,1238 @@
+{
+ "title": "test_track_controller",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 5.98,
+   "title": "TEST TRACK",
+   "controls": [
+    {
+     "id": "r_acc",
+     "t": "lamp",
+     "u": 28.5,
+     "v": 23.6,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "ACCEL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 28.5,
+     "v": 23.04,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACCEL"
+    },
+    {
+     "id": "r_top",
+     "t": "lamp",
+     "u": 25.5,
+     "v": 23.6,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "TOP",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 25.5,
+     "v": 23.04,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TOP"
+    },
+    {
+     "id": "r_ride",
+     "t": "lamp",
+     "u": 22.5,
+     "v": 23.6,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "RIDE",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 22.5,
+     "v": 23.04,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RIDE"
+    },
+    {
+     "id": "r_brk",
+     "t": "lamp",
+     "u": 19.5,
+     "v": 23.6,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "BRAKE",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.5,
+     "v": 23.04,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BRAKE"
+    },
+    {
+     "id": "d_kmh",
+     "t": "digits",
+     "u": 11.8,
+     "v": 25.2,
+     "w": 7.6,
+     "h": 2.0,
+     "col": "ff8040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.8,
+     "v": 23.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KM/H"
+    },
+    {
+     "id": "d_lim",
+     "t": "digits",
+     "u": 5.75,
+     "v": 25.6,
+     "w": 2.8379999999999996,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.75,
+     "v": 24.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIMIT"
+    },
+    {
+     "id": "d_dist",
+     "t": "digits",
+     "u": 2.45,
+     "v": 25.6,
+     "w": 2.8379999999999996,
+     "h": 0.6,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.45,
+     "v": 24.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "METRES"
+    },
+    {
+     "id": "d_wz",
+     "t": "digits",
+     "u": 5.75,
+     "v": 23.8,
+     "w": 2.8379999999999996,
+     "h": 0.6,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.75,
+     "v": 23.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RIDE WZ"
+    },
+    {
+     "id": "d_acc",
+     "t": "digits",
+     "u": 2.45,
+     "v": 23.8,
+     "w": 2.8379999999999996,
+     "h": 0.6,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.45,
+     "v": 23.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACC M/S2"
+    },
+    {
+     "id": "line",
+     "t": "digits",
+     "u": 8.4,
+     "v": 21.8,
+     "w": 15.4,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_kmh",
+     "t": "gauge",
+     "u": 29.0,
+     "v": 16.8,
+     "w": 1.9,
+     "h": 1.9,
+     "col": "f2f0e6",
+     "label": "KM/H",
+     "max": 200
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 29.0,
+     "v": 15.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KM/H"
+    },
+    {
+     "id": "g_thr",
+     "t": "gauge",
+     "u": 25.0,
+     "v": 16.8,
+     "w": 1.9,
+     "h": 1.9,
+     "col": "f2f0e6",
+     "label": "THROTTLE %",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 25.0,
+     "v": 15.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "THROTTLE %"
+    },
+    {
+     "id": "g_brk",
+     "t": "gauge",
+     "u": 21.0,
+     "v": 16.8,
+     "w": 1.9,
+     "h": 1.9,
+     "col": "f2f0e6",
+     "label": "BRAKE %",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 21.0,
+     "v": 15.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BRAKE %"
+    },
+    {
+     "id": "g_wz",
+     "t": "gauge",
+     "u": 17.0,
+     "v": 16.8,
+     "w": 1.9,
+     "h": 1.9,
+     "col": "f2f0e6",
+     "label": "WZ X20",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 17.0,
+     "v": 15.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WZ X20"
+    },
+    {
+     "id": "d_job",
+     "t": "digits",
+     "u": 11.0,
+     "v": 19.0,
+     "w": 5.848,
+     "h": 0.6,
+     "col": "e8e8e8",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.0,
+     "v": 18.35,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "JOB"
+    },
+    {
+     "id": "d_cert",
+     "t": "digits",
+     "u": 4.2,
+     "v": 19.0,
+     "w": 5.848,
+     "h": 0.6,
+     "col": "30e060",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.2,
+     "v": 18.35,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CERTIFICATE"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 13.72,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.72,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 12.36,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "30e060",
+     "label": "SUPPLY"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.36,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SUPPLY"
+    },
+    {
+     "id": "bound",
+     "t": "lamp",
+     "u": 11.0,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "8ad4ff",
+     "label": "BOUND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.0,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BOUND"
+    },
+    {
+     "id": "loco",
+     "t": "lamp",
+     "u": 9.64,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "8ad4ff",
+     "label": "LOCO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.64,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOCO"
+    },
+    {
+     "id": "job",
+     "t": "lamp",
+     "u": 8.28,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "8ad4ff",
+     "label": "JOB"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.28,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "JOB"
+    },
+    {
+     "id": "run",
+     "t": "lamp",
+     "u": 6.92,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "ffb020",
+     "label": "RUN",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.92,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUN"
+    },
+    {
+     "id": "autol",
+     "t": "lamp",
+     "u": 5.56,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "ffb020",
+     "label": "AUTO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.56,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AUTO"
+    },
+    {
+     "id": "cert",
+     "t": "lamp",
+     "u": 4.2,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "30e060",
+     "label": "CERT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.2,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CERT"
+    },
+    {
+     "id": "lostl",
+     "t": "lamp",
+     "u": 2.84,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "ff2020",
+     "label": "LOST",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.84,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOST"
+    },
+    {
+     "id": "esd",
+     "t": "lamp",
+     "u": 1.48,
+     "v": 17.2,
+     "w": 0.36,
+     "h": 0.36,
+     "col": "ff2020",
+     "label": "ESD",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.48,
+     "v": 16.67,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ESD"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.9,
+     "v": 15.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACCEL"
+    },
+    {
+     "id": "p_acc",
+     "t": "lamp",
+     "u": 13.65,
+     "v": 14.2,
+     "w": 0.34,
+     "h": 0.34,
+     "col": "30e060",
+     "label": "PASS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.65,
+     "v": 13.68,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PASS"
+    },
+    {
+     "id": "f_acc",
+     "t": "lamp",
+     "u": 12.15,
+     "v": 14.2,
+     "w": 0.34,
+     "h": 0.34,
+     "col": "ff2020",
+     "label": "FAIL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.15,
+     "v": 13.68,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FAIL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.5,
+     "v": 15.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TOP SPD"
+    },
+    {
+     "id": "p_top",
+     "t": "lamp",
+     "u": 10.25,
+     "v": 14.2,
+     "w": 0.34,
+     "h": 0.34,
+     "col": "30e060",
+     "label": "PASS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.25,
+     "v": 13.68,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PASS"
+    },
+    {
+     "id": "f_top",
+     "t": "lamp",
+     "u": 8.75,
+     "v": 14.2,
+     "w": 0.34,
+     "h": 0.34,
+     "col": "ff2020",
+     "label": "FAIL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.75,
+     "v": 13.68,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FAIL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.1,
+     "v": 15.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RIDE"
+    },
+    {
+     "id": "p_ride",
+     "t": "lamp",
+     "u": 6.85,
+     "v": 14.2,
+     "w": 0.34,
+     "h": 0.34,
+     "col": "30e060",
+     "label": "PASS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.85,
+     "v": 13.68,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PASS"
+    },
+    {
+     "id": "f_ride",
+     "t": "lamp",
+     "u": 5.35,
+     "v": 14.2,
+     "w": 0.34,
+     "h": 0.34,
+     "col": "ff2020",
+     "label": "FAIL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.35,
+     "v": 13.68,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FAIL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.7,
+     "v": 15.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BRAKE"
+    },
+    {
+     "id": "p_brk",
+     "t": "lamp",
+     "u": 3.45,
+     "v": 14.2,
+     "w": 0.34,
+     "h": 0.34,
+     "col": "30e060",
+     "label": "PASS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.45,
+     "v": 13.68,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PASS"
+    },
+    {
+     "id": "f_brk",
+     "t": "lamp",
+     "u": 1.95,
+     "v": 14.2,
+     "w": 0.34,
+     "h": 0.34,
+     "col": "ff2020",
+     "label": "FAIL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.95,
+     "v": 13.68,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FAIL"
+    }
+   ]
+  },
+  {
+   "side": "up",
+   "face": 6.2,
+   "title": "TEST DESK TOP",
+   "controls": [
+    {
+     "id": "k_test",
+     "t": "key",
+     "u": 30.06,
+     "v": 4.4,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "c0a040",
+     "label": "TEST",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 30.06,
+     "v": 3.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "s_vlim",
+     "t": "selector",
+     "u": 27.38,
+     "v": 4.4,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "202020",
+     "label": "TRACK LIMIT",
+     "pos": [
+      "40",
+      "60",
+      "80",
+      "100",
+      "120",
+      "160"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 27.38,
+     "v": 3.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TRACK LIMIT"
+    },
+    {
+     "id": "s_vacc",
+     "t": "selector",
+     "u": 24.7,
+     "v": 4.4,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "202020",
+     "label": "ACCEL TO",
+     "pos": [
+      "20",
+      "40",
+      "60"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 24.7,
+     "v": 3.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACCEL TO"
+    },
+    {
+     "id": "s_vride",
+     "t": "selector",
+     "u": 22.02,
+     "v": 4.4,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "202020",
+     "label": "RIDE AT",
+     "pos": [
+      "30",
+      "60",
+      "90"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 22.02,
+     "v": 3.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RIDE AT"
+    },
+    {
+     "id": "s_vbrk",
+     "t": "selector",
+     "u": 19.34,
+     "v": 4.4,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "202020",
+     "label": "BRAKE FROM",
+     "pos": [
+      "30",
+      "60",
+      "90"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.34,
+     "v": 3.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BRAKE FROM"
+    },
+    {
+     "id": "bind",
+     "t": "push",
+     "u": 30.06,
+     "v": 1.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050d0",
+     "label": "BIND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 30.06,
+     "v": 0.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BIND"
+    },
+    {
+     "id": "unbind",
+     "t": "push",
+     "u": 27.38,
+     "v": 1.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "505860",
+     "label": "UNBIND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 27.38,
+     "v": 0.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "UNBIND"
+    },
+    {
+     "id": "auto",
+     "t": "push",
+     "u": 24.7,
+     "v": 1.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "1fa34a",
+     "label": "AUTO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 24.7,
+     "v": 0.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AUTO"
+    },
+    {
+     "id": "abort",
+     "t": "push",
+     "u": 22.02,
+     "v": 1.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "c02020",
+     "label": "ABORT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 22.02,
+     "v": 0.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ABORT"
+    },
+    {
+     "id": "horn",
+     "t": "push",
+     "u": 19.34,
+     "v": 1.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "e0a020",
+     "label": "HORN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.34,
+     "v": 0.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HORN"
+    },
+    {
+     "id": "tacc",
+     "t": "push",
+     "u": 14.225,
+     "v": 4.4,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050d0",
+     "label": "ACCEL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.225,
+     "v": 3.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACCEL"
+    },
+    {
+     "id": "ttop",
+     "t": "push",
+     "u": 11.875,
+     "v": 4.4,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050d0",
+     "label": "TOP SPD"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.875,
+     "v": 3.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TOP SPD"
+    },
+    {
+     "id": "tride",
+     "t": "push",
+     "u": 9.525,
+     "v": 4.4,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050d0",
+     "label": "RIDE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.525,
+     "v": 3.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RIDE"
+    },
+    {
+     "id": "tbrk",
+     "t": "push",
+     "u": 7.175,
+     "v": 4.4,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050d0",
+     "label": "BRAKE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.175,
+     "v": 3.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BRAKE"
+    },
+    {
+     "id": "certify",
+     "t": "push",
+     "u": 13.833,
+     "v": 1.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "1fa34a",
+     "label": "CERTIFY"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.833,
+     "v": 0.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CERTIFY"
+    },
+    {
+     "id": "reject",
+     "t": "push",
+     "u": 10.7,
+     "v": 1.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "e0a020",
+     "label": "REJECT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.7,
+     "v": 0.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "REJECT"
+    },
+    {
+     "id": "clear",
+     "t": "push",
+     "u": 7.567,
+     "v": 1.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "505860",
+     "label": "CLEAR"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.567,
+     "v": 0.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CLEAR"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 4.6,
+     "v": 1.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.6,
+     "v": 0.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 3.0,
+     "v": 1.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "e0a020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.0,
+     "v": 0.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 1.4,
+     "v": 1.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.4,
+     "v": 0.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "m_estop",
+     "t": "mushroom",
+     "u": 3.0,
+     "v": 4.4,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "d01818",
+     "label": "E-STOP"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 6.98,
+   "title": "LINESIDE SPEED SIGN",
+   "controls": [
+    {
+     "id": "d_kmh",
+     "t": "digits",
+     "u": -10.0,
+     "v": 26.0,
+     "w": 5.2,
+     "h": 2.4,
+     "col": "ff8040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -10.0,
+     "v": 23.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KM/H"
+    },
+    {
+     "id": "run",
+     "t": "lamp",
+     "u": -10.0,
+     "v": 29.6,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "ffb020",
+     "label": "TEST RUN",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -10.0,
+     "v": 28.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST RUN"
+    }
+   ]
+  }
+ ]
+}

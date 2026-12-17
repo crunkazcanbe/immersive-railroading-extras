@@ -28,6 +28,7 @@ public class ClientProxy extends CommonProxy {
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.factory.conveyor.TileConveyor.class, new com.dogpound.railmap.factory.client.ConveyorRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.factory.block.TilePort.class, new com.dogpound.railmap.factory.client.PortRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.factory.block.TilePipe.class, new com.dogpound.railmap.factory.client.PipeRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.factory.conveyor.TileBeltTunnel.class, new com.dogpound.railmap.factory.client.TunnelRenderer());
         Minecraft.getMinecraft().getItemColors().registerItemColorHandler(OreColors::color, crushed, washed, concentrate);
         com.dogpound.railmap.factory.fluid.ModFluids.oreColor = OreColors::colorOf;
     }

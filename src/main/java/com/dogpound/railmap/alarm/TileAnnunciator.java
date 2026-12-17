@@ -22,7 +22,9 @@ import java.util.Map;
  * fast flash + horn + strobe, ACKNOWLEDGE = steady, cleared = slow flash until RESET. SILENCE stops the horn until the
  * next new alarm, LAMP TEST lights everything. Counters and a message line show the newest alarm. Runs on 12 V.
  */
-public class TileAnnunciator extends TileEntity implements ITickable, IControlled, IWiredGear {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileAnnunciator extends TileEntity implements ITickable, IControlled, IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     private final ControlState ctl = new ControlState();
     private final Terminal term = new Terminal();
     private long testUntil;

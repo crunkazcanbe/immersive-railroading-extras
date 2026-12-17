@@ -41,6 +41,8 @@ public final class TrainNode {
     public int wear = -1;
     /** Electric locos: power source + battery, e.g. "wire · battery 87%" ("" = not electric). §10/§11 */
     public String power = "";
+    /** 12-12 compat: another mod's train (Traincraft, Create) seen by the wayside - not an IR entity id (server only, not sent) */
+    public boolean foreign;
 
     public TrainNode(int id, float x, float y, float z, float yaw, float speedKmh, Kind kind, String name,
                      String tag, int cargoPct, int passengers, int consist, boolean lead,

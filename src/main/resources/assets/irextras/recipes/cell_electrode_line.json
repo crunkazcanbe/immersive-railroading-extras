@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GCG",
+  "MOR",
+  "PFP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "O": {
+   "item": "irextras:part",
+   "data": 6
+  },
+  "R": {
+   "item": "irextras:part",
+   "data": 10
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  }
+ },
+ "result": {
+  "item": "irextras:cell_electrode_line"
+ }
+}

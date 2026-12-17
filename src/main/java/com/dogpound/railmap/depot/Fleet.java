@@ -177,6 +177,7 @@ public final class Fleet {
                 u.note(w, "FAILED IN SERVICE - " + failed);
                 am.raise(w, "failed:" + a.loco, AlarmManager.Cat.INCIDENT, AlarmManager.Sev.MAJOR, "FAILED IN SERVICE: " + u.name + (a.line.isEmpty() ? "" : " on " + a.line) + " - " + failed, at(l), true);
                 Recorder.event(w, "Fleet: " + u.name + " failed in service (" + failed + ")");
+                com.dogpound.railmap.shop7.Reliability.failure(w, a.loco, u, failed);   // batch 7 F #80: the reliability record
                 String cover = coverWithSpare(w, f, rd, a, l);
                 TileDepotOffice o = nearestOffice(w, at(l), true);
                 if (o != null && !failed.startsWith("wreck")) sendToDepot(w, a.loco, o, "failed in service");

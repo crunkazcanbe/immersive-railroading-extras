@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/h2_dispenser"
+ "parent": "irextras:block/h2_dispenser",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -3.409, 0], "scale": [0.364, 0.364, 0.364]}}
 }

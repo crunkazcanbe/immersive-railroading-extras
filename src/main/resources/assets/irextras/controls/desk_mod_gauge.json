@@ -1,0 +1,183 @@
+{
+ "title": "desk_mod_gauge",
+ "surfaces": [
+  {
+   "side": "up",
+   "face": 4.0,
+   "title": "GAUGE MODULE",
+   "controls": [
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 14.6,
+     "v": 8.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.6,
+     "v": 8.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "bnd",
+     "t": "lamp",
+     "u": 13.0,
+     "v": 8.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "8ad4ff",
+     "label": "BOUND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 8.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BOUND"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 1.6,
+     "v": 8.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.6,
+     "v": 7.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "d1",
+     "t": "digits",
+     "u": 11.4,
+     "v": 6.0,
+     "w": 6.4,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g1",
+     "t": "push",
+     "u": 11.4,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "303a48",
+     "label": "READ"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.4,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "READ"
+    },
+    {
+     "id": "d2",
+     "t": "digits",
+     "u": 4.6,
+     "v": 6.0,
+     "w": 6.4,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g2",
+     "t": "push",
+     "u": 4.6,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "303a48",
+     "label": "READ"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.6,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "READ"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 9.9,
+   "title": "UPRIGHT",
+   "controls": [
+    {
+     "id": "gv1",
+     "t": "gauge",
+     "u": 11.4,
+     "v": 15.6,
+     "w": 5.0,
+     "h": 5.0,
+     "col": "f2f0e6",
+     "label": "G1",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.4,
+     "v": 12.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "G1"
+    },
+    {
+     "id": "gv2",
+     "t": "gauge",
+     "u": 4.6,
+     "v": 15.6,
+     "w": 5.0,
+     "h": 5.0,
+     "col": "f2f0e6",
+     "label": "G2",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.6,
+     "v": 12.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "G2"
+    }
+   ]
+  }
+ ]
+}

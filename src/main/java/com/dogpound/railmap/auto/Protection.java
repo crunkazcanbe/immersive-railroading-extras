@@ -44,6 +44,7 @@ public final class Protection {
     public static void clear() {
         STATES.clear();
         DriverAids.clear();
+        CabCodes.clear();
         com.dogpound.railmap.sim.ConsistSim.clear();
     }
 
@@ -94,6 +95,7 @@ public final class Protection {
         if (rail == null) return;
 
         double decel = RailMapConfig.autopilotBraking * 1.3;    // a driver may brake harder than the autopilot plans to
+        decel = com.dogpound.railmap.sig7.Sig7Hooks.decel(world, loco, decel, speed);   // batch 7 #26: an ISSUED braking curve replaces the fixed one
         double brakingDist = speed / 3.6 * speed / 3.6 / (2 * decel);
         Vec3i from = TrackPath.behind(rail, p.x, p.y, p.z, dx, dz);     // just past the back end of the piece we're on
         double budget = Math.max(200, brakingDist + 80);
@@ -103,7 +105,7 @@ public final class Protection {
         List<Wayside.Limit> limits = Wayside.read(world, path);
         double required = st.signKmh;
         String why = st.signKmh < Double.MAX_VALUE ? "speed limit" : null;
-        boolean emergency = false;
+        boolean emergency = false, stopTarget = false;
         for (Wayside.Limit l : limits) {
             double dd = l.distance - cur;
             if (!l.stop && l.kmh < 1e6 && dd <= 0.5 && dd > -4) st.signKmh = l.kmh;
@@ -114,8 +116,8 @@ public final class Protection {
                     why = l.what;
                     break;
                 }
-                double allow = Wayside.allowed(dd - 3, 0, decel);
-                if (allow < required) { required = allow; why = l.what; }
+                double allow = Wayside.allowed(dd - 10, 0, decel);              // R1: aim 10 m short of the signal (heavy trains brake late)
+                if (allow < required) { required = allow; why = l.what; stopTarget = true; }
             } else {
                 double allow = Wayside.allowed(Math.max(0, dd), l.kmh, decel);
                 if (allow < required) { required = allow; why = l.what; }
@@ -145,14 +147,18 @@ public final class Protection {
                 mbLimit = true;
             }
         }
+        String atc = protect ? CabCodes.step(world, loco, limits, cur, speed, riders, now) : null;   // R1 pulse-code cab signals + ATC
+        int cc = CabCodes.codeOf(loco.getUUID());
+        String code = cc < 0 ? "" : "CAB " + CabCodes.CODES[cc];
+        if (atc != null) aidNote = atc;
         com.dogpound.railmap.sim.CabData.plan(loco.getUUID(), limits, cur, path, "", -1);   // driver's display planning area
         if (RailMapConfig.cabDisplay)
-            MovingBlock.sendCab(loco, auth, !protect ? "DRIVER AIDS" : auth != null ? "CBTC \u00b7 ATP" : "ATP", speed, required, st.signKmh, "", -1,
+            MovingBlock.sendCab(loco, auth, (code.isEmpty() ? "" : code + " \u00b7 ") + (!protect ? "DRIVER AIDS" : auth != null ? "CBTC \u00b7 ATP" : "ATP"), speed, required, st.signKmh, "", -1,
                     st.penalty ? "Protection holding the brakes" : aidNote != null ? aidNote : com.dogpound.railmap.safety.SigHooks.cabNote(loco.getUUID(), now));   // batch-3 #12: last balise telegram
         if (standing || !protect) return;
 
         // closing on a train ahead leaves no slack: step in at 2 km/h over, not the usual margin
-        boolean over = speed > required + (mbLimit ? 2 : RailMapConfig.protectionMarginKmh);
+        boolean over = speed > required + (mbLimit || stopTarget ? 2 : RailMapConfig.protectionMarginKmh);   // R1: no slack toward a red either
         if (emergency || over) {
             loco.setThrottle(0);
             loco.setTrainBrake(1);

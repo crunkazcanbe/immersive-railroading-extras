@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "EGE",
+  "LCL",
+  "IPI"
+ ],
+ "key": {
+  "E": {
+   "item": "minecraft:ender_eye"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "L": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "irextras:vision_station"
+ }
+}

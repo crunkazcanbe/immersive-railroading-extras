@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/loco_works"
+ "parent": "irextras:block/loco_works",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-0.882, -1.324, 0], "scale": [0.318, 0.318, 0.318]}}
 }

@@ -28,6 +28,9 @@ public final class Layout {
         for (Surface s : surfaces) for (Panel.C c : s.panel.cs) if (!c.id.isEmpty() && !byId.containsKey(c.id)) { byId.put(c.id, c); if (c.t != Panel.T.ZONE) all.cs.add(c); }   // storage zones aren't remote controls   // the same reading shown twice is listed once
     }
 
+    /** 12-10: a layout made in code (touch screens build theirs from the widgets the player placed) */
+    public static Layout build(List<Surface> surfaces, String title) { return new Layout(surfaces, title); }
+
     public Panel.C control(String id) { return byId.get(id); }
     public boolean isEmpty() { return surfaces.isEmpty(); }
 
@@ -50,8 +53,11 @@ public final class Layout {
                     JsonObject c = ce.getAsJsonObject();
                     String[] pos = new String[0];
                     if (c.has("pos")) { JsonArray a = c.getAsJsonArray("pos"); pos = new String[a.size()]; for (int i = 0; i < pos.length; i++) pos[i] = a.get(i).getAsString(); }
-                    Panel.C k = new Panel.C(str(c, "id", ""), Panel.T.valueOf(c.get("t").getAsString().toUpperCase(Locale.ROOT)),
-                            c.get("u").getAsDouble(), c.get("v").getAsDouble(), c.get("w").getAsDouble(), c.get("h").getAsDouble(),
+                    Panel.T kt = Panel.T.valueOf(c.get("t").getAsString().toUpperCase(Locale.ROOT));
+                    // Requested 12-09: bigger buttons on the operator desks (the slots between them leave the room)
+                    double big = str(s, "title", "").endsWith(" DESK") && (kt == Panel.T.PUSH || kt == Panel.T.MUSHROOM || kt == Panel.T.KEY || kt == Panel.T.SELECTOR) ? 1.6 : 1.0;
+                    Panel.C k = new Panel.C(str(c, "id", ""), kt,
+                            c.get("u").getAsDouble(), c.get("v").getAsDouble(), c.get("w").getAsDouble() * big, c.get("h").getAsDouble() * big,
                             Integer.parseInt(str(c, "col", "202020"), 16), str(c, "label", ""), pos);
                     if (c.has("fmt")) k.fmt = c.get("fmt").getAsString();
                     if (c.has("scale")) k.scale = c.get("scale").getAsDouble();

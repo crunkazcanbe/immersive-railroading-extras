@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/grid_ied_1"
+ "parent": "irextras:block/grid_ied_1",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -2.25, 0], "scale": [0.45, 0.45, 0.45]}}
 }

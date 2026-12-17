@@ -1,0 +1,152 @@
+{
+ "title": "desk_mod_screen",
+ "surfaces": [
+  {
+   "side": "up",
+   "face": 4.0,
+   "title": "SCREEN MODULE",
+   "controls": [
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 14.6,
+     "v": 8.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.6,
+     "v": 8.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "bnd",
+     "t": "lamp",
+     "u": 13.0,
+     "v": 8.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "8ad4ff",
+     "label": "BOUND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 8.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BOUND"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 1.6,
+     "v": 8.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.6,
+     "v": 7.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "t1",
+     "t": "push",
+     "u": 11.0,
+     "v": 3.0,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "303a48",
+     "label": "LINE 1"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.0,
+     "v": 2.0,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LINE 1"
+    },
+    {
+     "id": "t2",
+     "t": "push",
+     "u": 5.0,
+     "v": 3.0,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "303a48",
+     "label": "LINE 2"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.0,
+     "v": 2.0,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LINE 2"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 9.9,
+   "title": "UPRIGHT",
+   "controls": [
+    {
+     "id": "d1",
+     "t": "digits",
+     "u": 8.0,
+     "v": 17.2,
+     "w": 12.6,
+     "h": 0.8,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d2",
+     "t": "digits",
+     "u": 8.0,
+     "v": 15.4,
+     "w": 12.6,
+     "h": 1.0,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d3",
+     "t": "digits",
+     "u": 8.0,
+     "v": 13.4,
+     "w": 12.6,
+     "h": 1.0,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  }
+ ]
+}

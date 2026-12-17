@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:cab_code_rack"
+  },
+  "facing=east": {
+   "model": "irextras:cab_code_rack",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:cab_code_rack",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:cab_code_rack",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,232 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/industry_steel_mill_big_p1002.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_industry_steel_mill_big_p2",
+"particle": "irextras:blocks/bb_industry_steel_mill_big_p2"
+},
+"elements": [
+{
+"__comment": "arc glow",
+"from": [
+-0.984,
+7.412,
+11.516
+],
+"to": [
+5.984,
+7.988,
+18.484
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+1.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+1.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+8.0,
+8.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+8.0,
+8.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "arc glow",
+"from": [
+-1.014,
+7.382,
+11.486
+],
+"to": [
+6.014,
+8.018,
+18.514
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+1.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+1.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+8.0,
+8.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+8.0,
+8.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+2.5,
+7.7,
+15.0
+],
+"axis": "y",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

@@ -3,44 +3,37 @@
  "surfaces": [
   {
    "side": "up",
-   "face": 14.38,
+   "face": -0.1,
    "title": "",
    "controls": [
     {
      "id": "fuel",
      "t": "gauge",
      "u": 11.4,
-     "v": 14.0,
-     "w": 1.0,
-     "h": 1.0,
+     "v": 8.0,
+     "w": 2.0,
+     "h": 2.0,
      "col": "f2f0e6",
-     "label": "",
+     "label": "FUEL",
      "max": 100
-    }
-   ]
-  },
-  {
-   "side": "up",
-   "face": -0.7,
-   "title": "",
-   "controls": [
+    },
     {
      "id": "brun",
      "t": "lamp",
-     "u": 3.72,
-     "v": 1.0,
-     "w": 0.5,
-     "h": 0.9,
+     "u": 4.4,
+     "v": 1.4,
+     "w": 0.7,
+     "h": 0.7,
      "col": "30ff50",
      "label": ""
     },
     {
      "id": "bflt",
      "t": "lamp",
-     "u": 3.08,
-     "v": 1.0,
-     "w": 0.5,
-     "h": 0.9,
+     "u": 3.4,
+     "v": 1.4,
+     "w": 0.7,
+     "h": 0.7,
      "col": "ff3020",
      "label": "",
      "blink": true
@@ -49,21 +42,21 @@
   },
   {
    "side": "east",
-   "face": 0.4,
+   "face": -0.1,
    "title": "",
    "controls": [
     {
      "id": "batiso",
      "t": "key",
-     "u": 8.1,
-     "v": 2.6,
-     "w": 0.55,
-     "h": 0.55,
-     "col": "c81e1e",
-     "label": "",
+     "u": 4.0,
+     "v": 3.0,
+     "w": 1.7,
+     "h": 1.7,
+     "col": "c0a040",
+     "label": "BATT ISOL",
      "pos": [
-      "ON",
-      "OFF"
+      "OFF",
+      "ON"
      ]
     }
    ]

@@ -1,1 +1,3 @@
-{"parent": "irextras:block/conveyor"}
+{"parent": "irextras:block/conveyor",
+  "display": {"gui": {"rotation": [0, 0, 0], "translation": [0, 4.688, 0], "scale": [0.938, 0.938, 0.938]}}
+}

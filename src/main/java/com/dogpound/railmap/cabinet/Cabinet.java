@@ -149,6 +149,23 @@ public final class Cabinet {
 
     static boolean open(IControlled m, Door d) { return get(m, d.id) == 1; }
 
+    /**
+     * 12-12b Requested "doors that open on generators, transformers ... to get at the parts": a machine with a door (a grid
+     * machine's panel door, or an opening cabinet) is repaired through it - the burnt part only comes out and the new one
+     * only goes in with a door open. Null = go ahead, else what to tell the player. Machines without doors: always null.
+     */
+    public static String needDoorOpen(TileEntity t) {
+        if (t instanceof TileGrid g) {
+            if (com.dogpound.railmap.grid.Panel.of(g.kind()) == null || g.pv("door") == 1) return null;
+            return "§eOpen its door first §7(right-click the front) - the parts are behind it";
+        }
+        Spec s = of(t);
+        if (s == null || s.doors.isEmpty() || !(t instanceof IControlled m)) return null;
+        if (t.getWorld() != null && com.dogpound.railmap.big.BlockBigMachine.formed(t.getWorld().getBlockState(t.getPos()))) return null;
+        for (Door d : s.doors) if (open(m, d)) return null;
+        return "§eOpen a cabinet door first §7(right-click it) - the parts are inside";
+    }
+
     static Door door(Spec s, String id) { for (Door d : s.doors) if (d.id.equals(id)) return d; return null; }
 
     // ---- clicks -------------------------------------------------------------------------------------------------
@@ -167,11 +184,12 @@ public final class Cabinet {
         double[] eyeM = {(ex + 0.5) * 16, ey * 16, (ez + 0.5) * 16}, lookM = {dx, dy, dz};
         Panel.C best = null;
         double bestD = Double.MAX_VALUE;
+        boolean big = t.getWorld() != null && com.dogpound.railmap.big.BlockBigMachine.formed(t.getWorld().getBlockState(t.getPos()));   // full size: the cabinet stands without doors
         for (Surface sf : l.surfaces) {
             double[] d = new double[1];
             Panel.C c = sf.hit(eyeM, lookM, d);
             if (c == null) continue;
-            if (c.id.startsWith(DOOR)) { Door dr = door(s, c.id); if (dr != null && open(m, dr)) { if (d[0] < skipD[0]) { skippedDoor[0] = c; skipD[0] = d[0]; } continue; } }
+            if (c.id.startsWith(DOOR)) { Door dr = door(s, c.id); if (dr != null && (big || open(m, dr))) { if (d[0] < skipD[0]) { skippedDoor[0] = c; skipD[0] = d[0]; } continue; } }
             if (d[0] < bestD) { best = c; bestD = d[0]; }
         }
         dist[0] = bestD;

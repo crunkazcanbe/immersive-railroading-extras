@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GMG",
+  "KEK",
+  "PRP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "M": {
+   "item": "minecraft:map"
+  },
+  "K": {
+   "item": "minecraft:tripwire_hook"
+  },
+  "E": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "minecraft:planks",
+   "data": 0
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "irextras:partition_controller"
+ }
+}

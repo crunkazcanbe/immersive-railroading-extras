@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "IHI",
+  "IRI",
+  "I I"
+ ],
+ "key": {
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  },
+  "R": {
+   "item": "minecraft:comparator"
+  }
+ },
+ "result": {
+  "item": "irextras:belt_tunnel",
+  "count": 2
+ }
+}

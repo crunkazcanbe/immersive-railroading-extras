@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/buffer_stop"
+ "parent": "irextras:block/buffer_stop",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [1.429, -0.357, 0], "scale": [0.286, 0.286, 0.286]}}
 }

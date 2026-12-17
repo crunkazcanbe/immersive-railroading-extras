@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/noise_station",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -2.357, 0], "scale": [0.429, 0.429, 0.429]}}
+}

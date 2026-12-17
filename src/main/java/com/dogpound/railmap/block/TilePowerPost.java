@@ -22,11 +22,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * Breaker: a redstone signal (or a right-click) opens it — that section goes dead, a planned
  * outage. Thunderstorms can trip a substation too (weather, §16); right-click resets it.
  */
-public class TilePowerPost extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TilePowerPost extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- HV in (requested feature): a grid cable or machine touching
     // the post feeds its store from the real grid (600 V .. 69 kV), drawn as load on that network; Forge Energy still works.
     private String hvWhat = "no grid cable";
     private long hvLast;
+    private int dcSecs;
 
     private void feedFromGrid() {
         hvWhat = "no grid cable";
@@ -39,7 +42,31 @@ public class TilePowerPost extends TileEntity implements ITickable, com.dogpound
             if (!n.problem.isEmpty()) { hvWhat = "grid supply dead: " + n.problem; continue; }
             if (n.level == null || n.level.volts < 600) { hvWhat = "grid supply too low: " + (n.level == null ? "no voltage" : n.level.label) + " (needs 600 V - 69 kV)"; continue; }
             if (n.level.volts > 69000) { hvWhat = "grid supply too high: " + n.level.label; continue; }
+            // faults (her rule 2026-10-26): the HV incomer is a transformer - DC into it saturates the core and burns the
+            // windings out (a warning first); a standing earth fault on the feeding network trips the incomer
+            if (!n.level.ac) {
+                dcSecs++;
+                hvWhat = "DC INTO THE TRANSFORMER: fed " + n.level.label + " - the HV incomer needs AC (open it NOW)";
+                if (dcSecs == 5) for (net.minecraft.entity.player.EntityPlayer pl : world.playerEntities) if (pl.getDistanceSq(pos) < 32 * 32) pl.sendStatusMessage(new net.minecraft.util.text.TextComponentString("§6⚠ " + wiredName() + ": " + hvWhat), true);
+                if (dcSecs >= 15 && !term.burnt) {
+                    dcSecs = 0;
+                    term.burnt = true;
+                    com.dogpound.railmap.wire.WireNet.burnOut(world, pos, wiredName(), n.level.label);
+                    com.dogpound.railmap.infra.Faults.severe(world, pos, wiredName(), kind == Kind.SUBSTATION ? com.dogpound.railmap.infra.Faults.Size.BIG : com.dogpound.railmap.infra.Faults.Size.HEAVY, "transformer fed " + n.level.label + " DC");
+                    gearChanged();
+                }
+                return;
+            }
+            dcSecs = 0;
+            if (n.efAmps > 0 && !tripped) {
+                tripped = true; tripTimer = 0; trips++; markDirty();
+                com.dogpound.railmap.infra.Faults.trip(world, pos, wiredName(), String.format(java.util.Locale.ROOT, "earth fault on the %s feed (%.0f A to earth)", n.level.label, n.efAmps));
+                hvWhat = "HV incomer TRIPPED: earth fault on the feeding network - clear it, then RESET";
+                return;
+            }
             int want = Math.min(100_000, energy.getMaxEnergyStored() - energy.getEnergyStored());
+            double capA = com.dogpound.railmap.infra.Supply.capacityA(d.node(nb), n.level);   // current-limited: never more than its feed carries
+            if (capA < Double.MAX_VALUE) want = (int) Math.min(want, capA * n.level.volts * (n.level.phases == 3 ? Math.sqrt(3) : 1) * 0.9 / 100);
             long got = want <= 0 ? 0 : d.draw(n, want);
             if (got > 0) energy.receiveEnergy((int) got, false);
             hvLast = got;
@@ -264,7 +291,8 @@ public class TilePowerPost extends TileEntity implements ITickable, com.dogpound
         if (world.isRemote) return;
         if (term.tick(world, pos, wiredName())) gearChanged();
         if (world.getTotalWorldTime() % 20 != 0) return;
-        feedFromGrid();
+        if (term.burnt) hvWhat = "BURNT OUT - transformer / panel destroyed, screwdriver to repair";
+        else feedFromGrid();
         fePerSec = drawn - drawnBefore;
         drawnBefore = drawn;
         readings();
@@ -285,7 +313,7 @@ public class TilePowerPost extends TileEntity implements ITickable, com.dogpound
 
     /** Energised: breaker closed, not tripped, no redstone, and (if required) energy in store. */
     public boolean live() {
-        if (tripped || estop()) return false;
+        if (tripped || estop() || term.burnt) return false;                  // burnt out (DC into its transformer): dead until repaired
         boolean powered = world.isBlockPowered(pos);
         boolean closed = switch (cfg.text("rsMode")) {
             case "Power closes the breaker" -> powered && !open;
@@ -317,7 +345,7 @@ public class TilePowerPost extends TileEntity implements ITickable, com.dogpound
     }
 
     public String status() {
-        String state = tripped ? "§cTRIPPED by storm (right-click to reset)" : open ? "§cbreaker open" : world.isBlockPowered(pos) ? "§credstone: off" : live() ? "§alive" : "§6no energy";
+        String state = term.burnt ? "§4BURNT OUT (screwdriver)" : tripped ? "§cTRIPPED - storm or earth fault (right-click to reset)" : open ? "§cbreaker open" : world.isBlockPowered(pos) ? "§credstone: off" : live() ? "§alive" : "§6no energy";
         String hv = " · HV: " + hvWhat;
         String fe = needsEnergy() ? String.format(" · %,d / %,d FE", energy.getEnergyStored(), energy.getMaxEnergyStored()) : " · free power (config)";
         String nm = cfg.text("name").trim();

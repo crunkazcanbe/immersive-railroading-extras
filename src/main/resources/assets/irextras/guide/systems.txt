@@ -1,0 +1,389 @@
+@chapter systems | Town, Furniture & Systems | irextras:company_hq | 100
+IR Extras is not only signals and power. Around the railway sits a whole working town: offices with drawers you can fill, shops that sell real things, a post office, hotels, buses, trams, cable cars, cameras, alarms, computers you can play games on, and control rooms that see everything.
+
+This chapter walks through those systems one by one. Every fact here matches how the code behaves. Where a block needs power, the entry says which kind.
+
+@entry sys_overview | How the Town Systems Work | irextras:company_hq
+Almost every block in this chapter follows the same few rules. Learn them once and the rest is easy.
+
+**Two kinds of power.** Screens, lamps and powered buttons run on the `12 V` control wire (Instrument Wire landed on the block's terminal). Motors, heaters, printers, chillers and computers also want a real mains supply: a grid cable touching the block, usually `120-480 V AC`. With no `12 V` a block is dark. With no mains its screens or motors stop. Too high a voltage burns it out; the screwdriver repairs it. See [[pw_wiring_tutorial]] and [[pw_ladder]].
+
+**Mechanical controls still work.** Keys, selector knobs, mushroom stops and cabinet doors are mechanical. They move with no power. Drawers and shelves always open by hand.
+
+**Working controls.** Every button, key, knob and lamp you see on a model is real. Right-click it to use it. `/irextras press x y z ?` lists a block's controls and their live values.
+
+**Money.** Prices are paid in Pride coins (Pride Realms' bank). Without Pride Realms nothing is charged and only creative players can buy.
+
+**Safe by default.** Each system has its own config file. Nothing changes in an old world until you place the block that starts it.
+@tip Most desks show up on the Control Center console's WIRED page once their 12 V wire is landed. A dark desk there means a wiring or supply fault - see [[faults_overview]].
+
+@entry sys_furniture | Furniture, Drawers and Shelves | irextras:freight_office
+Office and station furniture in IR Extras is real furniture. Its drawers, cupboards, safes and lockers really store items, and its shelves really show what stands on them.
+
+**Opening storage.** Right-click a drawer front, cupboard door or safe on the model. It opens as a chest screen, with a drawer sound. Each store has its own size: a desk drawer is usually 9 slots, a cupboard or locker bank 18 or 27.
+
+**Using a shelf.** Hold an item and right-click an empty shelf spot. The whole stack goes onto the shelf and is drawn standing there for everyone to see. Right-click it with an empty hand to take it back. A taken spot refuses a second item.
+
+**Breaking it.** Everything inside drops on the ground when the furniture is broken. Nothing is lost.
+
+**Locked stores.** Some stores only open for the right person. The Company HQ safe opens for company members. Shop stock rooms open for the shop's owner (whoever placed it). Hotel wardrobes open for the guest with a valid key card.
+@item irextras:freight_office irextras:depot_office irextras:tool_crib irextras:depot_stores irextras:crew_desk irextras:retail_kiosk
+Some examples of what stores what:
+@table Block | Storage
+@table Depot Office | 8 stores
+@table Tool Crib | 5 stores
+@table Depot Stores | 6 bins
+@table Crew Desk | 3 stores
+@table Retail Kiosk | 3 stores
+The Depot Stores bins are not just boxes: job cards within 32 blocks take their spare parts from them. The Tool Crib's pegboard of eight hooks shows the tools hung on it, and its sign-out register logs who took what.
+@tip The same rules apply to the Company HQ, Commodity Exchange, Travel Centre, Container Terminal, all the business desks, the hotel, the pub and most control desks.
+
+@entry sys_cabinets | Opening Machine Cabinets | irextras:cartridge_fuse
+On many machines the cabinet doors really swing open and show the working parts inside.
+
+**Doors.** Right-click a cabinet door to open or close it. Lock it shut with a Lockout Padlock.
+
+**MCBs.** Each miniature circuit breaker is a lever: ON, OFF or tripped. Flip it by hand.
+
+**Fuses.** A fuse carrier can be fitted, pulled out, or blown. Pull a blown fuse and fit a good Cartridge Fuse. A fault leaves a Blown Cartridge Fuse behind.
+
+A function inside only works with its MCB ON and a healthy fuse fitted. The functions are `ctl` (the 12 V control supply: the machine fails safe and the WIRED page shows the fault), `main` (mains), `scr` (the screens) and `out` (a grid machine's output). The PLC's RUN and ERR lamps and the relay coil lamps light for real.
+@item irextras:cartridge_fuse irextras:cartridge_fuse_blown irextras:lockout_padlock irextras:screwdriver
+@warn Cabinet MCBs and fuses are worked by hand at the cabinet. The console cannot reset them for you.
+Test command: `/irextras cabinet list | x y z status | selftest`.
+
+@entry sys_os | Pride OS Desk Computers | irextras:control_desk
+Many desks with a modelled monitor hold a small computer running Pride OS.
+
+**Booting it.** Sneak and right-click the desk with an empty hand. With `12 V` (and mains where that desk needs it) the computer boots to a desktop. Without power it shows NO POWER. Normal clicks still work the desk's own buttons.
+
+**The apps.**
+1. Notepad - write notes and print one as a book.
+2. Calculator.
+3. Paint - draw pictures, and print a drawing as a map.
+4. Snake, Minesweeper, 2048 and Klondike Solitaire.
+5. Rail - the live railway status.
+6. Terminal - a small command line.
+7. Music.
+8. Settings - name the desk.
+
+Notes, drawings, high scores and settings are saved inside the desk block itself, so they stay with that desk. Two players can use one desk; the last save wins. A PIN-locked desk asks for the PIN before it opens.
+`/irextras os selftest` checks the calculator, games and save format.
+
+@entry sys_control_center | The Control Center Console | irextras:dispatcher_board
+The Control Center Console is the railway's main dispatcher desk: three blocks wide, two tall, with a big live map screen and a desk covered in working controls.
+
+**Power.** It needs grid mains (`120`, `208` or `240 V AC`) into the back of the desk for its screens and computer, and `12 V DC` instrument wire on its terminal for the buttons and lamps. The mains network needs an Earthing Switch. Over `264 V` burns it out; the screwdriver repairs it.
+
+**The desk has three areas.**
+1. TRAINS - pick a train, see its name, speed and status, HOLD, RELEASE, HORN, SEND HOME, and an emergency-stop mushroom for that train.
+2. DISPLAY - the big screen page (MAP, TRAINS, POWER, ALARMS), zoom, rescan, the clock, and the CONTROL key. Nothing works with the key at OFF.
+3. SYSTEM - supply volts, load and alarm count, the CBTC key (moving block on every line), ACK, LAMP TEST, CANCEL ROUTES, and the latching ALL STOP mushroom.
+
+Right-click the big screen to open the full Control Center. Its tabs cover lines, power, alarms, depots, stations, freight, safety, weather, the API and much more. Most systems in this book add a page there.
+@item irextras:dispatcher_board irextras:grid_scada irextras:instrument_wire
+@tip Holds and the ALL STOP latch are not saved. A server restart lifts them.
+
+@entry sys_alarms | Alarms, Annunciators and the Recorder | irextras:annunciator
+Every alarm in IR Extras - grid trips, burn-outs, signals, wrecks, ALL STOP, freight, fires, the control room - lands in one place: the alarm manager.
+
+**The real sequence.** A NEW alarm flashes fast and sounds the horn. ACKNOWLEDGE it and it burns steady. When the cause clears it flashes slowly until RESET. Repeats of the same alarm count up instead of flooding the list.
+
+**Alarm Annunciator.** A cabinet with twelve backlit windows, one per category. Buttons: ACKNOWLEDGE, SILENCE (horn off until the next new alarm), RESET, LAMP TEST. Counters and a message line show the newest alarm. Runs on `12 V`.
+
+**Root cause.** When an alarm can be explained by an earlier one nearby (a fire takes out power, a power trip darkens signals), it is folded under that root. It still lists but does not sound the horn. The console's RCA page draws the full dependency tree with its evidence.
+
+**Event Recorder.** A rack with a recorder unit, a six-drive disk array and a UPS. While it has `12 V` it records the whole railway. PRINT feeds an incident-report book out of its printer. Its rewind buffer keeps every train's place and speed for the last 15 minutes - the console's Rewind tab and the photo-mode replays use it.
+@item irextras:annunciator irextras:event_recorder
+`/irextras alarm <text|clear>` raises or clears a test alarm.
+
+@entry sys_cctv | CCTV | irextras:cctv_ptz
+Real CCTV: cameras you aim, monitors on the wall, a recorder that keeps footage on hard drives, and a control room desk.
+
+**Cameras.** Dome, Bullet, PTZ, Fisheye 360, Night / IR, Thermal (living things glow hot), Platform and Doorbell. Each needs its `12 V` terminal and a supply: `48 V` PoE from the NVR its wire reaches, or mains from a grid cable touching it.
+
+**The NVR.** The CCTV NVR Rack is the head end: nine drive bays and a 16-port PoE switch. Every 5 seconds it walks its wire (wires, bundled cable, chases, radio links) and adopts every camera, monitor and desk it finds. That is the video network. Put CCTV Hard Drives (1, 2, 4 or 8 TB) in the bays to record. REC: STOP, CONT or MOTION. LOCK keeps footage. FORMAT wipes. Changing drives wipes the array.
+
+**Monitors.** Wall monitors side by side, facing the same way, merge into a video wall up to 4 x 4, split 1, 4 or 9 ways. A monitor can also play back a recording with a timeline.
+
+**The desk.** The CCTV Control Desk has a matrix keypad (`N CAM`, `M MON`, presets), a PTZ joystick, zoom, focus, iris, wiper and IR, an ARM key for motion alarms and a REC LOCK key.
+@item irextras:cctv_dome irextras:cctv_ptz irextras:cctv_thermal irextras:cctv_nvr irextras:cctv_monitor irextras:cctv_desk
+**Set-up.** Right-click a camera with the CCTV Configurator: name, live aim, field of view, privacy masks, motion zones and sensitivity, IR mode, focus, iris and motion-to-preset.
+
+**On trains.** Use a Train Forward-Facing Camera on an Immersive Railroading locomotive to bolt it on. It streams the view ahead over LTE to every CCTV network. Sneak-use to take it off.
+@item irextras:cctv_configurator irextras:cctv_drive irextras:cctv_train_camera irextras:cctv_ceiling_monitor
+`/irextras cctv list | cam N | nvr | events | snap N | ptz N pan tilt | selftest`
+
+@entry sys_lighting | Night Lighting | irextras:yard_floodlight
+Station, yard and tunnel lights in IR Extras really light the world and really draw power.
+
+**Luminaires.** Canopy Light, Yard Floodlight, Lit Station Name Sign and Emergency Light. Each gives real block light. A floodlight also throws light onto the ground it points at. They draw watts from an AC mains cable beside them, or run off `12 V` as LED fittings. In a power cut they go dark - except the Emergency Light, which runs on its own battery.
+
+**Switching.** Every lamp has MODE AUTO / ON / OFF. On AUTO it obeys the lighting panel on its control wire, or its own photocell.
+
+**Photocell Lighting Controller.** It measures real lux from the sun's height (about 100 000 at noon). After a 30 s delay it switches on below its level and off at twice that, so a passing cloud does not flick the lamps. The NIGHT CUT key turns circuits 3 and 4 off through the small hours.
+
+**Lighting Contactor Panel.** Four contactors K1-K4, one per circuit, each with HAND / OFF / AUTO. It counts lit and failed lamps per circuit and raises a LIGHTING alarm when lamps fail.
+
+Lamps age. A failing driver flickers more and more, and a failed one goes dark until repaired.
+@item irextras:canopy_light irextras:yard_floodlight irextras:floodlight_mast irextras:station_name_sign irextras:emergency_light irextras:lighting_controller
+@item irextras:lighting_contactor
+@tip Stack Floodlight Mast Sections and put a Yard Floodlight on top. Lights in trains need a dynamic-lights mod to light the world around them.
+**Festive lights.** The Festive Lighting Controller feeds every Christmas tree, string of lights and Halloween display within 48 blocks. SEASON AUTO follows the real date (Christmas 1 Dec - 6 Jan, Halloween 15 Oct - 2 Nov). Patterns: STEADY, CHASE, TWINKLE, FADE. SHOW runs a 30 s light show. With no controller the festive blocks stay dark.
+@item irextras:holiday_controller irextras:xmas_tree irextras:holiday_lights irextras:halloween_display
+
+@entry sys_doors | Train and Platform Doors | irextras:psd_door
+A Station Door Controller on the platform edge runs the real door sequence when a train stops beside it: arrival chime, doors open on the platform side only (each car works out which side faces the platform), dwell, closing chime and warning beeps, doors close, and the train is held until every door is shut. A redstone signal tells you what is happening.
+
+**Platform screen doors.** Glass sliding door pairs and fixed glass panels along the platform edge, two blocks tall. They slide apart in four steps when the controller opens the train, and only let you through while open.
+
+**Platform Door Safety Controller.** It knows the platform's length (two wrench-linked END rails, or a set LENGTH). No door is released until the train has stopped.
+@item irextras:psd_door irextras:psd_panel irextras:door_controller irextras:zone_marker
+Platform Zone Markers (A-H) along the platform form the zone plan. As a train comes within two minutes the station announces where it will stop and which coaches will not fit.
+
+@entry sys_economy | Companies, Markets and Fares | irextras:company_hq
+The railway economy runs on its own every 5 seconds. Money is in Pride coins.
+
+**Company HQ.** The boardroom of a railway company. The ledger board shows five books: ACCOUNTS, STAFF, FLEET, SHARES and REPORT. At the desk you deposit and withdraw, move money to the maintenance budget, pay wages and dividends, take out and repay a loan, hire staff and set roles and wages, and claim lines, trains and stations. The safe is for members only; the BOOKS key locks withdrawals.
+
+A company earns from its driverless freight, passenger fares, its cut of freight contracts and terminal fees. Once a game day it pays staff, maintenance and loan interest. Every 7 days the books close a month.
+
+**Commodity Exchange.** A ticker board of every commodity with its price and 24-hour change. SELL what you hold at the bid, BUY a lot of 16 at the ask. Prices move at most 5 % an hour, between 0.4x and 3x the base price, driven by real supply and demand. Grain and bread follow an 8-day harvest cycle. The owner sells lots from two warehouse cabinets that trains can fill.
+
+**Travel Centre.** The staffed ticket office. Pick FROM / TO zones, a DAY, 7-DAY or 28-DAY pass and ADULT, CHILD or SENIOR, then PRINT. REFUND, CLEAN, COMPLAINTS and ANNOUNCE (apologise for delays).
+
+**Container Terminal.** A real gantry crane over a container yard: truck apron, rail lane and two stack rows three high. MOVE BOX runs a whole lift by itself. Lifts cost a handling fee, storage is charged daily, and demurrage starts after two days.
+@item irextras:company_hq irextras:commodity_exchange irextras:travel_centre irextras:container_terminal irextras:shipping_container
+`/irextras company | market | pax | zone | fares | container`
+
+@entry sys_business | Business, Towns and the Port | irextras:stock_exchange
+Five more office desks run the business world. Each has real drawers, a shelf that shows its contents, and a company selector.
+
+1. **Railway Stock Exchange Board** - every listed company's price and change. Set QTY and PRICE, then BUY or SELL (money is held until matched). Directors LIST shares or ISSUE bonds. The TROPHY board shows mastery awards.
+2. **Regulator Office** - AUDIT runs a nine-check audit of a company with PASS / FAIL lamps and corrective actions. The STAMP prints the report. It also holds the capacity register: BID for train paths on busy corridors.
+3. **Insurance Desk** - QUOTE and SIGN cover, ASSESS claims. Papers filed in its EVIDENCE drawer really raise your claim's evidence score.
+4. **Town Hall Planning Board** - placing it founds a town. It shows population, growth and why, rail access, jobs, noise and CO2. Directors buy noise barriers, trees, solar and more, and BID on public-service tenders.
+5. **Port Berth** - a ship-to-shore crane. Ships call on a schedule. DISCHARGE, LOAD, TO TERMINAL, TRUCK IN / OUT. The crane works only with its key ON, the boom LOWERED, a ship alongside and wind under 20 m/s.
+@item irextras:stock_exchange irextras:regulator_office irextras:insurance_desk irextras:planning_board irextras:port_berth
+
+@entry sys_shops | Station Shops | irextras:coffee_kiosk
+Station shops are wide counters with real stock storage, a display shelf, a `12 V` terminal and mains. Their takings are paid to the station's operators each day. Stock rooms open only for the owner.
+
+**Newsstand.** It prints and sells "The Pride Rail Times", a real daily newspaper written each morning from what actually happened: punctuality, incidents, freight, the stock market, the weather and new stations. Stock it with paper and ink sacs. PRINT 1 / PRINT 5, BUY, AUTO PRINT key. The front board scrolls the headlines.
+
+**Coffee Kiosk.** Fill the bean hopper (cocoa beans), milk fridge (milk buckets) and cup store (paper). Turn the BOILER key and wait for READY at 0.9 bar. Pick SIZE and SHOTS, order, and the drink is made in front of you. It needs a CLEAN backflush every so many drinks.
+
+**Ticket Office Counter.** The clerk keys a destination, SINGLE or RETURN, and ISSUE prints a ticket from the paper stock. FARE TABLE prints every fare as a book.
+
+**Vending Machine** and **Retail Kiosk.** Fill the vending loading door, set PRICE, and BUY. With no mains it still sells, warm. The kiosk pays daily rent while OPEN and stocked.
+@item irextras:newsstand irextras:coffee_kiosk irextras:ticket_office irextras:vending_machine irextras:retail_kiosk
+Station passengers buy from all of these too.
+
+@entry sys_mail | Mail by Train | irextras:sorting_office
+Write letters, post them at a Sorting Office, and trains carry them between towns.
+
+1. Use Writing Paper + Envelope to write a letter: who it is to, and the message. Address it to a player, a player at a town, or a town's post office.
+2. Put it in the POSTING BOX at a Sorting Office. FRANK charges the postage and works out where it goes.
+3. SORT puts each letter in its town's pigeonhole (25 holes). BAG ties a hole into a sealed mail bag on the DESPATCH shelf.
+4. Driverless trains calling there take the bags their line can carry. A train with a TPO car (a car fitted with the TPO interior, or named mail / post / TPO) also takes loose letters and sorts them on the way.
+5. At the far office, OPEN BAGS hands letters to a delivery robot (with Pride Realms) or puts them on the PICKUP shelves. COLLECT gives you yours. REGISTER makes this office your PO box.
+
+WRAP makes a parcel from the wrapping drawer, with an addressed letter as the label. The AUTO key sorts, bags and opens by itself. Needs `12 V` and mains.
+@item irextras:sorting_office irextras:mail_paper irextras:mail_letter irextras:mail_parcel irextras:mail_bag
+@tip Mail lives in the records while it travels, so nothing is lost when chunks unload.
+
+@entry sys_travel | Pride Card, Phone and Baggage | irextras:pride_card
+**Pride Card.** A contactless stored-value card. Register a blank card at a Top-Up Machine. Tap IN at the start and OUT at the end on a fare gate or Card Reader. Fares follow the railway's zones. Daily capping: once today's fares reach the day-pass price, the rest of the day is free. A journey never tapped out pays the maximum fare. REPORT LOST hotlists your cards.
+
+**Pride Rail Phone.** Right-click for the app: journey PLAN between stations, LIVE departures, WALLET, your company's TRAINS, and ALERTS.
+
+**Left Luggage Lockers.** Twelve lockers. Pick hours, RENT, set a 4-digit PIN. Wrong PINs lock it out with a tamper alarm. No power keeps every door locked.
+
+**Baggage.** At the Check-In Desk put bags on the scale, pick DEST, WEIGH, TAG. You get a claim tag. Belts carry bags to the Baggage Hall; trains with a baggage car take them, and they come off onto the destination's reclaim carousel. Show your tag to CLAIM.
+
+**Park & Ride.** The Pay Station's sign counts real parked vehicles. Entry barriers issue a parking ticket; pay at the machine or by card. If your card made a rail journey since you parked, you pay the park & ride rate.
+@item irextras:pride_card irextras:rail_phone irextras:card_reader irextras:card_topup irextras:left_luggage irextras:parcel_lockers
+@item irextras:bag_checkin irextras:bag_belt irextras:bag_hall irextras:bag_tag irextras:park_barrier irextras:park_pay
+`/irextras travel` shows cards, bags, parking and lockers.
+
+@entry sys_station_life | Buses, Taxis, Hotel and Pub | irextras:hotel_reception
+**Buses.** Bus Bay poles set a ROUTE (1-4) and STOP order (1-8). The Bus Departure Board runs each route: with its SERVICE key on it sends a bus every HEADWAY minutes. Buses drive the roads bay to bay. Right-click a bus to board and pay.
+
+**Taxis.** At a Taxi Rank pick DEST and CALL. A taxi arrives; get in and it drives you there with the meter running (night x1.5, holiday x2).
+
+**Hotel.** The Reception Desk lets rooms with a Hotel Room Lock beside an iron door. Pick a ROOM, NIGHTS and RATE, CHECK IN, and a Room Key Card is cut for that lock. CHECK OUT re-keys the lock. The Room Wardrobe and its 9-slot safe open only for the guest.
+
+**Pub.** The Pub Bar has three taps. ALE is a hand pump and needs no power; LAGER and CIDER need `12 V` and mains. CHANGE KEGS taps new kegs from the cellar. ORDER sends a dish to the Pub Kitchen. The kitchen has a fryer, grill, oven and hob; with the CHEF key on it cooks orders itself. Frying without the HOOD fan fills it with smoke and a fire alarm.
+
+**Step-free boarding.** The Accessibility Boarding Lift raises a person to the train floor; the Platform Gap Filler slides a plate over the gap when a train stops. Both are interlocked with the train.
+@item irextras:bus_bay irextras:bus_departures irextras:taxi_rank irextras:hotel_reception irextras:room_lock irextras:room_key
+@item irextras:room_wardrobe irextras:pub_bar irextras:pub_kitchen irextras:boarding_lift irextras:gap_filler
+`/irextras stnlife selftest | bus | taxi | hotel | pub | lift`
+
+@entry sys_crew | Train Crew and Ticket Inspectors | irextras:crew_office
+Hire railway staff and you can see them at work: drivers, guards and ticket inspectors in uniform.
+
+**Crew Office.** A three-block room with a roster board, sign-on terminal, four lockers, a fridge, a notice ledge and a break room kettle (fill it with a water bucket, BOIL on mains; a brew eases fatigue). HIRE takes on a driver, guard or inspector. SHIFT and LEN set their diagram. ALLOC puts a driver or guard on a train. BEAT gives a guard or inspector a line. The AUTO key runs the diagrams.
+
+Crew sign on, walk to their train, drive or ride it, take breaks and walk back. A guard steps out at every stop, checks the doors, blows the whistle and gives the right-away. A train with a guard waits for that.
+
+**Revenue Protection Office.** Inspectors check tickets on trains and platforms. Players are checked against their real ticket. No ticket means a warning or a gentle penalty fare - never anything hostile. The CASE FILE lists every case; WAIVE refunds one. The PENALTY selector sets warn only, warn first, or penalty fare.
+@item irextras:crew_office irextras:revenue_office irextras:crew_desk irextras:driver_assessor
+`/irextras crew` lists everyone. Nothing happens until someone is hired.
+
+@entry sys_passengers | Passengers | irextras:ticket_machine
+Passengers are simulated as numbers per station, so thousands of them cost almost nothing.
+
+**Demand.** Each named station has a catchment: towns within 192 blocks, jobs at industries within 128, and the station type. It makes passengers by time of day (morning and evening peaks, quiet nights) and by how good the service is.
+
+**Riding.** A driverless train at a station lets off whoever is going there, and takes on as many as fit. The rest wait.
+
+**Fares and satisfaction.** Zone fares (or distance or flat), peak +30 %, night -20 %. Satisfaction comes from punctuality, crowding, waiting time, facilities and cleanliness, and feeds back into demand. Trains 15+ minutes late refund half the fare.
+
+**Visible passengers.** Near players, the station draws its passengers as people. They come in, buy tickets, go through the gates, wait on benches, board through the open doors and get off. They are only a picture of the numbers: they are never saved and can never be hit by a train.
+@item irextras:ticket_machine irextras:ticket_gate irextras:arrivals_board irextras:station_master
+`/irextras pax` lists station passengers.
+
+@entry sys_interiors | Walk-In Train Interiors | irextras:interior_kit
+Passenger cars can have real interiors you walk around in while the train runs.
+
+Right-click inside or next to an Immersive Railroading passenger car with the Interior Fitting Kit. Pick COACH, CAFE, SLEEPER, automatic (by the car's name) or none. Cars named dining, sleeper or coach can fit themselves automatically.
+
+Inside, the furniture works: seats you sit in, a fridge, racks and tables that hold items, a cafe till that sells for Pride coins, a kettle and espresso boiler, fresh-water and waste tanks, toilet locks, berths you sleep in, passenger alarms, a saloon camera and next-stop screens. A TPO interior sorts mail on the move.
+@item irextras:interior_kit
+`/irextras interior list | info | fit | selftest`
+
+@entry sys_signs | Train Signs and Railway Signs | irextras:rail_sign
+**Destination boards.** Pride Rail cars have orange dot-matrix boards outside. Text steps along like a real LED board, flipping between destination, next stop and train name. Inside, screens show the next stop, a clock and the speed. The whole consist follows its locomotive.
+
+Set them with `/irextras sign <text|auto|off>` or the Control Center. AUTO shows the line and next stop from the autopilot.
+
+**Animated GIFs.** Drop any `.gif` into `config/irextras/screens/` and the train screens play it. Pride and trans flag waves are built in.
+
+**Railway Sign.** One lineside sign block that can show many faces. Right-click with the Signal Wrench to cycle faces; CUSTOM carries your own text. It can be resized.
+@item irextras:rail_sign irextras:signal_wrench
+
+@entry sys_weather | Railway Weather | irextras:weather_station
+Weather is worked out every 5 seconds per 64 x 64 block cell where trains run. It uses Weather2 when installed, else vanilla rain.
+
+1. **Snow and ice.** Snow lies on open track below 0.5 °C. 150 mm = 60 km/h, 300 mm = 30, 500 mm closes the line. Frozen points will not move unless a Points Heater cabinet is heating them.
+2. **Flooding.** Rain fills the track bed. Water at the rail head = 30 km/h; 150 mm over closes it. Box Culverts drain passively (clear their screen after storms); Drainage Pump Stations run duty and standby pumps on power.
+3. **Heat.** Hot rail brings watch, 90 km/h, 50 km/h and buckle risk. The Rail Temperature Monitor takes a PATROL, BALLAST (16 gravel) and REPAIR (6 iron ingots).
+4. **Visibility.** Rain, snow, fog and dust shorten the view. Under 200 m = 60 km/h, under 80 m = 40 km/h for lineside-signalled trains.
+
+The Lineside Weather Station sends its cell's readings to the Control Center.
+
+**Weather trains.** A loco with the Snowplough Attachment (or named plough) clears snow. Trains tagged SANDITE clean leaf film; DEICER trains clear wire ice. The Weather Train Depot Desk plans and calls them, by hand or AUTO.
+@item irextras:weather_station irextras:points_heater irextras:culvert irextras:pump_station irextras:rail_temp_monitor irextras:wx_depot_desk
+@item irextras:snow_plough irextras:flood_sensor
+`/irextras weather` and `/irextras wxtrain` inspect it all.
+
+@entry sys_cine | Photo Mode and TV Coverage | irextras:camera_tripod
+Press `F6` for photo mode. Your screen is drawn from a free camera while your player stays exactly where it is.
+
+Views: `1` FREE, `2` CHASE, `3` SIDE, `4` CAB, `5` HELI ORBIT, `6` FLYBY, `7` TRACKSIDE, `8` PATH, `9` REPLAY. Fly with WASD, Space and Shift. The wheel zooms. The arrow keys pick the train. `R` adds a waypoint and `P` plays the path. The inventory key opens the photo-mode panel. `F1` hides the HUD, `F2` takes a screenshot, `F6` leaves.
+
+**Replays.** With a powered Event Recorder, REPLAY flies back through the last 15 minutes as ghost trains you can chase or orbit.
+
+**Trackside TV Camera.** A tripod camera that follows the nearest train. Its CAM thumbwheel numbers it 1-8.
+
+**Director Desk.** A vision mixer: CAM 1-8 and the virtual views on preview, CUT to program, a shot list that loops, ON AIR key, letterbox and zoom. WATCH puts your own screen on the program output. Needs `12 V` and `120 / 240 V AC`.
+@item irextras:camera_tripod irextras:director_desk
+
+@entry sys_drones | Inspection Drones | irextras:drone
+A Drone Dock is the base an inspection drone lives in: a charging pad on top, a six-slot battery bay and the airframe hangar inside.
+
+**Missions.** Pick TRACK, OHLE, STRUCTURES or TUNNEL, the length, direction and height, turn ARM and press LAUNCH. The drone follows the track from the dock, inspects as it flies, and comes home. AUTO patrols on an interval. RETURN, HOLD, RESUME and E-STOP work it. PRINT gives the last flight's report.
+
+**What it finds.** Track defects, damaged assets, hot spots by thermal camera, worn or iced contact wire, vegetation, obstructions and deep snow. Each finding is a work order and a bookmark on its CCTV recording. It can call a plough or de-icing train.
+
+It is also a CCTV camera. Fly it by hand from the CCTV desk joystick or the Drone Handheld Controller. It refuses heavy rain, snow, thunder and strong wind, and lands where it is if it runs flat.
+@item irextras:drone_dock irextras:drone irextras:drone_battery irextras:drone_controller
+Power: `12 V` for the electronics, `120 / 240 V AC` for the charger.
+
+@entry sys_road | Road Traffic and Trams | irextras:traffic_signal
+**Road traffic.** Cars, vans, trucks and buses drive the roads near players. They queue at closed level crossings, stop at red lights, keep their distance and wait for people. They are never saved, so they never pile up.
+
+**Traffic Signal Controller.** The roadside cabinet runs a junction: traffic heads in phase groups A-D, pedestrian units and tram signals within 48 blocks. MODE: AUTO (vehicle-actuated, with tram priority), FIXED, MANUAL, FLASH, OFF.
+
+**Pedestrian Crossing Unit.** PUSH, then wait for the green man.
+
+**Trams.** Stock tagged TRAM (by name or `/irextras tram tag`) drives on line of sight, stops for road vehicles and people, obeys white-bar tram signals and stops at Tram Stops. Detection Loops call tram priority. Tram Stops show the next three trams. Tramway OHLE Poles carry the wire and show LINE LIVE or DEAD.
+@item irextras:traffic_controller irextras:traffic_signal irextras:ped_unit irextras:tram_signal irextras:tram_loop irextras:tram_stop
+@item irextras:ticket_validator irextras:tram_edge irextras:tram_pole irextras:tram_road
+`/irextras road status` and `/irextras tram list`.
+
+@entry sys_rides | Cable Cars and Funiculars | irextras:ropeway_station
+Build gondolas, aerial trams and funiculars with real machine rooms.
+
+1. Place two stations (Ropeway Station or Funicular Station), pylons stacked from Pylon Sections, a Machine Room, a Control Desk and a Tension Weight.
+2. Sneak-right-click the air with the Haul Rope Spool to pick GONDOLA, AERIAL TRAM or FUNICULAR. Click station A, each pylon top in order, then station B. A funicular follows its laid track by itself.
+3. Feed the Machine Room from the grid (`480 V`, `4.16 kV` or `13.8 kV` 3-phase). Give the desk and stations `12 V`.
+4. At the desk: ENABLE key, START. Right-click a cabin to board, sneak to leave.
+
+Safety is real: E-stops everywhere, wind limits, rope position detectors, brakes that fall when hydraulic pressure is lost, motor overheating and door interlocks. Faults latch until RESET.
+@item irextras:ropeway_station irextras:funicular_station irextras:ropeway_machine irextras:ropeway_desk irextras:ropeway_tension irextras:ropeway_pylon
+@item irextras:funicular_track irextras:rope_spool
+
+@entry sys_modelrail | The Model Railway | irextras:model_railway_controller
+A working model railway on a table. Build a 2x2 to 4x4 square of Model Railway Tables with the Control Desk at its front.
+
+Right-click the table or desk to open the layout editor: lay track, points and signals, and place trains from the Mini Rolling Stock in the desk's stock box.
+
+The desk has two cab controllers (speed 0-8, direction, STOP), points P1-P6, signals S1-S4, a power key and E-stop, and MODE: MANUAL, AUTO signalling, or MIRROR of the real railway. Too fast on a curve derails (RE-RAIL). Two trains touching shorts the track and trips the power until RESET. Needs `12 V` and mains for the track transformer.
+@item irextras:model_railway_controller irextras:model_railway_table irextras:mini_stock
+The same tables carry the 3D Railway Digital Twin - see [[sys_scada]].
+
+@entry sys_emergency | Emergency Services | irextras:fire_station
+Fire, Ambulance and Police Stations answer railway incidents: derailments, fires, dangerous goods and evacuations.
+
+With the AUTO key on, the nearest suitable station turns out by itself. Or pick an incident with INC and press DISPATCH. The vehicle drives the roads with lights and siren. A police car puts up a cordon. An ambulance on scene takes you aboard if you are hurt.
+
+What is in the lockers matters: water buckets for the fire crew, golden apples or potions for the paramedics, fences for the police cordon. CREW sets the fire crew size. Needs `12 V` and mains.
+@item irextras:fire_station irextras:ambulance_station irextras:police_station irextras:police_cordon
+`/irextras ems list | runs | send | recall`
+
+@entry sys_control_room | The Control Room | irextras:ops_wall
+Big railways need more than one dispatcher. These desks split the work.
+
+1. **Regional Operations Wall** - wall tiles join into one video wall up to 6 x 4. Modes OVERVIEW, LINES, ALARMS and REGION.
+2. **Train Regulation Desk** - pick a driverless train and HOLD, REGULATE (keep an even headway), SHORT-TURN, CANCEL or RELEASE it. The REGULATOR STOP mushroom holds every train in its territory.
+3. **Timetable Recovery Calculator** - CALC forecasts every train three ways: booked, as running, and revised. AUTHORISE + APPLY puts the revised plan on the trains.
+4. **Network Partition Controller** - splits the railway into up to 8 dispatcher territories.
+5. **Traffic Priority Selector** - a knob per class (emergency, passenger, mail, perishables, freight) and a policy mode. AUTHORISE + APPLY puts it in force.
+6. **Dispatcher Handover Terminal** - OFFER freezes a shift report. The incoming dispatcher must read all five sections before ACCEPT.
+@item irextras:ops_wall irextras:regulation_desk irextras:recovery_calculator irextras:partition_controller irextras:priority_selector irextras:handover_terminal
+
+@entry sys_scada | SCADA Showpieces and Training | irextras:master_console
+**3D Railway Digital Twin.** A desk in front of a 2x2 to 4x4 block of Model Railway Tables. The table shows a live 3D miniature of the real network: trains in line colours, stations, substations coloured by load, factories. ROTATE, ZOOM, PAN, FOLLOW.
+
+**Master Railway Systems Engineering Console.** SUBSYSTEM picks GRID, RAIL, FACTORY, ALARMS or MAINTENANCE. Step through real items and operate them through their own controls. Commands need the AUTHORITY key.
+
+**Desk Builder.** Build your own desk: a Desk Builder Controller with modules in a row - Screen, Button Bank, Rotary Encoders, Key Switch, Gauges, Joystick. Bind each control with the Signal Wrench to any machine's control. The machine's own interlocks still apply.
+
+**Scenario Selector Desk.** Eight challenge buttons start real exercises: BLACKOUT, BLOCKED TUNNEL, SEVERE WEATHER, FREIGHT DISRUPTION, COMMS PARTITION, TUNNEL FIRE, FIBRE CUT, PIS LOSS. It grades how fast operators respond.
+
+**Operator Training Simulator.** Graded lessons in four courses - SIGNALS, BREAKERS, TRACTION, DISPATCH - five levels each. The INSTRUCTOR key enables fault injection. Safety-critical errors fail the lesson.
+@item irextras:digital_twin irextras:master_console irextras:desk_controller irextras:desk_mod_screen irextras:scenario_desk irextras:training_simulator
+`/irextras big7 selftest` checks all five.
+
+@entry sys_belts_pipes | Belts, the Belt Tunnel and Pipes | irextras:belt_tunnel
+**Belt Conveyors** (yellow 1 m/s, red 2 m/s, blue 3 m/s) carry 4 loads a block, curve, ramp and merge on their own and run flush into hatches and inventories. A line needs a drive: an **Electric Motor** (`480 V`) with its shaft end against any belt. The lamp on the left rail shows the line: green running, amber stopped, red E-STOP.
+
+@item irextras:conveyor irextras:conveyor_fast irextras:conveyor_express irextras:belt_tunnel
+@recipe irextras:belt_tunnel
+
+The **Belt Tunnel** sits ON a flat belt (place it on top). Where that belt ends, the tunnel decides where each load goes: straight on, or out of a side opening onto a belt running away or into a chest / hatch beside the belt.
+
+@table Click | With | Does
+@table an opening | an item | filter: only that
+@table an opening | sneak, empty | clear filter
+@table a side | empty hand | OUT / IN / OFF
+@table the roof | empty hand | sorting mode
+
+**SPLIT** gives every open output an even share, **ROUND ROBIN** whole loads in turn, **OVERFLOW** straight on first and the sides when it is full. An item that matches a filter only leaves by filtered openings; everything else only by the unfiltered ones. A side set to **IN** pulls up to 16 items at a time out of the inventory beside it onto the belt. The roof shows each opening's filter, role and count; a redstone signal holds the tunnel.
+@tip No output free? The load waits under the tunnel and the belt backs up - nothing is lost.
+
+@page
+**Steel Pipe** carries any fluid at `250 mB/t` and joins onto any mod's tanks and pipes; every joint is a bolted flange, and a stand (on the ground) or a hanger rod (under a ceiling) fits itself. The **Gate Valve** shows OPEN / SHUT on its collar and its handwheel rises with the stem; redstone holds it shut (HELD). The **Flow Meter** reads L/s on all four dials.
+@item irextras:pipe irextras:gate_valve irextras:flow_meter

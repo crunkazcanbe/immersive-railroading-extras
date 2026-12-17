@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/static_test_bay",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [1.406, -0.703, 0], "scale": [0.263, 0.263, 0.263]}}
+}

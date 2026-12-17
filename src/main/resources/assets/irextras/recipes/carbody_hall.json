@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "MCM",
+  "FRF",
+  "PGP"
+ ],
+ "key": {
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "R": {
+   "item": "minecraft:piston"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  }
+ },
+ "result": {
+  "item": "irextras:carbody_hall"
+ }
+}

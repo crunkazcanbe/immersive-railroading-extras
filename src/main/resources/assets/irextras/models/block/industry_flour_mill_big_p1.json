@@ -1,0 +1,250 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/industry_flour_mill_big_p1006.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_industry_flour_mill_big_p1",
+"particle": "irextras:blocks/bb_industry_flour_mill_big_p1"
+},
+"elements": [
+{
+"__comment": "plansifter",
+"from": [
+11.212,
+8.012,
+7.412
+],
+"to": [
+20.388,
+13.988,
+16.588
+],
+"faces": {
+"north": {
+"uv": [
+6.0,
+0.5,
+10.5,
+3.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+6.0,
+0.5,
+10.5,
+3.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+0.5,
+10.5,
+3.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+0.5,
+10.5,
+3.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+5.0,
+5.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+5.0,
+5.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "sieve stack",
+"from": [
+11.147,
+8.997,
+7.997
+],
+"to": [
+11.203,
+9.803,
+16.003
+],
+"faces": {
+"west": {
+"uv": [
+11.5,
+0.5,
+15.5,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "sieve stack",
+"from": [
+11.1395,
+10.5895,
+7.9895
+],
+"to": [
+11.2105,
+11.4105,
+16.0105
+],
+"faces": {
+"west": {
+"uv": [
+11.5,
+0.5,
+15.5,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "sieve stack",
+"from": [
+11.132,
+12.182,
+7.982
+],
+"to": [
+11.218,
+13.018,
+16.018
+],
+"faces": {
+"west": {
+"uv": [
+11.5,
+0.5,
+15.5,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "sifter label",
+"from": [
+12.0045,
+12.6045,
+7.3545
+],
+"to": [
+19.5955,
+13.5955,
+7.3955
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+6.0,
+4.5,
+6.5
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

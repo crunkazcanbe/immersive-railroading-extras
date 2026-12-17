@@ -1,0 +1,301 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/pf_sawmill_big_p1021.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_pf_sawmill_big_p10",
+"particle": "irextras:blocks/bb_pf_sawmill_big_p10"
+},
+"elements": [
+{
+"__comment": "saw carriage beam",
+"from": [
+-11.188,
+1.612,
+14.612
+],
+"to": [
+-10.412,
+11.588,
+15.188
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+1.0,
+2.0,
+11.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+1.0,
+2.0,
+11.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+1.0,
+1.0,
+2.0,
+11.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+1.0,
+1.0,
+2.0,
+11.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+11.0,
+1.0,
+12.0,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+11.0,
+1.0,
+12.0,
+2.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "panel saw blade",
+"from": [
+-11.7155,
+5.0845,
+14.4045
+],
+"to": [
+-9.8845,
+6.9155,
+14.5955
+],
+"faces": {
+"north": {
+"uv": [
+4.0,
+1.0,
+6.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+4.0,
+1.0,
+6.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+8.0,
+1.0,
+9.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+8.0,
+1.0,
+9.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+13.0,
+3.0,
+14.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+13.0,
+3.0,
+14.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "panel saw blade",
+"from": [
+-11.723,
+5.077,
+14.397
+],
+"to": [
+-9.877,
+6.923,
+14.603
+],
+"faces": {
+"north": {
+"uv": [
+4.0,
+1.0,
+6.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+4.0,
+1.0,
+6.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+8.0,
+1.0,
+9.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+8.0,
+1.0,
+9.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+13.0,
+3.0,
+14.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+13.0,
+3.0,
+14.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+-10.8,
+6.0,
+14.5
+],
+"axis": "z",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

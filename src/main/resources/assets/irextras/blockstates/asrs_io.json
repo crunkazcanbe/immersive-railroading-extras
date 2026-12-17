@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:asrs_io"
+  },
+  "facing=east": {
+   "model": "irextras:asrs_io",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:asrs_io",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:asrs_io",
+   "y": 270
+  }
+ }
+}

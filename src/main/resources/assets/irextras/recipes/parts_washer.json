@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PBP",
+  "HCM",
+  "PDP"
+ ],
+ "key": {
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  },
+  "C": {
+   "item": "minecraft:cauldron"
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "D": {
+   "item": "irextras:part",
+   "data": 2
+  }
+ },
+ "result": {
+  "item": "irextras:parts_washer"
+ }
+}

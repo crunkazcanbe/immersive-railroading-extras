@@ -16,7 +16,9 @@ import net.minecraft.world.World;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TileNXDesk extends TileRailDisplay implements com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileNXDesk extends TileRailDisplay implements com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- 12 V terminal + the fascia function buttons (requested feature): ALL SIG ON cancels every route (signals back
     // to danger), EMERG REPL does that and bars new routes until pressed again, CANCEL drops a half-set entrance, LAMP
     // TEST lights every button for 3 s, DAY NIGHT dims the panel, ALARM ACK acknowledges the alarm list.

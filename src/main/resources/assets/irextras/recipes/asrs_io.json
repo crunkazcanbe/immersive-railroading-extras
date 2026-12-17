@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "BCB",
+  "MRM",
+  "FFF"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "C": {
+   "item": "minecraft:chest"
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  }
+ },
+ "result": {
+  "item": "irextras:asrs_io"
+ }
+}

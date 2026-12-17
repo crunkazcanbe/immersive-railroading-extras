@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:handover_terminal"
+  },
+  "facing=east": {
+   "model": "irextras:handover_terminal",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:handover_terminal",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:handover_terminal",
+   "y": 270
+  }
+ }
+}

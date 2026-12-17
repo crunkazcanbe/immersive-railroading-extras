@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:signal_data_logger"
+  },
+  "facing=east": {
+   "model": "irextras:signal_data_logger",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:signal_data_logger",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:signal_data_logger",
+   "y": 270
+  }
+ }
+}

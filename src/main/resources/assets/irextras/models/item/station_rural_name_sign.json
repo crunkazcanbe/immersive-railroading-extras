@@ -1,1 +1,3 @@
-{"parent": "irextras:block/station_rural_name_sign"}
+{"parent": "irextras:block/station_rural_name_sign",
+  "display": {"gui": {"rotation": [0, 0, 0], "translation": [0, -0.938, 0], "scale": [0.469, 0.469, 0.469]}}
+}

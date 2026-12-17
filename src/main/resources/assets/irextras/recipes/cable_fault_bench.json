@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SMQ",
+  "CKC",
+  "WTW"
+ ],
+ "key": {
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 21
+  },
+  "Q": {
+   "item": "irextras:part",
+   "data": 16
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "K": {
+   "item": "irextras:part",
+   "data": 15
+  },
+  "W": {
+   "item": "minecraft:planks",
+   "data": 0
+  },
+  "T": {
+   "item": "minecraft:crafting_table"
+  }
+ },
+ "result": {
+  "item": "irextras:cable_fault_bench"
+ }
+}

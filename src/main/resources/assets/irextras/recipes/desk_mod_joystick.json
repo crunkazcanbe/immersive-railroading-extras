@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " L ",
+  "PCP",
+  " P "
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lever"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "irextras:desk_mod_joystick"
+ }
+}

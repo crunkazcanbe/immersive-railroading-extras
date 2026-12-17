@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/rail_renewal_train",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-0.214, 3, 0], "scale": [0.257, 0.257, 0.257]}}
+}

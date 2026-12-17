@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SCS",
+  "BWB",
+  "FMF"
+ ],
+ "key": {
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "B": {
+   "item": "minecraft:brick_block"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  }
+ },
+ "result": {
+  "item": "irextras:continuous_caster"
+ }
+}

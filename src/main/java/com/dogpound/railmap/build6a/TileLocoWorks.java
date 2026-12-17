@@ -124,15 +124,24 @@ public class TileLocoWorks extends DepotTile {
         boolean pax = d instanceof CarPassengerDefinition || d instanceof LocomotiveDefinition ld && ld.isCabCar();
         int wheelsets = len < 9 ? 2 : len > 19 && loco ? 6 : 4;
         List<Req> r = new ArrayList<>();
-        r.add(new Req("Reinforced Steel Plate", part(ItemPart.Part.PLATE), (int) Math.ceil(t / 8) + (steam ? (int) Math.ceil(t / 12) : 0)));
+        boolean real = com.dogpound.railmap.final9.F9Config.realisticWorks;   // batch 9 #10 REALISTIC mode: major components instead of raw parts
+        if (!real) r.add(new Req("Reinforced Steel Plate", part(ItemPart.Part.PLATE), (int) Math.ceil(t / 8) + (steam ? (int) Math.ceil(t / 12) : 0)));
         r.add(new Req("Machine Frame", part(ItemPart.Part.FRAME), 1 + (int) (t / 40)));
-        r.add(new Req("Wheelset", spare(ItemSpare.Spare.WHEELSET), wheelsets));
-        r.add(new Req("Ball Bearing", part(ItemPart.Part.BEARING), wheelsets * 2));
+        if (real && !steam && wheelsets >= 4) r.add(new Req("Certified Bogie", com.dogpound.railmap.final9.Components.of(com.dogpound.railmap.final9.Components.Kind.BOGIE), wheelsets / 2));
+        else if (real) r.add(new Req("Certified Wheelset", com.dogpound.railmap.final9.Components.of(com.dogpound.railmap.final9.Components.Kind.WHEELSET), wheelsets));
+        else {
+            r.add(new Req("Wheelset", spare(ItemSpare.Spare.WHEELSET), wheelsets));
+            r.add(new Req("Ball Bearing", part(ItemPart.Part.BEARING), wheelsets * 2));
+        }
         r.add(new Req("Brake Block Set", spare(ItemSpare.Spare.BRAKE_BLOCKS), 1));
         r.add(new Req("Coupler Knuckle", spare(ItemSpare.Spare.COUPLER), 2));
         r.add(new Req("Control Circuit", part(ItemPart.Part.CIRCUIT), loco ? 3 : pax ? 2 : 1));
+        if (diesel && (com.dogpound.railmap.engine9.Engine9Config.locoWorksNeedEngine || real))   // batch 9 #8: a test-cell certified engine
+            r.add(new Req("Certified Diesel Engine", com.dogpound.railmap.engine9.ItemEngine9::certified, 1));
+        if ((diesel || real && loco && !steam) && (com.dogpound.railmap.engine9.Engine9Config.locoWorksNeedMotors || real))   // batch 9 #9: bench-certified traction motors
+            r.add(new Req("Certified Traction Motor", s -> ItemSpare.is(s, ItemSpare.Spare.TRACTION_MOTOR) && s.hasTagCompound() && s.getTagCompound().hasKey("p7cert"), wheelsets));
         if (diesel) {
-            r.add(new Req("Motor Core", part(ItemPart.Part.MOTOR), wheelsets));
+            if (!com.dogpound.railmap.engine9.Engine9Config.locoWorksNeedMotors && !real) r.add(new Req("Motor Core", part(ItemPart.Part.MOTOR), wheelsets));
             r.add(new Req("Gearbox", part(ItemPart.Part.GEARBOX), wheelsets / 2));
             r.add(new Req("Cooling Fan", part(ItemPart.Part.FAN), 2));
         }
@@ -141,6 +150,8 @@ public class TileLocoWorks extends DepotTile {
             r.add(new Req("Steel Shaft", part(ItemPart.Part.SHAFT), 2));
             r.add(new Req("Spring", part(ItemPart.Part.SPRING), 4));
         }
+        if (steam && (com.dogpound.railmap.body9.Body9Config.locoWorksNeedsBoiler || real)) r.add(new Req("Certified Boiler (Boiler Shop)", com.dogpound.railmap.body9.ItemBody9::certBoiler, 1));   // batch 9 #6
+        if (com.dogpound.railmap.body9.Body9Config.locoWorksNeedsShell || real && !steam) r.add(new Req("Carbody Shell (Carbody Hall)", com.dogpound.railmap.body9.ItemBody9::shell, 1));   // batch 9 #7
         if (pax || loco) r.add(new Req("Glass Pane", s -> !s.isEmpty() && s.getItem() == Item.getItemFromBlock(Blocks.GLASS_PANE), pax ? (int) Math.max(4, len / 2) : 4));
         return r;
     }
@@ -311,7 +322,7 @@ public class TileLocoWorks extends DepotTile {
                 t[0] = cut(d.name().toUpperCase(Locale.ROOT), 30);
                 t[1] = String.format(Locale.ROOT, "%s %dMM %dT", cat(d), Math.round(g.value() * 1000), Math.round(tn));
                 t[2] = String.format(Locale.ROOT, "BUILD %d MIN PARTS %d%%", Math.round(needTicks(d, g) / 1200.0), availPct(bill));
-                t[3] = String.format(Locale.ROOT, "%d/%d IN CATALOGUE", Math.max(1, l.indexOf(d) + 1), l.size());
+                t[3] = String.format(Locale.ROOT, "%d/%d IN CATALOGUE", Math.max(1, l.indexOf(d) + 1), l.size()) + (com.dogpound.railmap.final9.F9Config.realisticWorks ? " REAL" : "");
             }
             case 1 -> {
                 int i = 0;

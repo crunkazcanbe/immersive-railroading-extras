@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "HCH",
+  "TPT",
+  "IMI"
+ ],
+ "key": {
+  "H": {
+   "item": "minecraft:hopper"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "T": {
+   "item": "minecraft:piston"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 4
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  }
+ },
+ "result": {
+  "item": "irextras:plastic_moulding"
+ }
+}

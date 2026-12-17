@@ -1,7 +1,166 @@
 {
- "parent": "irextras:block/cable_core_thin",
- "textures": {
-  "jacket": "irextras:blocks/cable_lv",
-  "particle": "irextras:blocks/cable_lv"
- }
+"format_version": "1.21.11",
+"credit": "Made with Blockbench",
+"textures": {
+"0": "irextras:blocks/cable_lv",
+"particle": "irextras:blocks/cable_lv"
+},
+"elements": [
+{
+"name": "joint",
+"from": [
+7,
+0,
+7
+],
+"to": [
+9,
+2,
+9
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+2,
+1.4
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0,
+0,
+2,
+1.4
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0,
+0,
+2,
+1.4
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0,
+0,
+2,
+1.4
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0,
+0,
+2,
+2
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0,
+0,
+2,
+2
+],
+"texture": "#0"
+}
+}
+},
+{
+"name": "joint top",
+"from": [
+7,
+0,
+7
+],
+"to": [
+9,
+3,
+9
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+1.4,
+2
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0,
+0,
+1.4,
+2
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0,
+0,
+1.4,
+2
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0,
+0,
+1.4,
+2
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0,
+0,
+1.4,
+1.4
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0,
+0,
+1.4,
+1.4
+],
+"texture": "#0"
+}
+}
+}
+]
 }

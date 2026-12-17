@@ -1,0 +1,181 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/final_assembly_hall_big_p1001.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_final_assembly_hall_big_p1",
+"particle": "irextras:blocks/bb_final_assembly_hall_big_p1"
+},
+"elements": [
+{
+"__comment": "pit light",
+"from": [
+8.632,
+1.582,
+20.362
+],
+"to": [
+9.868,
+2.418,
+20.438
+],
+"faces": {
+"south": {
+"uv": [
+0.25,
+0.25,
+1.5,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "pit light",
+"from": [
+15.142,
+1.592,
+20.372
+],
+"to": [
+16.358,
+2.408,
+20.428
+],
+"faces": {
+"south": {
+"uv": [
+0.25,
+0.25,
+1.5,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "pit light",
+"from": [
+21.662,
+1.612,
+20.392
+],
+"to": [
+22.838,
+2.388,
+20.408
+],
+"faces": {
+"south": {
+"uv": [
+0.25,
+0.25,
+1.5,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "pit light",
+"from": [
+28.152,
+1.602,
+20.382
+],
+"to": [
+29.348,
+2.398,
+20.418
+],
+"faces": {
+"south": {
+"uv": [
+0.25,
+0.25,
+1.5,
+1.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

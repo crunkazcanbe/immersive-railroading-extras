@@ -42,7 +42,9 @@ import java.util.HashMap;
  * <p>
  * Redstone: a pulse while it reports, strength 15 on a defect, 8 on a clean train.
  */
-public class TileDefectDetector extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileDefectDetector extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- the amber warning lamp on the roof, live (requested feature): flashes for a minute after a train with a
     // defect (12 V; dark without it). Real detectors have no outside buttons, so there are none. Also on the WIRED page.
     private final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();
@@ -90,6 +92,9 @@ public class TileDefectDetector extends TileEntity implements ITickable, com.dog
         l.add(com.dogpound.railmap.settings.Setting.choice(r, "detail", "Report", "How much it says", "Full", "Full", "Short", "Defects only", "Silent"));
         l.add(com.dogpound.railmap.settings.Setting.num(r, "radio", "Radio range", "Players this close hear it", 128, 16, 2048, 16, "blocks"));
         l.add(com.dogpound.railmap.settings.Setting.bool(r, "repeat", "Repeat the defect", "Real detectors say it twice", true));
+        l.add(com.dogpound.railmap.settings.Setting.bool(r, "voice", "Spoken (American voice)", "The report is spoken in each listener's radio, like the real talking detectors", true));
+        l.add(com.dogpound.railmap.settings.Setting.bool(d, "hotbox", "Hot box / hot wheel scanner", "A car rolling past with its hand brake on has hot wheels: 'hot box, axle N'", true));
+        l.add(com.dogpound.railmap.settings.Setting.bool(d, "dragging", "Dragging equipment detector", "A derailed car still being hauled drags: 'dragging equipment, axle N'", true));
         l.add(com.dogpound.railmap.settings.Setting.bool(r, "temperature", "Read the temperature", "", true));
         l.add(com.dogpound.railmap.settings.Setting.bool(r, "axles", "Read the axle count", "", true));
         l.add(com.dogpound.railmap.settings.Setting.bool(r, "actionbar", "Also show above the hotbar", "", false));
@@ -120,6 +125,10 @@ public class TileDefectDetector extends TileEntity implements ITickable, com.dog
     private int stoppedFor;
     private int output;
     private int outputTicks;
+    /** 12-06: real inspection of the IR cars going by: hot box (hand brake on while rolling), dragging equipment (derailed) */
+    private final Set<java.util.UUID> inspected = new HashSet<>();
+    private int axleIndex;
+    private String hardDefect;
 
     public void setName(String n) {
         name = n == null ? "" : n.trim();
@@ -185,6 +194,7 @@ public class TileDefectDetector extends TileEntity implements ITickable, com.dog
         }
         lastSeen.clear();
         lastSeen.putAll(now);
+        if (present) try { inspect(); } catch (LinkageError | RuntimeException ignored) { }
         if (present) {
             passing = true;
             clearFor = 0;
@@ -192,6 +202,30 @@ public class TileDefectDetector extends TileEntity implements ITickable, com.dog
             clearFor += 10;
             if (clearFor >= cfg.num("clear") * 20) report();
         }
+    }
+
+    /** look at every IR car within reach, once per pass, in the order they reach the detector */
+    private void inspect() {
+        if (!net.minecraftforge.fml.common.Loader.isModLoaded("immersiverailroading")) return;
+        double cx = pos.getX() + 0.5, cz = pos.getZ() + 0.5, r = cfg.num("range") + 2;
+        for (cam72cam.immersiverailroading.entity.EntityMoveableRollingStock s : cam72cam.mod.world.World.get(world).getEntities(cam72cam.immersiverailroading.entity.EntityMoveableRollingStock.class)) {
+            cam72cam.mod.math.Vec3d p = s.getPosition();
+            if (Math.abs(p.y - pos.getY()) > cfg.num("height") || (p.x - cx) * (p.x - cx) + (p.z - cz) * (p.z - cz) > r * r || !inspected.add(s.getUUID())) continue;
+            int first = axleIndex + 1;
+            axleIndex += s instanceof cam72cam.immersiverailroading.entity.Locomotive ? 6 : 4;
+            double kmh = Math.abs(s.getCurrentSpeed().metric());
+            if (hardDefect == null && cfg.bool("dragging") && s.wreck > 0) hardDefect = "dragging equipment, axle " + first;
+            else if (hardDefect == null && cfg.bool("hotbox") && kmh > 8 && s.getHandBrake() > 0.15f) hardDefect = "hot box, axle " + (first + 1) + ", " + railSide() + " rail";
+        }
+    }
+
+    /** which rail a hot box is on, as the detector reads it: the side the detector stands on */
+    private String railSide() {
+        net.minecraft.block.state.IBlockState st = world.getBlockState(pos);
+        for (net.minecraft.block.properties.IProperty<?> pr : st.getPropertyKeys())
+            if (pr.getName().equals("facing") && st.getValue(pr) instanceof net.minecraft.util.EnumFacing f)
+                return switch (f.getOpposite()) { case NORTH -> "north"; case SOUTH -> "south"; case EAST -> "east"; default -> "west"; };
+        return "south";
     }
 
     private static double distToSegment(double px, double pz, double ax, double az, double bx, double bz) {
@@ -224,6 +258,7 @@ public class TileDefectDetector extends TileEntity implements ITickable, com.dog
         }
         if (limit > 0 && maxKmh > limit + cfg.num("margin")) defect = "excessive speed";
         if (stoppedFor >= cfg.num("stopped") * 20) defect = "stopped on detector";
+        if (hardDefect != null) defect = hardDefect;
         int temp = temperatureF();
         if (metric) temp = Math.round((temp - 32) * 5 / 9f);
         trainsMeasured++;
@@ -260,6 +295,7 @@ public class TileDefectDetector extends TileEntity implements ITickable, com.dog
             };
             if (tone != null) world.playSound(null, pos, com.dogpound.railmap.sound.PackSounds.ev(tone), SoundCategory.BLOCKS, 1.0f, 1.0f);
             if (defect != null) world.playSound(null, pos, com.dogpound.railmap.sound.PackSounds.ev("cab.aws_horn"), SoundCategory.BLOCKS, 0.6f, 1.0f);
+            if (cfg.bool("voice")) com.dogpound.railmap.ussigns.UsRail.speak(world, pos, com.dogpound.railmap.ussigns.UsRail.speakable(sb.toString()), cfg.num("radio"));
         }
 
         output = defect == null ? cfg.num("cleanLevel") : cfg.num("defectLevel");
@@ -267,6 +303,9 @@ public class TileDefectDetector extends TileEntity implements ITickable, com.dog
         world.notifyNeighborsOfStateChange(pos, getBlockType(), false);
 
         seen.clear();
+        inspected.clear();
+        axleIndex = 0;
+        hardDefect = null;
         axles = 0;
         maxKmh = 0;
         stoppedFor = 0;

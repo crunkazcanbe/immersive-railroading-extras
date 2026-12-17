@@ -41,6 +41,7 @@ public final class CtlCommand {
                     out.addAll(Harmonics.selfTest());
                     out.addAll(TunnelAir.selfTest());
                     out.addAll(Gis.selfTest());
+                    out.addAll(com.dogpound.railmap.infra.GearSupply.selfTest());
                     out.add((CtlData.valid(CtlData.DEFAULT) && !CtlData.valid("TRAINS,10,0,4,3") ? "PASS" : "FAIL") + " dashboard layout validation");
                     out.addAll(approvalSelfTest());
                     int f = 0;

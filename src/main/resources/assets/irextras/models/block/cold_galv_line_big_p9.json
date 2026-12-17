@@ -1,0 +1,109 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/cold_galv_line_big_p1019.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_cold_galv_line_big_p9",
+"particle": "irextras:blocks/bb_cold_galv_line_big_p9"
+},
+"elements": [
+{
+"__comment": "molten zinc",
+"from": [
+-12.288,
+4.012,
+6.912
+],
+"to": [
+-8.912,
+4.138,
+13.088
+],
+"faces": {
+"up": {
+"uv": [
+1.0,
+1.0,
+4.0,
+7.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

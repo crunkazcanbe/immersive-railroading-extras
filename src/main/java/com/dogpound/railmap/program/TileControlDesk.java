@@ -25,7 +25,9 @@ import net.minecraft.world.World;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TileControlDesk extends TileEntity implements ITickable, ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileControlDesk extends TileEntity implements ITickable, ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- the upstand's working controls (requested feature): 12 V DC meter = the real supply, LOAD A = what the desk
     // draws (electronics + lit lamps), LAMP TEST lights all 12 lamps for 3 s, the buzzer sounds for new alarms until
     // ALARM ACK, the desk key in LOCK refuses the 12 buttons.

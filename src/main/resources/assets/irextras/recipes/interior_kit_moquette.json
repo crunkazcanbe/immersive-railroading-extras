@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WPW",
+  "ICI",
+  "PRP"
+ ],
+ "key": {
+  "W": {
+   "item": "irextras:tech8_material",
+   "data": 3
+  },
+  "P": {
+   "item": "minecraft:planks",
+   "data": 0
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "minecraft:chest"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "irextras:interior_kit",
+  "count": 2,
+  "data": 0
+ }
+}

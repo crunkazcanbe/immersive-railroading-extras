@@ -1,1 +1,3 @@
-{"parent": "irextras:block/grid_breaker_0"}
+{"parent": "irextras:block/grid_breaker_0",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-0.484, -2.177, 0], "scale": [0.435, 0.435, 0.435]}}
+}

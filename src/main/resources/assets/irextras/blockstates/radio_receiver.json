@@ -1,14 +1,7 @@
 {
- "forge_marker": 1,
- "defaults": {
-  "model": "irextras:wiring_particle"
- },
  "variants": {
-  "normal": [
-   {}
-  ],
-  "inventory": [
-   {}
-  ]
+  "normal": {
+   "model": "irextras:radio_receiver"
+  }
  }
 }

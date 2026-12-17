@@ -28,6 +28,9 @@ public class TileCardReader extends SafetyTile {
     @Override public String gearState() { return !powered() ? "NO 12 V - out of order" : taps + " taps today · " + refused + " refused"; }
 
     int mode() { return Math.floorMod(ctl.get("k_mode"), 3); }
+    /** batch 7 #66 fare console: today's taps / refusals */
+    public int tapsToday() { return taps; }
+    public int refusedToday() { return refused; }
 
     @Override
     public String controlPress(String id, EntityPlayer who) {

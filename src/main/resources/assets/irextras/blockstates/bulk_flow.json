@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:bulk_flow"
+  },
+  "facing=east": {
+   "model": "irextras:bulk_flow",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:bulk_flow",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:bulk_flow",
+   "y": 270
+  }
+ }
+}

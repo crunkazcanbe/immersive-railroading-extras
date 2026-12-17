@@ -25,7 +25,9 @@ import java.util.List;
  * switch, or your own detection), and it emits 15 while it is active so you can drive extra
  * lights, sounds or a second gate from it.
  */
-public class TileCrossing extends TileEntity implements ITickable, IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileCrossing extends TileEntity implements ITickable, IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- working controls on the base junction box door (requested feature): the same TEST button and bell cut-out
     // key as the console's CROSSING CONTROL panel, which stays the WIRED page (it also has the lamps)
     private final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();

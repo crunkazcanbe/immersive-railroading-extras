@@ -41,7 +41,15 @@ public class PacketRailState implements IMessage {
         public BlockPos start, end;
         public boolean entered;
         public final List<double[]> points = new ArrayList<>();
+        /** R1: overlap track, flank-held signals, points called away, ARS headcode */
+        public final List<double[]> overlap = new ArrayList<>();
+        public final List<Long> flankSigs = new ArrayList<>(), flankSw = new ArrayList<>();
+        public String ars = "";
     }
+
+    /** R1 ARS rules: from, to, and the pattern */
+    public final List<long[]> ars = new ArrayList<>();
+    public final List<String> arsPat = new ArrayList<>();
 
     public final List<LineInfo> lines = new ArrayList<>();
     public final List<TrainInfo> trains = new ArrayList<>();
@@ -132,8 +140,13 @@ public class PacketRailState implements IMessage {
             for (com.dogpound.railmap.auto.TrackPath.Step s : route.path.steps) {
                 if (s.points != null) ri.points.add(s.points);
             }
+            ri.overlap.addAll(route.overlapPts);
+            ri.flankSigs.addAll(route.flankSigs.keySet());
+            for (cam72cam.mod.math.Vec3i v : route.flankSw.keySet()) ri.flankSw.add(new BlockPos(v.x, v.y, v.z).toLong());
+            ri.ars = route.ars;
             p.routes.add(ri);
         }
+        for (com.dogpound.railmap.safety.SafetyData.ArsRule a : com.dogpound.railmap.safety.SafetyData.get(world).ars) { p.ars.add(new long[]{a.from, a.to}); p.arsPat.add(a.pattern); }
         long now = world.getTotalWorldTime();
         for (java.util.Map.Entry<java.util.UUID, com.dogpound.railmap.auto.MovingBlock.Auth> en : com.dogpound.railmap.auto.MovingBlock.all()) {
             com.dogpound.railmap.auto.MovingBlock.Auth a = en.getValue();
@@ -261,6 +274,15 @@ public class PacketRailState implements IMessage {
         for (String[] c : stn) { b.writeVarInt(c.length); for (String s : c) b.writeString(s == null ? "" : s.length() > 600 ? s.substring(0, 600) : s); }
         b.writeVarInt(cctv.size());                                            // CCTV tab (after stn)
         for (String[] c : cctv) { b.writeVarInt(c.length); for (String s : c) b.writeString(s == null ? "" : s.length() > 300 ? s.substring(0, 300) : s); }
+        for (RouteInfo r : routes) {                                           // R1 interlocking extras (after cctv)
+            b.writeVarInt(r.overlap.size());
+            for (double[] pts : r.overlap) { b.writeVarInt(pts.length / 3); for (int i = 0; i + 2 < pts.length; i += 3) { b.writeFloat((float) pts[i]); b.writeFloat((float) pts[i + 2]); } }
+            b.writeVarInt(r.flankSigs.size()); for (long l : r.flankSigs) b.writeLong(l);
+            b.writeVarInt(r.flankSw.size()); for (long l : r.flankSw) b.writeLong(l);
+            b.writeString(r.ars);
+        }
+        b.writeVarInt(ars.size());
+        for (int i = 0; i < ars.size(); i++) { b.writeLong(ars.get(i)[0]); b.writeLong(ars.get(i)[1]); b.writeString(arsPat.get(i)); }
     }
 
     @Override
@@ -393,6 +415,17 @@ public class PacketRailState implements IMessage {
         if (b.isReadable()) {                                                     // CCTV tab
             int n = b.readVarInt();
             for (int i = 0; i < n; i++) { String[] c = new String[b.readVarInt()]; for (int j = 0; j < c.length; j++) c[j] = b.readString(400); cctv.add(c); }
+        }
+        if (b.isReadable()) {                                                     // R1 interlocking extras
+            for (RouteInfo r : routes) {
+                int np = b.readVarInt();
+                for (int k = 0; k < np; k++) { int n = b.readVarInt(); double[] pts = new double[n * 3]; for (int j = 0; j < n; j++) { pts[j * 3] = b.readFloat(); pts[j * 3 + 2] = b.readFloat(); } r.overlap.add(pts); }
+                int n = b.readVarInt(); for (int k = 0; k < n; k++) r.flankSigs.add(b.readLong());
+                n = b.readVarInt(); for (int k = 0; k < n; k++) r.flankSw.add(b.readLong());
+                r.ars = b.readString(64);
+            }
+            int n = b.readVarInt();
+            for (int i = 0; i < n; i++) { ars.add(new long[]{b.readLong(), b.readLong()}); arsPat.add(b.readString(64)); }
         }
     }
 

@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/ropeway_station"
+ "parent": "irextras:block/ropeway_station",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -2.012, 0], "scale": [0.439, 0.439, 0.439]}}
 }

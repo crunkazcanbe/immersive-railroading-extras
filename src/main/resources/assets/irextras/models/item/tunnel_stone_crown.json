@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/tunnel_stone_crown"
+ "parent": "irextras:block/tunnel_stone_crown",
+  "display": {"gui": {"rotation": [0, 0, 0], "translation": [0, 3.047, 0], "scale": [0.938, 0.938, 0.938]}}
 }

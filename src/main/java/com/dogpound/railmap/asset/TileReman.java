@@ -134,8 +134,8 @@ public class TileReman extends DepotTile {
                     if (t > 80) { phase = 3; t = 0; pressKn = 0; }
                 }
                 case 3 -> {                                                   // inspect: crack detector + measurement
-                    double unc = new double[]{12, 8, 5}[Math.floorMod(ctl.get("s_wash"), 3)];
-                    if (t == 1) measured = Math.max(0, Math.min(100, condOf(work) + world.rand.nextGaussian() * unc / 2));
+                    double unc = new double[]{12, 8, 5}[Math.floorMod(ctl.get("s_wash"), 3)] * com.dogpound.railmap.shop7.Washer.uncFactor(work);   // batch 7 F #77: pre-washed cores measure tighter
+                    if (t == 1) measured = Math.max(0, Math.min(100, condOf(work) + com.dogpound.railmap.shop7.Washer.condBonus(work) + world.rand.nextGaussian() * unc / 2));
                     if (t > 60) finish(unc);
                 }
                 default -> phase = 0;

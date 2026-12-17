@@ -34,7 +34,7 @@ import org.apache.logging.log4j.Logger;
  */
 @Mod(modid = RailMap.MODID, name = "Immersive Railroading Extras", version = "0.5.2",   // keep in step with mod_version in gradle.properties
         acceptableRemoteVersions = "*",
-        dependencies = "required-after:universalmodcore;after:immersiverailroading;after:landofsignals;after:dynmap;after:opencomputers")
+        dependencies = "required-after:universalmodcore;after:immersiverailroading;after:landofsignals;after:dynmap;after:opencomputers;after:create;after:tc")
 public class RailMap {
     public static final String MODID = "irextras";
     public static final int GUI_DISPATCHER_BOARD = 0;
@@ -120,6 +120,8 @@ public class RailMap {
         NETWORK.registerMessage(com.dogpound.railmap.travel6.PacketPhone.Handler.class, com.dogpound.railmap.travel6.PacketPhone.class, 157, Side.CLIENT);
         NETWORK.registerMessage(com.dogpound.railmap.stn.PacketStnOp.Handler.class, com.dogpound.railmap.stn.PacketStnOp.class, 167, Side.SERVER);   // console STN tab (stn/, ChatGPT batch 3 #21-35)   // console PLAN tab (planning/, next-48 #1 3 4 6 7 8 9 40 42 46 48)
         NETWORK.registerMessage(com.dogpound.railmap.build6a.B6Net.Handler.class, com.dogpound.railmap.build6a.B6Net.class, 236, Side.SERVER);   // batch 6a hi-rail truck cab panel
+        NETWORK.registerMessage(com.dogpound.railmap.program.PacketPlc.Handler.class, com.dogpound.railmap.program.PacketPlc.class, 249, Side.SERVER);   // 12-10 overhaul: logic controller / panel parts / touch screens
+        NETWORK.registerMessage(com.dogpound.railmap.program.PacketPlc.Handler.class, com.dogpound.railmap.program.PacketPlc.class, 249, Side.CLIENT);
         NetworkRegistry.INSTANCE.registerGuiHandler(this, proxy);
         MinecraftForge.EVENT_BUS.register(new TrainTracker());
         MinecraftForge.EVENT_BUS.register(new com.dogpound.railmap.server.Wear());

@@ -163,6 +163,8 @@ public class TileMaintTerminal extends TileFurniture {
             StringBuilder b = new StringBuilder();
             for (Map.Entry<String, Object> e : info.entrySet()) if (!e.getKey().equals("name") && !e.getKey().equals("state") && !e.getKey().equals("supply") && b.length() < 40) b.append(e.getKey()).append(' ').append(e.getValue()).append(' ');
             t[5] = "W/O OPEN " + wo + " " + b;
+            for (IncidentLog.WorkOrder o : IncidentLog.get(world).orders)            // R4: the crew on this one
+                if (o.done == 0 && o.pos == p.toLong()) { String cw = com.dogpound.railmap.pax.MaintCrews.status(world, o.id); t[5] = "W/O " + o.id + (cw.isEmpty() ? " NO CREW" : " CREW " + cw); break; }
             ch |= put("local", c != null && localOnly(m, c) != null);
             ch |= put("fault", m.wiredLamp() != 1);
         }

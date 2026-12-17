@@ -53,7 +53,9 @@ import java.util.*;
  * Track lamps show occupancy, route set and full; the counter shows the cars on each track. STOP holds, E-STOP stops
  * the pusher and closes the retarders. Needs 12 V; on the console's WIRED page.
  */
-public class TileYardPanel extends TileEntity implements ITickable, IControlled, IWiredGear, ISettingsHolder {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileYardPanel extends TileEntity implements ITickable, IControlled, IWiredGear, ISettingsHolder, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     public static final int TRACKS = 8;
     static final int IDLE = 0, HUMPING = 1, HOLD = 2, DONE = 3;
     static final String[] STATE = {"IDLE", "HUMPING", "HOLD", "DONE"};

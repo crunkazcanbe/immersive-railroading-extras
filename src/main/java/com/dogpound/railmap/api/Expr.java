@@ -40,6 +40,7 @@ public final class Expr {
     private static final String[] OPS = {"<=", ">=", "!=", "==", "<", ">", "="};
 
     private static boolean compare(World w, String s) {
+        if (s.startsWith("!") && !s.startsWith("!=")) return !compare(w, s.substring(1).trim());   // 12-10: NOT
         for (String op : OPS) {
             int i = s.indexOf(op);
             if (i <= 0) continue;
@@ -54,6 +55,14 @@ public final class Expr {
             }
         }
         return Math.abs(sum(w, s)) > 1e-9;
+    }
+
+    /** 12-10: a number for a readout / graph node: a condition gives 1 / 0, a sum its value; errors give 0 + err[0] */
+    public static double eval(World w, String s, String[] err) {
+        if (s == null || s.trim().isEmpty()) return 0;
+        if (s.contains("&&") || s.contains("||") || s.contains("<") || s.contains(">") || s.contains("=") || s.trim().startsWith("!")) return test(w, s, err) ? 1 : 0;
+        try { return sum(w, s.trim()); }
+        catch (RuntimeException e) { if (err != null) err[0] = e.getMessage(); return 0; }
     }
 
     /** a sum, left to right: operand { op operand }. Tokens: @telemetry runs to the next space; a leading - is a sign */

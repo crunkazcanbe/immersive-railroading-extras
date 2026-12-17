@@ -1,0 +1,223 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/porcelain_works_big_p1002.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_porcelain_works_big_p2",
+"particle": "irextras:blocks/bb_porcelain_works_big_p2"
+},
+"elements": [
+{
+"__comment": "tile press",
+"from": [
+15.012,
+4.012,
+10.012
+],
+"to": [
+19.188,
+8.388,
+10.988
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+1.0,
+5.0,
+5.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+1.0,
+5.0,
+5.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+7.0,
+1.0,
+8.0,
+5.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+7.0,
+1.0,
+8.0,
+5.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+10.0,
+1.0,
+14.0,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+10.0,
+1.0,
+14.0,
+2.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "press cylinder",
+"from": [
+15.382,
+8.382,
+10.182
+],
+"to": [
+18.818,
+9.218,
+10.818
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+7.0,
+4.0,
+8.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+7.0,
+4.0,
+8.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+7.0,
+7.0,
+8.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+7.0,
+7.0,
+8.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+7.0,
+4.0,
+8.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+7.0,
+4.0,
+8.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

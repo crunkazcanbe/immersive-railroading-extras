@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:network_switch_console"
+  },
+  "facing=east": {
+   "model": "irextras:network_switch_console",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:network_switch_console",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:network_switch_console",
+   "y": 270
+  }
+ }
+}

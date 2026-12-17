@@ -1,0 +1,28 @@
+IR Extras Engineer's Handbook - page source format (read by guide/GuideBook.java)
+=================================================================================
+One file per chapter: assets/irextras/guide/<chapter>.txt, UTF-8, plain text.
+Lines starting with '#' are comments. Text auto-wraps and auto-paginates (pages are about 190 px wide,
+~16 lines): just write paragraphs; a blank line = new paragraph.
+
+@chapter <id> | <Title> | <icon item> | <order>      first line of the file. Text after it (before the first
+                                                      @entry) is the chapter's intro page.
+@entry <id> | <Title> | <icon item>                  starts an entry (ids unique across the WHOLE book,
+                                                      lowercase a-z0-9_). Its text follows.
+@page                                                 force a page break
+@item <item> [<item> ...]                             a row of big rendered item icons with names (max 6)
+@recipe <item>                                        the item's real crafting grid, read from the game
+@machine <spec>                                       3D render + layer viewer of a full-size machine
+                                                      (spec = name of assets/irextras/big/<spec>.json)
+@image <file.png> <w> <h>                            picture from assets/irextras/textures/guide/
+@tip <text>                                           green boxed tip (one line in the file, wraps itself)
+@warn <text>                                          red boxed warning
+@table <cell> | <cell> | ...                          table row; the first row of a run is the header
+                                                      (keep cells short: 2-4 columns, < 14 chars each)
+Inline in text:
+  **bold**            [[entry_id]]  or  [[entry_id|shown text]]   cross-link to an entry
+  `mono`  (shown in cyan, for values like 480 V, E31, /irx commands)
+  Minecraft colour codes (section sign + 0-f, l, o, r) are allowed.
+
+<item> = registry name with optional meta: irextras:multimeter   irextras:part@2   minecraft:redstone
+Every item id must exist (check: grep "irextras.<name>.name" src/main/resources/assets/irextras/lang/en_us.lang
+or the registry name in the Java source); tools/guide_check.py validates ids and links.

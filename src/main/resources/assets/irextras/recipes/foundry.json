@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "BCB",
+  "FHF",
+  "MSM"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:brick_block"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  },
+  "H": {
+   "item": "minecraft:cauldron"
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "S": {
+   "item": "minecraft:sand",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "irextras:foundry"
+ }
+}

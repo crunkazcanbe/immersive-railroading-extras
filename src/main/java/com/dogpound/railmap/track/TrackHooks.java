@@ -105,6 +105,7 @@ public final class TrackHooks {
         for (TileTurntableControl t : live(w, TileTurntableControl.class)) t.holds(hold, zones);   // batch 3 #3: signals round the pit
         for (TileMovableBridge b : live(w, TileMovableBridge.class)) b.holds(hold, zones);         // batch 3 #8: bridge not closed + locked
         com.dogpound.railmap.newrail6.NR6Ticker.holds(w, hold, zones);                            // batch 6: ferry link span, motorail plate, avalanche detectors
+        com.dogpound.railmap.trk7.Trk7.holds(w, hold, zones);                                     // batch 7 K #16: controlled restart panels hold their region
     }
 
     // ---- speed restrictions -----------------------------------------------------------------------------------------

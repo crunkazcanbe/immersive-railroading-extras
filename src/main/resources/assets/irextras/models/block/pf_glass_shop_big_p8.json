@@ -1,0 +1,205 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/pf_glass_shop_big_p1019.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_pf_glass_shop_big_p8",
+"particle": "irextras:blocks/bb_pf_glass_shop_big_p8"
+},
+"elements": [
+{
+"__comment": "rack slot",
+"from": [
+-14.788,
+2.012,
+11.462
+],
+"to": [
+-10.412,
+2.088,
+11.488
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "rack slot",
+"from": [
+-14.7955,
+4.0045,
+11.4545
+],
+"to": [
+-10.4045,
+4.0955,
+11.4955
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "rack slot",
+"from": [
+-14.803,
+5.997,
+11.447
+],
+"to": [
+-10.397,
+6.103,
+11.503
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "rack slot",
+"from": [
+-14.8105,
+7.9895,
+11.4395
+],
+"to": [
+-10.3895,
+8.1105,
+11.5105
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "rack slot",
+"from": [
+-14.818,
+9.982,
+11.432
+],
+"to": [
+-10.382,
+10.118,
+11.518
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

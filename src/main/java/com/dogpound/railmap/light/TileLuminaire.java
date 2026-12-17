@@ -65,8 +65,8 @@ public abstract class TileLuminaire extends DepotTile implements ILamp {
     public int helperCount() { return helpers.length; }
 
     private int battMax() { return (int) Math.round(LightConfig.emergencyHours * 3600); }
-    /** mains from the grid, or the 12 V control supply (the fitting runs as a 12 V LED) */
-    private boolean supply() { return testSecs == 0 && (feed.ok() || powered()); }
+    /** mains from the grid (her rule 2026-10-26: a light runs on its real supply); only with the mains rule off in the config does the 12 V control supply still light it as a 12 V LED */
+    private boolean supply() { return testSecs == 0 && (feed.ok() || powered() && !com.dogpound.railmap.RailMapConfig.gearNeedsMains); }
 
     @Override public String gearState() {
         if (health >= 1) return "LAMP FAILED - repair it (asset register)";

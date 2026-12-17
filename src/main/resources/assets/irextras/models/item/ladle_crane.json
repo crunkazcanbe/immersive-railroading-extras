@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/ladle_crane",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -2.368, 0], "scale": [0.434, 0.434, 0.434]}}
+}

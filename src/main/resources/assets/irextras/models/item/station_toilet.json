@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/station_toilet"
+ "parent": "irextras:block/station_toilet",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.455, -2.5, 0], "scale": [0.409, 0.409, 0.409]}}
 }

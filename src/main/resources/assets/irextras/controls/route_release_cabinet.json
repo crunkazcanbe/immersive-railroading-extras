@@ -1,0 +1,310 @@
+{
+ "title": "route_release_cabinet",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 2.75,
+   "title": "ROUTE RELEASE",
+   "controls": [
+    {
+     "id": "d1",
+     "t": "digits",
+     "u": 8.0,
+     "v": 24.6,
+     "w": 9.4,
+     "h": 0.72,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d2",
+     "t": "digits",
+     "u": 8.0,
+     "v": 23.62,
+     "w": 9.4,
+     "h": 0.72,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d3",
+     "t": "digits",
+     "u": 8.0,
+     "v": 22.64,
+     "w": 9.4,
+     "h": 0.72,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d4",
+     "t": "digits",
+     "u": 8.0,
+     "v": 21.66,
+     "w": 9.4,
+     "h": 0.72,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d5",
+     "t": "digits",
+     "u": 8.0,
+     "v": 20.68,
+     "w": 9.4,
+     "h": 0.72,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d6",
+     "t": "digits",
+     "u": 8.0,
+     "v": 19.7,
+     "w": 9.4,
+     "h": 0.72,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_tmr",
+     "t": "gauge",
+     "u": 12.4,
+     "v": 16.9,
+     "w": 3.2,
+     "h": 3.2,
+     "col": "f2f0e6",
+     "label": "TIME RELEASE",
+     "max": 100
+    },
+    {
+     "id": "ctr",
+     "t": "digits",
+     "u": 7.1,
+     "v": 17.0,
+     "w": 3.8,
+     "h": 0.9,
+     "col": "ff5040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "l_pwr",
+     "t": "lamp",
+     "u": 13.6,
+     "v": 14.2,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "l_mains",
+     "t": "lamp",
+     "u": 11.75,
+     "v": 14.2,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "l_set",
+     "t": "lamp",
+     "u": 9.9,
+     "v": 14.2,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "f0f0f0",
+     "label": "ROUTE"
+    },
+    {
+     "id": "l_al",
+     "t": "lamp",
+     "u": 8.05,
+     "v": 14.2,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "APPR LOCK"
+    },
+    {
+     "id": "l_tmr",
+     "t": "lamp",
+     "u": 6.2,
+     "v": 14.2,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ffd020",
+     "label": "TIMING",
+     "blink": true
+    },
+    {
+     "id": "l_sect",
+     "t": "lamp",
+     "u": 4.35,
+     "v": 14.2,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "30a0ff",
+     "label": "SECTIONAL"
+    },
+    {
+     "id": "l_err",
+     "t": "lamp",
+     "u": 2.5,
+     "v": 14.2,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ff2020",
+     "label": "ERR USED"
+    },
+    {
+     "id": "s_delay",
+     "t": "selector",
+     "u": 13.2,
+     "v": 10.8,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "202020",
+     "label": "CANCEL S",
+     "pos": [
+      "30",
+      "60",
+      "120",
+      "180"
+     ]
+    },
+    {
+     "id": "s_appr",
+     "t": "selector",
+     "u": 10.2,
+     "v": 10.8,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "202020",
+     "label": "APPROACH M",
+     "pos": [
+      "100",
+      "200",
+      "400"
+     ]
+    },
+    {
+     "id": "s_sect",
+     "t": "selector",
+     "u": 7.2,
+     "v": 10.8,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "202020",
+     "label": "SECTIONAL",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "s_page",
+     "t": "selector",
+     "u": 4.2,
+     "v": 10.8,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "202020",
+     "label": "PAGE",
+     "pos": [
+      "ROUTES",
+      "SELECTED",
+      "TIMERS",
+      "EVENTS"
+     ]
+    },
+    {
+     "id": "k_en",
+     "t": "key",
+     "u": 13.2,
+     "v": 7.4,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "202020",
+     "label": "IN SERVICE",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "k_err",
+     "t": "key",
+     "u": 9.6,
+     "v": 7.8,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "202020",
+     "label": "RELEASE",
+     "pos": [
+      "NORM",
+      "REL"
+     ]
+    },
+    {
+     "id": "prev",
+     "t": "push",
+     "u": 7.0,
+     "v": 8.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "505860",
+     "label": "< ROUTE"
+    },
+    {
+     "id": "next",
+     "t": "push",
+     "u": 5.2,
+     "v": 8.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "505860",
+     "label": "ROUTE >"
+    },
+    {
+     "id": "cancel",
+     "t": "push",
+     "u": 3.1,
+     "v": 8.0,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "d02020",
+     "label": "CANCEL"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 6.0,
+     "v": 5.9,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "f0d020",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 4.0,
+     "v": 5.9,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "f0f0f0",
+     "label": "LAMP TEST"
+    }
+   ]
+  }
+ ]
+}

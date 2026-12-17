@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:quality_lab"
+  },
+  "facing=east": {
+   "model": "irextras:quality_lab",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:quality_lab",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:quality_lab",
+   "y": 270
+  }
+ }
+}

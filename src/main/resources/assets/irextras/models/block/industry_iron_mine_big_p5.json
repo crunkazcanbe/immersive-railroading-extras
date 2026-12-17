@@ -1,0 +1,448 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/industry_iron_mine_big_p5.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_industry_iron_mine_big_p5",
+"particle": "irextras:blocks/bb_industry_iron_mine_big_p5"
+},
+"elements": [
+{
+"__comment": "disc base",
+"from": [
+-3.988,
+-2.688,
+-3.988
+],
+"to": [
+3.988,
+-0.112,
+3.988
+],
+"faces": {
+"north": {
+"uv": [
+10.0,
+0.5,
+14.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+10.0,
+0.5,
+14.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+10.0,
+0.5,
+14.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+10.0,
+0.5,
+14.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+4.5,
+4.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+4.5,
+4.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "disc spindle",
+"from": [
+-0.9305,
+-0.1105,
+-0.9305
+],
+"to": [
+0.9305,
+1.9105,
+0.9305
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "disc spindle",
+"from": [
+-0.938,
+-0.118,
+-0.938
+],
+"to": [
+0.938,
+1.918,
+0.938
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+0.9,
+0.0
+],
+"axis": "y",
+"angle": 45
+}
+},
+{
+"__comment": "pellet disc",
+"from": [
+-3.4915,
+1.9045,
+-3.4915
+],
+"to": [
+3.4915,
+2.6955,
+3.4915
+],
+"faces": {
+"north": {
+"uv": [
+2.5,
+5.5,
+6.0,
+6.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+2.5,
+5.5,
+6.0,
+6.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+2.5,
+5.5,
+6.0,
+6.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+2.5,
+5.5,
+6.0,
+6.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+5.5,
+0.5,
+9.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+5.5,
+0.5,
+9.0,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "pellet disc",
+"from": [
+-3.499,
+1.897,
+-3.499
+],
+"to": [
+3.499,
+2.703,
+3.499
+],
+"faces": {
+"north": {
+"uv": [
+2.5,
+5.5,
+6.0,
+6.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+2.5,
+5.5,
+6.0,
+6.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+2.5,
+5.5,
+6.0,
+6.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+2.5,
+5.5,
+6.0,
+6.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+5.5,
+0.5,
+9.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+5.5,
+0.5,
+9.0,
+4.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+2.3,
+0.0
+],
+"axis": "y",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

@@ -32,6 +32,13 @@ public final class Transport {
         public boolean driverless;
         /** registry names of what is aboard (items and fluids), for cargo-type checks */
         public final Set<String> cargoTypes = new TreeSet<>();
+        /** 12-12 compat (other mods' trains on IR Extras signals / crossings / detectors): heading as TrainNode.yaw
+         *  (atan2(dz, dx) in degrees, NaN = unknown), what it is (a TrainNode.Kind name), its wreck state
+         *  (0 ok, 1 derailed, 2 on its side, 3 wrecked) and extra points along a long body (x, y, z) */
+        public float yaw = Float.NaN;
+        public String stock = "OTHER";
+        public int wreck;
+        public final List<double[]> body = new ArrayList<>();
 
         public Map<String, Object> map() {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -62,6 +69,11 @@ public final class Transport {
         default List<String> commands() { return Collections.emptyList(); }
         /** carry out a command on one of its vehicles; returns what happened */
         default String command(World w, Vehicle v, String cmd, String arg) { return "refused: " + label() + " takes no commands"; }
+        /** 12-12: the recovery crew works on one of its wrecked vehicles (Disruptions); "" = nothing done,
+         *  "no_track" = nowhere to put it back, else what was done ("stood up", "rerailed", "cut up for scrap") */
+        default String crewStep(World w, Vehicle v) { return ""; }
+        /** 12-12: its vehicles count as trains for IR Extras signals, crossings, track circuits and stations */
+        default boolean wayside() { return false; }
     }
 
     private static final List<Adapter> ADAPTERS = new ArrayList<>();
@@ -76,6 +88,26 @@ public final class Transport {
             try { register((Adapter) Class.forName("com.dogpound.railmap.api.TraincraftAdapter").getConstructor().newInstance()); }
             catch (ReflectiveOperationException | LinkageError e) { ERRORS.put("tc", "did not link: " + e); }
         }
+        if (Loader.isModLoaded("create")) {                                     // 12-12: Create Legacy+ trains (+ Steam 'n' Rails, Loconautics)
+            try { register((Adapter) Class.forName("com.dogpound.railmap.compat.create.CreateTrainAdapter").getConstructor().newInstance()); }
+            catch (ReflectiveOperationException | LinkageError e) { ERRORS.put("create", "did not link: " + e); }
+        }
+    }
+
+    /** 12-12: every vehicle of the adapters whose trains work the wayside (Traincraft, Create) - IR is read directly */
+    public static List<Vehicle> wayside(World w) {
+        List<Vehicle> out = new ArrayList<>();
+        for (Adapter a : adapters()) {
+            if (!a.wayside() || !active(a)) continue;
+            try { out.addAll(a.vehicles(w)); ERRORS.remove(a.id()); }
+            catch (RuntimeException | LinkageError e) { ERRORS.put(a.id(), e.toString()); }
+        }
+        return out;
+    }
+
+    public static Adapter adapter(String id) {
+        for (Adapter a : adapters()) if (a.id().equals(id)) return a;
+        return null;
     }
 
     public static synchronized void register(Adapter a) {

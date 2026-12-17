@@ -33,5 +33,17 @@
   "couplers": {
     "front_offset": 0.0,
     "rear_offset": 0.12
+  },
+  "widgets": {
+    "WIDGET_1": {
+      "CG": "CAB_PANH",
+      "NOTOUCH": true,
+      "SCALE": {
+        "Y": 0.45
+      },
+      "TL": {
+        "Y": 0.513
+      }
+    }
   }
 }

@@ -1,0 +1,211 @@
+@chapter features | The 120-Feature List | irextras:dispatcher_board | 110
+In October the owner of this pack handed over a list of 120 ideas for IR Extras, in 16 sections, and asked for all of it. Every one is now built.
+
+This chapter goes through the list section by section. Each feature gets one line: what it is, the block or item that does it, and how to use it. Follow the links for the full story.
+
+@entry ft_overview | Reading the List | irextras:admin_console
+The 120 features are grouped here by theme, in the list's own order:
+1. [[ft_dispatching|Dispatching]] (1-6)
+2. [[ft_train_sim|Train simulation]] (7-12)
+3. [[ft_track|Track and structures]] (13-18)
+4. [[ft_signalling|Signalling and safety]] (19-28)
+5. [[ft_traction|Traction power]] (29-33)
+6. [[ft_protection|Grid protection]] (34-44)
+7. [[ft_economy|Economy]] (45-50)
+8. [[ft_depots|Depots and maintenance]] (51-62)
+9. [[ft_weather|Weather]] (63-66)
+10. [[ft_incidents|Incidents]] (67-70)
+11. [[ft_control_room|Control room tools]] (71-80)
+12. [[ft_stations|Stations]] (81-85)
+13. [[ft_industry|Industry links]] (86-95)
+14. [[ft_automation|Automation and APIs]] (96-105)
+15. [[ft_vehicles|Vehicles]] (106-110)
+16. [[ft_admin|Multiplayer and admin]] (111-120)
+
+**Gentle by default.** Harsh parts start off or soft: consist physics starts LIGHT (forces shown, nothing breaks), cargo rules are off, unclaimed track is open to all. The Railway Administration Console's PROFILE page (or `/irextras admin profile`) switches everything at once: CASUAL, REALISTIC (the defaults) or HARDCORE.
+@tip Nearly every feature has a page on the Control Center console - see [[sys_control_center]] - and a `/irextras ... selftest` command.
+
+@entry ft_dispatching | 1-6: Dispatching | irextras:regulation_desk
+1. **Traffic regulation** - hold, regulate, short-turn or cancel driverless trains, and give priority classes. Train Regulation Desk + Traffic Priority Selector; the Recovery Calculator re-plans after a blockage. See [[sys_control_room]].
+2. **Moving-block signalling (CBTC)** - each train gets a live movement authority up to the tail of the train ahead. Switch a line to CBTC on the console's Lines tab, the console's CBTC key, or `/irextras cbtc`. Riders see target speed and distance-to-go on the cab display; the map draws each train's envelope.
+3. **Route-dependent aspects** - signals show medium-speed aspects for a diverging route, and a route is refused while its overlap past the exit signal is occupied. Use two-head masts; the refusal reason shows on the console's SAFETY page.
+4. **Disruption recovery** - a wreck or stranded train blocks its stretch. Other trains route round it or hold at the last signal, a recovery crew clears it, then held trains go one at a time. `/irextras incidents`.
+5. **Possessions** - take the line for work. Turn the key of a Track Blocking Switch to BLOCK; signals into its zone go to danger and the possession is granted once the zone is empty. HV work also needs a Permit to Work ([[ft_protection]]).
+6. **Path reservations** - bid for train paths on busy corridors, recurring or for a season, at the Regulator Office's capacity register. Auctions close daily.
+@item irextras:regulation_desk irextras:priority_selector irextras:recovery_calculator irextras:dispatcher_board irextras:possession_switch irextras:regulator_office
+
+@entry ft_train_sim | 7-12: Train Simulation | irextras:loco_diag
+7. **Consist physics** - every coupler's pull and push force is measured. In FULL mode (`/irextras physics full`) an overloaded knuckle breaks, the train parts and both halves brake. Default is LIGHT: forces shown, nothing breaks.
+8. **Engine management** - diesel start sequence off a 74 V battery, warm-up, oil pressure, turbo lag, motor temperatures with derating, fuel burn and auto shut-down when idle. Read and work it all on the Locomotive Diagnostic Panel (ENGINE, ADHESION, CONSIST, FAULTS pages, START / STOP, FAULT RESET, PRINT).
+9. **Driver aids** - a vigilance device (press `\` to acknowledge), AWS bell and horn, SPAD emergency brake, train protection on a braking curve, and POWER / CRUISE / COAST / BRAKE advice.
+10. **Passenger demand** - passengers by catchment and time of day, riding, changing and judging the service. See [[sys_passengers]].
+11. **Automatic shunting** - the Hump Yard Control Panel scans a train, splits it into cuts by waybill, cargo or condition, sets routes and humps each cut to its class track. Yard Retarders slow the cars.
+12. **Wheel slip and slide** - leaves, frost and dew on the rail, automatic sanders, traction control, wheel-slide protection and wheel flats. Switch sanders, traction control and WSP on the Locomotive Diagnostic Panel.
+@item irextras:loco_diag irextras:yard_panel irextras:yard_retarder irextras:fuel_point
+
+@entry ft_track | 13-18: Track and Structures | irextras:point_machine
+13. **Track quality** - every train wears the track it runs on (heavy axles far more). Bad track gets an automatic speed restriction. Walk it with the Track Geometry Trolley for a report; fix it with the Track Maintenance Kit (spot tamp, resleeper and more).
+14. **Intelligent switch machines** - the Point Machine moves the points with electric, hydraulic or pneumatic drive, and only reports NORMAL or REVERSE once the blade is locked. Wrench it to the IR switch.
+15. **Structure inspection** - a Structure Asset Board on a bridge or tunnel gives it a load rating and clearance; overweight trains are refused before they get there.
+16. **Tunnel systems** - Tunnel Control Panel with jet fans, smoke and CO detectors, lights, evacuation signs, cross-passage doors, leaky-feeder radio, portal plates and distance markers. It runs ventilation on AUTO and goes into emergency on smoke.
+17. **Road traffic at crossings** - the Level Crossing Predictor starts the warning by predicted arrival, so the road is never shut longer than the set time, and counts the road queue.
+18. **Surveying** - the Surveyor's Total Station measures distance, gradient and curve radius between waypoints and drives Survey Pegs with chainage and cut / fill. Build to the pegs.
+@item irextras:track_trolley irextras:track_kit irextras:point_machine irextras:structure_board irextras:tunnel_control irextras:crossing_predictor
+@item irextras:tunnel_fan irextras:smoke_detector irextras:cross_passage irextras:leaky_feeder irextras:surveyor irextras:survey_peg
+
+@entry ft_signalling | 19-28: Signalling and Safety | irextras:fault_lab
+19. **Axle counters** - Axle Counter Heads count wheels in and out; the Evaluator turns counts into section states. A disturbed section needs a reset.
+20. **Train integrity** - consists are read straight off IR; a divided train blocks routes until its rear is confirmed.
+21. **Radio train control** - Train Radio Masts give trains a cell. Lose the link and the fail-safe fallback applies.
+22. **Self-testing** - lamps, relays, detectors and radios are tested every few minutes. `/irextras safety selftest`.
+23. **Emergency protection** - the Emergency Stop Plunger puts its zone to danger and stops trains; the Lineside Emergency Telephone calls the signaller; the Track Blocking Switch takes a possession.
+24. **Signal sighting** - each signal's real sight line is surveyed. Short ones need a Banner Repeating Signal or earlier braking.
+25. **Train tracking** - one record per train: headcode, radio id, length, position. The Train Describer shows headcodes stepping berth to berth.
+26. **Radio dispatch** - the Radio Dispatch Desk calls one train, a line or all trains, with acknowledgements and a log.
+27. **Fail-safe configuration** - choose what each subsystem does on a failure; the safe option is always the default. Console SAFETY page or `/irextras safety failsafe`.
+28. **Interlocking diagnostics** - every route request is checked: power, point detection, conflicts, occupancy, overlap, line blocked, integrity. `/irextras safety diag`.
+
+**Bonus: the Fault Lab.** In an explicit TEST MODE it drops track circuits, fails lamps, cuts radios, sticks points and runs pass / fail test sequences in its zone only.
+@item irextras:axle_counter_head irextras:axle_evaluator irextras:radio_mast irextras:emergency_plunger irextras:call_point irextras:banner_repeater
+@item irextras:train_describer irextras:radio_desk irextras:fault_lab
+
+@entry ft_traction | 29-33: Traction Power | irextras:catenary_section_insulator
+29. **Traction load flow** - electric locos draw real watts from every Track Feeder in reach; a weak supply cuts their tractive effort. The console's POWER page shows each line's draw.
+30. **Regenerative braking** - electric braking feeds power back: to other trains first, then batteries, then up the line.
+31. **Sectioning and fault isolation** - Section Insulators split the wire. Motorised OHLE Isolators bridge them. A fault trips only its section's feeder, which recloses once with the faulted section cut off. The OHLE Feeding Diagram is the mimic with CLOSE / OPEN buttons.
+32. **Pantograph and wire** - Balance-Weight Tensioners hold wire tension; Pantograph Signs + Track Magnets lower pantographs and open the breaker for neutral sections. Wire wears and ices.
+33. **Energy-aware running** - every loco's kWh in and out is logged with its tariff cost; battery trains charge before leaving; freight can wait out the peak. `/irextras energy`.
+@item irextras:grid_feeder irextras:catenary_wire irextras:catenary_section_insulator irextras:ohle_isolator irextras:ohle_diagram irextras:ohle_tensioner
+@item irextras:ohle_magnet irextras:catenary_neutral_section
+
+@entry ft_protection | 34-44: Grid Protection | irextras:grid_ied
+34. **Differential protection** - the Protection IED's 87T compares current in and out of a transformer. Place it touching the breaker and transformer; it needs `12 V`.
+35. **Earth faults** - insulation ages and gets wet; the IED's 50N / 51N sees earth faults. DC systems leak on a first fault and short on a second.
+36. **Coordination studies** - right-click any grid part with the Protection Engineer's Laptop: who trips first, grading margins, under-rated breakers. Sneak for an earth-fault study. Nothing is switched.
+37. **Automatic transfer** - the Transfer Switch Controller touches two incoming breakers and swaps to standby when the normal source fails.
+38. **Black start** - the Black Start Panel restores a dead grid in stages: gensets, auxiliaries, transformers, feeders, traction last.
+39. **Power quality** - the Power Quality Analyzer reads volts, frequency, unbalance, harmonics and power factor, and captures sags and swells.
+40. **Load shedding** - the Auto Controller drops non-essential load on low frequency or overload, and recloses and starts standby gensets.
+41. **Backup supplies** - the 12 V UPS and the Signal Battery Cabinet keep signals, crossings and lights running through a cut while the battery lasts.
+42. **Thermal management** - transformers lose a third of their rating without their fans; hot weather eats the rest.
+43. **Maintenance history** - every grid machine keeps a log book. Sneak-right-click with the Multimeter, or `/irextras grid log x y z`.
+44. **Switching permits** - isolate, earth, prove dead, lock off with padlocks, hang the keys in the Permit-to-Work Board, then ISSUE the permit. CANCEL it when done.
+@item irextras:grid_ied irextras:protection_laptop irextras:grid_ats irextras:grid_restore irextras:grid_pqa irextras:grid_auto
+@item irextras:grid_ups irextras:signal_battery irextras:multimeter irextras:permit_board irextras:work_permit irextras:lockout_key
+See [[pw_ladder]] and [[faults_overview]] for how the grid fits together.
+
+@entry ft_economy | 45-50: Economy | irextras:freight_office
+45. **Freight contracts** - the Freight Office's board lists contracts. ACCEPT prints a Waybill. Loaders bill the cars at the origin, pits deliver at the destination, and you are paid (or COLLECT PAY at the office).
+46. **Railway companies** - staff, wages, shares, loans and owned lines at the Company HQ.
+47. **Intermodal freight** - Shipping Containers moved by the Container Terminal's gantry crane between trucks, stacks and rail cars.
+48. **Fare zones and passes** - zones set at the Station Master's Desk; passes sold at the Travel Centre; one integrated fare across a change.
+49. **Commodity markets** - live prices from supply and demand at the Commodity Exchange.
+50. **Service quality** - satisfaction from punctuality, crowding, waits, facilities and cleanliness; the Travel Centre's Passenger Charter board shows it.
+See [[sys_economy]] for the desks in detail.
+@item irextras:freight_office irextras:waybill irextras:company_hq irextras:container_terminal irextras:travel_centre irextras:commodity_exchange
+
+@entry ft_depots | 51-62: Depots and Maintenance | irextras:depot_office
+51. **Scheduled maintenance** - exam plans by km, hours, days or fault count, set at the Depot Control Office.
+52. **Predictive maintenance** - remaining life from each part's wear trend, shown on the office monitor.
+53. **Spare parts** - Rolling Stock Spares in the Depot Stores bins; a LOW lamp under the reorder level.
+54. **Job cards** - NEW EXAM / NEW REPAIR, ASSIGN, START. Fitters work three times faster with the assigned player beside the vehicle.
+55. **Wheel lathe** - the Underfloor Wheel Lathe: CLAMP, MEASURE, CUT. Clears flats and wear.
+56. **Bogie exchange** - the Bogie Drop lowers a bogie out and fits a new one.
+57. **Brake testing** - the Brake Test Rig runs CHARGE, APPLY and more on the train's own brakes.
+58. **Diagnostic downloads** - DOWNLOAD at the office reads a loco's event recorder.
+59. **Depot routing** - AUTO ROUTE sends trains with exams due to the nearest able depot; NIGHT STABLING and AUTO RETURN too.
+60. **Fleet allocation** - each line gets its target number of trains, best condition first.
+61. **Spare locomotives** - a failed train is covered by the nearest standby spare.
+62. **Component tracking** - parts carry serials and history; a removed bogie is a real item with its mileage.
+
+**Condition-based limits.** Parts go healthy, degraded, critical, failed - you get warnings and restrictions before a breakdown.
+@item irextras:depot_office irextras:depot_stores irextras:spare irextras:wheel_lathe irextras:bogie_drop irextras:brake_test
+
+@entry ft_weather | 63-66: Weather | irextras:points_heater
+63. **Snow and ice** - snow on track slows and closes lines; frozen points need a Points Heater; snow gangs and ploughs clear it.
+64. **Flooding** - Box Culverts and Drainage Pump Stations take water off the track.
+65. **Heat** - the Rail Temperature Monitor shows heat restrictions and takes patrols and repairs.
+66. **Visibility** - fog, rain and snow cut speed; the Lineside Weather Station feeds the Control Center.
+Full details in [[sys_weather]].
+@item irextras:points_heater irextras:culvert irextras:pump_station irextras:rail_temp_monitor irextras:weather_station
+
+@entry ft_incidents | 67-70: Incidents | irextras:incident_desk
+67. **Incident command** - the Incident Command Desk lists open incidents and gives orders: CREW, RESCUE engine, FIRE, MEDIC, PROTECT adjacent lines, ISOLATE power, EVAC.
+68. **Rescue and towing** - the Breakdown Crew Depot turns out to rerail cars. Its lockers matter: jacks (pistons), packing (planks or logs), slings (leads).
+69. **Fire and hazardous cargo** - the Fire Alarm & Suppression Panel watches its zone, opens a fire incident and reads the placards of cars in it.
+70. **Evacuation** - Emergency Exit Signs run on battery; the Emergency Assembly Point's box counts people for the roll call.
+Emergency services answer these too - see [[sys_emergency]].
+@item irextras:incident_desk irextras:breakdown_depot irextras:fire_panel irextras:evac_sign irextras:assembly_point
+
+@entry ft_control_room | 71-80: Control Room Tools | irextras:annunciator
+71. **Unified alarms** - one alarm manager and the Alarm Annunciator.
+72. **Root cause** - consequence alarms fold under their cause and stay quiet.
+73. **Event replay** - the Event Recorder records everything; the console's Rewind tab plays it back.
+74. **Train recorder** - every loco has a black box; in an incident its last two minutes go to the incident log.
+75. **Remote maintenance** - the Remote Maintenance Terminal operates wired gear from afar (never safety-critical operations).
+76. **Announcements** - the Announcement Control Unit speaks templates (DELAY, PLATFORM, CANCEL...) on the station PA; AUTO announces by itself.
+77. **Performance analytics** - punctuality, delays, energy, incidents, freight and money per day, 14 days kept.
+78. **Digital twin** - a live model with predicted conflicts on the console, and the 3D Digital Twin table.
+79. **Scheduled reports** - daily and weekly reports, printed as books at the Incident Desk.
+80. **Scenario testing** - save the railway, try a change, run both forward and compare.
+See [[sys_alarms]].
+@item irextras:annunciator irextras:event_recorder irextras:maint_terminal irextras:announce_unit irextras:digital_twin
+
+@entry ft_stations | 81-85: Stations | irextras:facilities_panel
+81. **Accessibility** - Station Lift, Help Point, Accessible Toilet and tactile paving; the Station Facilities Panel rates step-free access.
+82. **Platform allocation** - the Platform Allocation Panel gives each arriving driverless train the best free, long-enough platform.
+83. **Cleaning and servicing** - the Train Wash Plant cleans trains driven through slowly; the Carriage Servicing Point waters, empties tanks, cleans and restocks catering.
+84. **Crew duty** - sign on, breaks, qualifications and route knowledge at the Crew Booking-On Desk.
+85. **Facilities and costs** - Vending Machine, Retail Kiosk, Platform Lamp, Waiting Shelter Heater and Escalator; each counts for the station and costs its power.
+@item irextras:station_lift irextras:help_point irextras:station_toilet irextras:tactile_edge irextras:facilities_panel irextras:platform_panel
+@item irextras:train_wash irextras:servicing_point irextras:crew_desk irextras:escalator irextras:platform_heater irextras:platform_lamp
+
+@entry ft_industry | 86-95: Industry Links | irextras:construction_site
+86. **Rail components** - the factories make rails, sleepers and parts; the Sleeper Treatment Plant creosotes sleepers.
+87. **Fuel distribution** - the Fuelling and Sanding Point orders diesel by tank car when its tank drops below a quarter.
+88. **Shared generation** - factories and traction draw from the same grid; factories shed load when supply sags.
+89. **Automatic freight orders** - a plant low on a feed posts a freight order for it.
+90. **Cargo compatibility** - hoppers, boxcars, flats and tank cars only take suitable loads, up to their axle limit. Off by default (`cargoRules`).
+91. **Maintenance materials** - Depot Stores order spares by train below their reorder level.
+92. **Waste and recycling** - slag crushed into ballast, sawdust charred into charcoal, worn bogies to scrap.
+93. **Timed dispatch** - contracts are timed to when a factory's batch comes off.
+94. **Power-quality trips** - sensitive plants trip on a bad supply.
+95. **Expansion projects** - the Construction Site Office: pick a project, AUTHORISE, and trains deliver its bill of materials through seven building stages.
+See [[machines_intro]] and [[progression_overview]].
+@item irextras:construction_site irextras:tie_plant irextras:fuel_point irextras:jaw_crusher irextras:depot_stores irextras:freight_office
+
+@entry ft_automation | 96-105: Automation and APIs | irextras:data_link
+96. **Transport adapters** - IR, Traincraft and PrideCarts trains all reach the railway logic through one interface.
+97. **Machine telemetry** - one standard reading for any machine: state, power, temperature, stores.
+98. **Programmable automation** - signal-box rules in a small safe expression language.
+99. **Logic blocks** - Gate, Timer, Counter, Comparator, Latch, Arithmetic and Sequencer modules, wired by channels, instrument wire or redstone.
+100. **Versioned API** - the Railroad Data Link for OpenComputers, and peripheral `irextras_api` for ComputerCraft.
+101. **Train orders** - order templates: `GOTO`, `LOAD`, `UNLOAD`, `WAIT` and more.
+102. **Audit log** - every automated command with who, before and after. `/irextras api audit`.
+103. **Compatibility report** - `/irextras api compat`.
+104. **Telemetry export** - JSON files in the world's `pride-web/irextras` folder, plus optional token-protected read-only HTTP.
+105. **Scenario API** - objectives, controlled faults and demand changes for quests and events.
+@item irextras:data_link irextras:logic_gate irextras:logic_timer irextras:logic_counter irextras:logic_sequencer irextras:channel_io
+
+@entry ft_vehicles | 106-110: Vehicles | irextras:formation_desk
+106. **Multiple units** - units coupled to the lead follow its notch, reverser and sanders; distant units run as distributed power over radio.
+107. **Formation editor** - the Formation & Livery Desk: plan formations from IR's real stock list, READ the train on its siding, APPLY.
+108. **Auxiliary systems** - battery, compressor, cab HVAC, lights, wipers and heaters, on the driver display's AUX page.
+109. **Driver display** - press `]` in a cab for the ETCS-style display: speed dial, target distance, planning area, soft keys, pages MAIN, AUX, MU, FAULT.
+110. **Condition and appearance** - trains get dirty, weathered and dented. Wash them, and PAINT or RESTORE them at the Formation Desk.
+@item irextras:formation_desk irextras:train_wash
+
+@entry ft_admin | 111-120: Multiplayer and Admin | irextras:admin_console
+111. **Access control** - permissions for signals, dispatch, schedules, depots and power, by server node and by company role on its territory.
+112. **Operating leases** - let a loco or wagon to another company for a daily rate.
+113. **Track access** - charge other operators per train-km; unauthorised running raises an alarm.
+114. **Service-level agreements** - punctuality and availability targets judged daily.
+115. **Command locking** - the first dispatcher to act in an area holds it; others must request a handover.
+116. **Statistics** - daily, monthly and all-time totals kept forever.
+117. **Admin controls** - inspect, SAFE STOP or release a train, pause a subsystem, export a fault report.
+118. **Profiles** - CASUAL, REALISTIC or HARDCORE in one switch.
+119. **Backups** - automatic snapshots with checksums; RESTORE is put in place at the next server start.
+120. **Load-aware simulation** - far-away background jobs slow down; safety, movement and power never do.
+
+All on the Railway Administration Console's eight pages (its ADMIN KEY must be ARMED for restore, profile and force release) or `/irextras admin`. The Approval Panel adds two-person authorisation.
+@item irextras:admin_console irextras:approval_panel

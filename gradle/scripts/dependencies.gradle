@@ -43,7 +43,9 @@ dependencies {
     // Railcraft 12.1.0-beta-8 (CurseForge project 51195, file 3853491) — Railcraft track + signal blocks/tiles
     compileOnly rfg.deobf('curse.maven:railcraft-51195:3853491')
     // Traincraft 1.12.2 port (dev/deobf jar) — EntityRollingStock + TC track/signal blocks
-    compileOnly files('libs/Traincraft-4.4.1-1.12.2-dev.jar')
+    compileOnly files('libs/Traincraft-4.5.3-1.12.2-dev.jar')   // 12-12 compat: Wreck API (4.5.0+)
+    compileOnly files('libs/create-legacy-plus-dev.jar')        // 12-12 compat: Create Legacy+ (soft: compat/create only loads with modid create)
+    compileOnly rfg.deobf('maven.modrinth:melonlib:1.12.2-1.11.3')
     // Dynmap 3.2.1 — org.dynmap.markers.* API (plain classes, no MC remap needed)
     compileOnly files('libs/Dynmap-3.2.1-forge-1.12.2.jar')
 

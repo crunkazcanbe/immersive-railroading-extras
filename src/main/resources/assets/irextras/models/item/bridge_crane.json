@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/bridge_crane",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.234, -2.812, 0], "scale": [0.422, 0.422, 0.422]}}
+}

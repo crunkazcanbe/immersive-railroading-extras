@@ -1,77 +1,77 @@
 {
- "parent": "block/block",
- "textures": {
-  "particle": "irextras:blocks/ohle",
-  "w": "irextras:blocks/ohle"
- },
- "elements": [
-  {
-   "from": [
-    7.2,
-    22.7,
-    0
-   ],
-   "to": [
-    8.8,
-    23.3,
-    7
-   ],
-   "faces": {
-    "north": {
-     "texture": "#w",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ]
-    },
-    "south": {
-     "texture": "#w",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ]
-    },
-    "east": {
-     "texture": "#w",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ]
-    },
-    "west": {
-     "texture": "#w",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ]
-    },
-    "up": {
-     "texture": "#w",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ]
-    },
-    "down": {
-     "texture": "#w",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ]
-    }
-   }
-  }
- ]
+"parent": "block/block",
+"textures": {
+"particle": "irextras:blocks/ohle",
+"w": "irextras:blocks/ohle"
+},
+"elements": [
+{
+"from": [
+7,
+24,
+0
+],
+"to": [
+9,
+25,
+7
+],
+"faces": {
+"north": {
+"texture": "#w",
+"uv": [
+0,
+0,
+16,
+16
+]
+},
+"south": {
+"texture": "#w",
+"uv": [
+0,
+0,
+16,
+16
+]
+},
+"east": {
+"texture": "#w",
+"uv": [
+0,
+0,
+16,
+16
+]
+},
+"west": {
+"texture": "#w",
+"uv": [
+0,
+0,
+16,
+16
+]
+},
+"up": {
+"texture": "#w",
+"uv": [
+0,
+0,
+16,
+16
+]
+},
+"down": {
+"texture": "#w",
+"uv": [
+0,
+0,
+16,
+16
+]
+}
+}
+}
+]
 }

@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "BSB",
+  "BCB",
+  "PMP"
+ ],
+ "key": {
+  "B": {
+   "item": "irextras:part",
+   "data": 22
+  },
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 21
+  }
+ },
+ "result": {
+  "item": "irextras:battery_cell_monitor"
+ }
+}

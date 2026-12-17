@@ -112,6 +112,7 @@ public final class Autopilot {
 
     public static void clear() {
         RUNS.clear();
+        LIVE.clear();
     }
 
     /** Stop driving this train: controls to a safe state, locks and CTC routes released. */
@@ -154,6 +155,7 @@ public final class Autopilot {
             for (Locomotive l : cam72cam.mod.world.World.get(world).getEntities(Locomotive.class)) {
                 if (!l.isDead()) locos.put(l.getUUID(), l);
             }
+            LIVE.put(world.provider.getDimension(), locos);
             StationData stations = StationData.get(world);
             for (RailwayData.AutoTrain a : new ArrayList<>(data.trains().values())) {
                 Run r = RUNS.computeIfAbsent(a.loco, u -> new Run());
@@ -178,6 +180,7 @@ public final class Autopilot {
         double speed = Math.abs(loco.getCurrentSpeed().metric());
         r.speedKmh = speed;
         r.beat = now;
+        Timetabling.refresh(a);
         Long stop = Dispatcher.nextStop(data, a);
         r.nextStopName = stop == null ? "" : nameOf(stations, stop);
 
@@ -207,6 +210,8 @@ public final class Autopilot {
                 String eh = com.dogpound.railmap.depot.DepotHolds.departure(world, a, loco);   // failed in service / brake test / crew (her list 8, #84)
                 if (eh == null) eh = com.dogpound.railmap.ohle.EnergyDispatch.hold(world, a.loco, loco, r.order == RailwayData.Order.FULL_LOAD, now);   // #33 energy-aware dispatch
                 if (eh == null) eh = com.dogpound.railmap.planning.OpsGear.departure(world, a, loco, now);   // batch-3 #1 #2 #4 #5: changeover / banking / coupling / turnback work in progress
+                if (eh == null) eh = com.dogpound.railmap.room7.Regulation.departure(world, data, a, loco, now);
+                if (eh == null) eh = Timetabling.departure(world, data, a, now);   // R4: never before the booked departure   // batch 7 B: regulation desk HOLD / REGULATE / SHORT-TURN / CANCEL, recovery plan, traffic priority
                 if (eh == null) depart(world, data, stations, a, r, loco);
                 else r.status = "At " + nameOf(stations, r.dwellStation) + " — " + eh;
             }
@@ -238,7 +243,7 @@ public final class Autopilot {
 
         cam72cam.mod.world.World umc = cam72cam.mod.world.World.get(world);
         double cur = r.path == null ? -1 : r.path.distanceTo(pos.x, pos.y, pos.z, 3.5);
-        if (r.path == null || r.pathTarget != stop || cur < 0 || now - r.planTick > 200 || r.disruptVersion != Disruptions.version()) {
+        if (r.path == null || r.pathTarget != stop || cur < 0 || now - r.planTick > (r.path.partial ? 60 : 200) || r.disruptVersion != Disruptions.version()) {   // R4: a route into unloaded chunks is extended every 3 s
             if (now - r.planTick < 40 && r.path == null && r.pathTarget == stop) {
                 hold(loco);      // a failed search: don't hammer the track every tick
                 return;
@@ -274,8 +279,19 @@ public final class Autopilot {
 
         // Arrived? Air brakes can let a train slide a few metres past the mark; that still counts
         // (otherwise it replans the whole loop and never stops at all).
+        if (r.path.partial && remaining < 2.5 && speed < 2.5) { hold(loco); r.status = "Waiting for the track ahead to load (" + r.nextStopName + ")"; return; }   // R4
         if (remaining < 2.5 && remaining > -12 && speed < 2.5) {
             arrive(world, data, stations, a, r, loco, stop, now);
+            return;
+        }
+        // Overran it by more than a platform and stopped: on a loop it would sit there for ever (its only way back is
+        // a reversal it never plans) - skip it and carry on to the next stop, the way a real overrun is handled
+        if (remaining <= -12 && speed < 2.5) {
+            com.dogpound.railmap.alarm.Recorder.event(world, loco.getDefinition().name() + " overran " + r.nextStopName + " by " + Math.round(-remaining) + " m - not stopping, on to the next stop");
+            Dispatcher.advance(data, a, stop);
+            lapCheck(a);
+            r.path = null;
+            data.markDirty();
             return;
         }
 
@@ -395,23 +411,50 @@ public final class Autopilot {
         r.planTick = now;
         r.path = null;
         Vec3d p = loco.getPosition();
-        TileRail rail = TrackFollower.railUnder(umc, p.x, p.y, p.z);
-        if (rail == null) return;
+        java.util.List<TileRail> rails = new java.util.ArrayList<>(TrackFollower.railsUnder(umc, p.x, p.y, p.z));   // on a turnout: the straight AND the leg
+        if (rails.isEmpty()) { TileRail one = TrackFollower.railUnder(umc, p.x, p.y, p.z); if (one == null) return; rails.add(one); }
         double yaw = Math.toRadians(loco.getRotationYaw());
         double fx = -Math.sin(yaw), fz = Math.cos(yaw);
         int moving = 0;
         Vec3d v = loco.getVelocity();
         if (speed > 1 && v.x * v.x + v.z * v.z > 1e-6) moving = v.x * fx + v.z * fz >= 0 ? 1 : -1;
         int first = moving != 0 ? moving : loco.getReverser() < -0.05 ? -1 : r.sign;
-        TrackPath.Goal goal = TrackPath.near(stop.getX() + 0.5, stop.getY(), stop.getZ() + 0.5, 3.0);
-        for (int s : new int[]{ first, -first }) {
+        // a stop named on the track sits on the rail; a Station Master's Desk stands behind the platform, a few blocks off
+        double reach = TrackFollower.railUnder(umc, stop.getX() + 0.5, stop.getY(), stop.getZ() + 0.5) != null ? 3.0 : 7.5;
+        TrackPath.Goal goal = TrackPath.near(stop.getX() + 0.5, stop.getY(), stop.getZ() + 0.5, reach);
+        // both ways round: on a loop the stop is reachable either way, and taking whichever was searched first had a
+        // freight backing 800 m round the loop when it was 450 m ahead (12-09). Shortest wins; backing up (against the
+        // loco's facing) costs 300 m so a train only reverses when that is really much shorter (a shuttle's far end).
+        int nr = rails.size();
+        TrackPath[] paths = new TrackPath[2 * nr];
+        double[] ats = new double[2 * nr];
+        int[] signs = new int[2 * nr];
+        for (int i = 0; i < 2 * nr; i++) signs[i] = i % 2 == 0 ? first : -first;
+        int bestI = -1;
+        for (int i = 0; i < 2 * nr; i++) {
+            int s = signs[i];
+            TileRail rail = rails.get(i / 2);
             // just past the back end of the piece we're on (a point 2.5 m behind is still inside a long piece, and the
             // search then set off the wrong way: the train drove away from its stop and off the end of the track)
             Vec3i from = TrackPath.behind(rail, p.x, p.y, p.z, fx * s, fz * s);
             TrackPath path = TrackPath.find(umc, rail, from, RailMapConfig.routeSearchBlocks, goal);
             if (path == null) continue;
-            double at = path.distanceTo(stop.getX() + 0.5, stop.getY(), stop.getZ() + 0.5, 3.0);
+            double at = path.distanceTo(stop.getX() + 0.5, stop.getY(), stop.getZ() + 0.5, reach);
             if (at < 0) at = path.length;
+            paths[i] = path; ats[i] = at;
+            // R4: a route that reaches the stop always beats one that runs into unloaded track; two partial ones never
+            // turn the train round (it kept reversing every replan between two half-routes)
+            boolean better = bestI < 0 || paths[bestI].partial && !path.partial
+                    || paths[bestI].partial == path.partial && !path.partial && at + (s < 0 ? 300 : 0) < ats[bestI] + (signs[bestI] < 0 ? 300 : 0)
+                    || paths[bestI].partial && path.partial && s == r.sign && signs[bestI] != r.sign;
+            if (better) bestI = i;
+        }
+        for (int i = 0; i < 2 * nr; i++) {
+            if (i != bestI) continue;
+            int s = signs[i];
+            TileRail rail = rails.get(i / 2);
+            TrackPath path = paths[i];
+            double at = ats[i];
             // Changing direction releases whatever was lined the other way.
             if (s != r.sign && com.dogpound.railmap.planning.OpsGear.vetoReversal(world, a, loco, now)) { r.status = "Turnback: changing ends"; return; }   // batch-3 #5 automatic turnback
             if (s != r.sign) Interlocking.releaseAll(world, owner(a.loco));
@@ -491,6 +534,12 @@ public final class Autopilot {
         setAugmentsNear(world, r, BlockPos.fromLong(station), load, unload);
         String here = nameOf(stations, station);
         com.dogpound.railmap.program.ProgramData.post(world, "arrive:" + here);   // program EVENT conditions (her list #98)
+        Timetabling.arrived(world, data, a, station, now);                     // R4: booked call, lateness, next run
+        if (a.service > 0) {                                                   // R4: the starting signal goes back to danger until we leave
+            for (BlockPos p : r.ctcCleared)
+                if (world.isBlockLoaded(p) && world.getTileEntity(p) instanceof TileSignalMast m) m.setRoute(false);
+            r.ctcCleared.clear();
+        }
         String label = label(a, loco);
         Dispatcher.arrived(world, data, a, station, label, here);
         ArrivalEvents.arrived(world, station, label);
@@ -499,6 +548,7 @@ public final class Autopilot {
     private static void depart(World world, RailwayData data, StationData stations, RailwayData.AutoTrain a,
                                Run r, Locomotive loco) {
         r.dwelling = false;
+        Timetabling.departed(world, data, a, world.getTotalWorldTime());
         setAugments(world, r, false);
         pay(world, stations, a, r, loco);
         Dispatcher.departed(world, data, a, r.dwellStation);
@@ -657,8 +707,16 @@ public final class Autopilot {
         loco.setTrainBrake(1);
     }
 
+    /** R4: the loaded locos seen by the last autopilot pass, per dimension */
+    private static final Map<Integer, Map<UUID, Locomotive>> LIVE = new HashMap<>();
+
     public static Locomotive find(World world, UUID id) {
         try {
+            // R4: UMC's getEntity(UUID) came back null for loaded locos (driverless trains had 0 seats - nobody ever boarded -
+            // and regulation / crews / formation could not find them), so the autopilot's own list comes first
+            Map<UUID, Locomotive> m = LIVE.get(world.provider.getDimension());
+            Locomotive l = m == null ? null : m.get(id);
+            if (l != null && !l.isDead()) return l;
             return cam72cam.mod.world.World.get(world).getEntity(id, Locomotive.class);
         } catch (RuntimeException e) {
             return null;

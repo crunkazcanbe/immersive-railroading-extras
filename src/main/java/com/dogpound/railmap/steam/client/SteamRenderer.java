@@ -107,12 +107,25 @@ final class SteamRenderer {
 
     /** water column: arm pivot on the column top (8, 29, 8); stowed along +x, out over the track at +z */
     static final class Column extends TileEntitySpecialRenderer<TileWaterColumn> {
+        static final double ARM_Y = 63;
         @Override
         public void render(TileWaterColumn te, double x, double y, double z, float pt, int destroy, float alpha) {
             if (te.getWorld() == null || x * x + y * y + z * z > 96 * 96) return;
             float a = ease(te, 0, te.armIsOut() ? -90 : 0, 1.5f, pt);
             begin(te, x, y, z, te.controlFacing());
-            GlStateManager.translate(8, 29, 8);
+            // 12-10 clearance pass: a real water crane swings its arm out ~4 m up, over the tender's tank top. The block model
+            // stops at 29 px, so the upper column is drawn here and the arm pivots at 62 px (3.9 m): stowed it lies along
+            // the track outside the gauge, swung out it passes over a tender instead of through its side.
+            GlStateManager.translate(8, 0, 8);
+            for (int k = 0; k < 2; k++) {
+                GlStateManager.pushMatrix();
+                if (k == 1) GlStateManager.rotate(45, 0, 1, 0);
+                Prims.box(-1.7, 29, -1.7, 1.7, 60.6, 1.7, 0x2F4A3A);                 // upper column
+                Prims.box(-2.0, 44.0, -2.0, 2.0, 44.6, 2.0, 0x23382C);               // band
+                Prims.box(-2.4, 60.6, -2.4, 2.4, 61.8, 2.4, 0x23382C);               // capital
+                GlStateManager.popMatrix();
+            }
+            GlStateManager.translate(0, ARM_Y, 0);
             GlStateManager.rotate(a, 0, 1, 0);
             Prims.box(-1.4, -0.6, -1.4, 1.4, 1.2, 1.4, 0x2D3A32);                    // swivel head
             Prims.box(0, -0.2, -0.9, 26, 1.6, 0.9, 0x2F4A3A);                        // the delivery arm (cast pipe)

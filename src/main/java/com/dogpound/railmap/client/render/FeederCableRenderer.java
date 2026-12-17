@@ -19,6 +19,7 @@ public class FeederCableRenderer extends TileEntitySpecialRenderer<TileGrid> {
         if (te.getWorld() != null && te.kind() == GridKind.SOLAR) SolarDeck.render(te, x, y, z, partialTicks);   // the tracking deck
         if (te.getWorld() != null && te.kind() == GridKind.EARTHING) BondStrap.render(te, x, y, z);              // earth bonding straps
         if (te.getWorld() != null && te.kind() == GridKind.WIND) WindRotor.render(te, x, y, z, partialTicks);     // nacelle + rotor on its tower
+        if (te.getWorld() != null && te.kind() == GridKind.CABLE) { glands(te, x, y, z); return; }
         if (te.getWorld() != null && te.kind() != GridKind.FEEDER) {
             GridPanelRenderer.render(te, x, y, z, partialTicks);                                                    // real control panels
             if (te.burntClient) scorch(x, y, z, te.getPos().hashCode());                                           // burnt out: charred over everything
@@ -55,6 +56,49 @@ public class FeederCableRenderer extends TileEntitySpecialRenderer<TileGrid> {
         Prims.end();
         GlStateManager.enableCull();
         GlStateManager.popMatrix();
+    }
+
+    /** cable section per gauge (half-width, height) and per voltage look (height off the floor) - tools/gen_cable_kit.py */
+    private static final double[][] GAUGE = {{1.5, 3.0}, {1.0, 2.0}, {2.5, 5.0}};   // MED, THIN, THICK (enum order)
+    private static final double[] BASE = {0.9, 0.2, 1.8, 1.0, 0.9};                     // MV, LV, HV, SC, BUS
+
+    /**
+     * 12-10 cable overhaul (requested feature): where a power cable runs into a machine,
+     * it ends in a cable gland on a bolted gland plate (a Power Inlet port and a chase hole already are the port).
+     */
+    private static void glands(TileGrid te, double x, double y, double z) {
+        net.minecraft.world.World w = te.getWorld();
+        BlockPos p = te.getPos();
+        if (x * x + y * y + z * z > 48 * 48) return;
+        net.minecraft.block.state.IBlockState st = w.getBlockState(p);
+        if (!(st.getBlock() instanceof com.dogpound.railmap.grid.BlockGrid) || !st.getPropertyKeys().contains(com.dogpound.railmap.grid.BlockGrid.GAUGE)) return;
+        double hw = GAUGE[st.getValue(com.dogpound.railmap.grid.BlockGrid.GAUGE).ordinal()][0], h = GAUGE[st.getValue(com.dogpound.railmap.grid.BlockGrid.GAUGE).ordinal()][1];
+        double b = BASE[st.getValue(com.dogpound.railmap.grid.BlockGrid.LOOK).ordinal()];
+        boolean began = false;
+        for (net.minecraft.util.EnumFacing d : net.minecraft.util.EnumFacing.HORIZONTALS) {
+            net.minecraft.block.state.IBlockState ns = w.getBlockState(p.offset(d));
+            boolean machine = ns.getBlock() instanceof com.dogpound.railmap.grid.BlockGrid g && g.kind != GridKind.CABLE && !com.dogpound.railmap.grid.BlockGrid.isPanelFace(g, ns, d.getOpposite());
+            boolean inlet = ns.getBlock() instanceof com.dogpound.railmap.big.BlockBigPort bp && !bp.control;
+            if (!machine && !inlet) continue;
+            if (!began) {
+                GlStateManager.pushMatrix();
+                GlStateManager.translate(x, y, z);
+                GlStateManager.scale(1 / 16.0, 1 / 16.0, 1 / 16.0);
+                GlStateManager.disableCull();
+                int l = w.getCombinedLight(p, 0);
+                net.minecraft.client.renderer.OpenGlHelper.setLightmapTextureCoords(net.minecraft.client.renderer.OpenGlHelper.lightmapTexUnit, l & 0xFFFF, l >> 16);
+                Prims.begin();
+                began = true;
+            }
+            if (machine) {                                                       // bolted gland plate on the machine's face
+                WireRenderers.Wire.arm(d, 0, 7.75, 8.0, 0, b + h + 1.6, hw + 1.6, 0x6A7077);
+                for (int k = 0; k < 4; k++)
+                    WireRenderers.Wire.arm(d, (k % 2 == 0 ? -1 : 1) * (hw + 1.1), 7.6, 7.75, k < 2 ? 0.4 : b + h + 0.9, k < 2 ? 0.9 : b + h + 1.4, 0.25, 0xC0C4C8);
+            }
+            WireRenderers.Wire.arm(d, 0, 5.6, 6.6, b - 0.15, b + h + 0.15, hw + 0.2, 0x26282B);   // compression seal
+            WireRenderers.Wire.arm(d, 0, 6.6, 7.75, b - 0.35, b + h + 0.35, hw + 0.45, 0xC9A043); // brass gland nut
+        }
+        if (began) { Prims.end(); GlStateManager.enableCull(); GlStateManager.popMatrix(); }
     }
 
     @Override

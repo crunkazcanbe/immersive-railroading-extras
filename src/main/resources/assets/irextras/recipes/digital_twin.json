@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "CGC",
+  "PTP"
+ ],
+ "key": {
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "G": {
+   "item": "minecraft:glowstone"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "T": {
+   "item": "minecraft:ender_eye"
+  }
+ },
+ "result": {
+  "item": "irextras:digital_twin"
+ }
+}

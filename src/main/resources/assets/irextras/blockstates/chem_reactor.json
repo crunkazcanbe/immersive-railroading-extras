@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,formed=false": {
+   "model": "irextras:chem_reactor"
+  },
+  "facing=north,formed=true": {
+   "model": "irextras:chem_reactor_console"
+  },
+  "facing=east,formed=false": {
+   "model": "irextras:chem_reactor",
+   "y": 90
+  },
+  "facing=east,formed=true": {
+   "model": "irextras:chem_reactor_console",
+   "y": 90
+  },
+  "facing=south,formed=false": {
+   "model": "irextras:chem_reactor",
+   "y": 180
+  },
+  "facing=south,formed=true": {
+   "model": "irextras:chem_reactor_console",
+   "y": 180
+  },
+  "facing=west,formed=false": {
+   "model": "irextras:chem_reactor",
+   "y": 270
+  },
+  "facing=west,formed=true": {
+   "model": "irextras:chem_reactor_console",
+   "y": 270
+  }
+ }
+}

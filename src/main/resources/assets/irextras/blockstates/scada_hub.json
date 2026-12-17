@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:scada_hub"
+  },
+  "facing=east": {
+   "model": "irextras:scada_hub",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:scada_hub",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:scada_hub",
+   "y": 270
+  }
+ }
+}

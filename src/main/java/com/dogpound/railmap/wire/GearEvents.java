@@ -53,6 +53,11 @@ public final class GearEvents {
         } else if (h.getItem() instanceof ItemScrewdriver && g.term().burnt) {
             say = g.term().repair(g.wiredName());
             g.gearChanged();
+            if (!e.getWorld().isRemote) com.dogpound.railmap.infra.Faults.repaired(e.getWorld(), e.getPos());
+        } else if (h.getItem() instanceof ItemScrewdriver && g.term().tripped) {   // its supply breaker: reset
+            say = g.term().resetTrip(g.wiredName());
+            g.gearChanged();
+            if (!e.getWorld().isRemote) e.getWorld().playSound(null, e.getPos(), com.dogpound.railmap.ModSounds.BREAKER_CLOSE, net.minecraft.util.SoundCategory.BLOCKS, 0.8f, 1f);
         } else return;
         e.setCanceled(true);
         e.setCancellationResult(EnumActionResult.SUCCESS);

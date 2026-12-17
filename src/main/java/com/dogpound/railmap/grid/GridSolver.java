@@ -24,7 +24,7 @@ public final class GridSolver {
 
     public static void solve(World w, GridData d) {
         try { solve0(w, d); }
-        finally { for (Runnable r : AFTER) r.run(); AFTER.clear(); Protection.flush(); }
+        finally { for (Runnable r : AFTER) r.run(); AFTER.clear(); Protection.flush(); for (GridData.Node nd : d.nodes().values()) nd.extW = 0; }   // extW: power7 load banks re-post it each second
     }
 
     private static void solve0(World w, GridData d) {
@@ -37,7 +37,7 @@ public final class GridSolver {
         for (int pass = 0; pass < 6; pass++) {
             for (GridData.Net n : nets) {
                 double p = 0;
-                for (long pos : n.nodes) { GridData.Node nd = nodes.get(pos); if (nd.kind.load()) p += nd.drawLast * Elec.W_PER_FE_T / 20.0; else if (nd.kind == GridKind.UPS) p += nd.loadVA; }
+                for (long pos : n.nodes) { GridData.Node nd = nodes.get(pos); if (nd.kind == GridKind.UPS) p += nd.loadVA; else p += Math.max(nd.drawLast * Elec.W_PER_FE_T / 20.0, nd.extW); }   // gear fed off a cable / meter is load too; R3: a load bank both draws through its Supply AND posts extW - count it once
                 for (long c : n.outs) { GridData.Node cv = nodes.get(c); if (cv != null && cv.net >= 0 && cv.net < nets.size()) p += demand[cv.net] / 0.98; }
                 demand[n.id] = p;
             }
@@ -79,7 +79,7 @@ public final class GridSolver {
             for (long pos : n.nodes) {
                 GridData.Node nd = nodes.get(pos);
                 if (!nd.kind.source() || !nd.feeding()) continue;
-                sk += nd.kind == GridKind.INTAKE ? 500e6 : nd.kind == GridKind.DIESEL || nd.kind == GridKind.TURBINE ? 2e6 / 0.15 : 0.5e6 * 1.2;
+                sk += nd.kind == GridKind.INTAKE ? 500e6 : nd.kind == GridKind.STATION ? nd.kva * 1000.0 / 0.15 : nd.kind.rotating() ? 2e6 / 0.15 : 0.5e6 * 1.2;
             }
             for (long c : n.ins) {
                 GridData.Node cv = nodes.get(c);
@@ -94,16 +94,16 @@ public final class GridSolver {
             for (long pos : n.nodes) {
                 GridData.Node nd = nodes.get(pos);
                 if (nd.kind == GridKind.INTAKE && nd.feeding()) utility = true;
-                if ((nd.kind == GridKind.DIESEL || nd.kind == GridKind.TURBINE) && nd.feeding()) { genVA += nd.kva * 1000.0; if (firstGen == null) firstGen = nd; }
+                if (nd.kind.rotating() && nd.feeding()) { genVA += nd.kva * 1000.0; if (firstGen == null) firstGen = nd; }
             }
             for (long c : n.ins) { GridData.Node cv = nodes.get(c); if (cv != null && cv.passes() && cv.upNet >= 0 && cv.upNet < nets.size() && nets.get(cv.upNet).utility) utility |= nets.get(cv.upNet).problem.isEmpty(); }
             double sNet = Math.sqrt(demand[n.id] * demand[n.id] + n.qVar * n.qVar);
             for (long pos : n.nodes) {
                 GridData.Node nd = nodes.get(pos);
-                if ((nd.kind == GridKind.DIESEL || nd.kind == GridKind.TURBINE) && nd.feeding()) nd.genLoad = utility ? -1 : sNet / Math.max(1, genVA);
+                if (nd.kind.rotating() && nd.feeding()) nd.genLoad = utility ? -1 : sNet / Math.max(1, genVA);
             }
             n.utility = utility;
-            n.hzPu = !utility && firstGen != null ? firstGen.speed : 1;
+            n.hzPu = Frequency.island(d, n, demand[n.id] + n.lossW, utility);   // R3: inertia + governors (was: the first set's speed)
             n.isc = lv.amps(sk);
 
             // power triangle
@@ -151,6 +151,7 @@ public final class GridSolver {
                     long nb = bp.offset(f).toLong();
                     if (!inNet.contains(nb) || parent.containsKey(nb)) continue;
                     GridData.Node nn = nodes.get(nb);
+                    if (!GridData.joined(cn, f, nn)) continue;
                     if (GridData.opens(cn) && cn.breaker != 0) continue;
                     parent.put(nb, cur);
                     nn.par = cur;
@@ -161,7 +162,7 @@ public final class GridSolver {
             Map<Long, Double> load = new HashMap<>();
             for (long pos : n.nodes) {
                 GridData.Node nd = nodes.get(pos);
-                if (nd.kind == GridKind.FEEDER) load.merge(pos, nd.drawLast * Elec.W_PER_FE_T / 20.0, Double::sum);
+                if (nd.kind != GridKind.MOTOR && nd.kind != GridKind.UPS && nd.drawLast > 0) load.merge(pos, nd.drawLast * Elec.W_PER_FE_T / 20.0, Double::sum);   // feeders and gear drawing at this node
                 if (nd.kind == GridKind.MOTOR && nd.loadVA > 0) load.merge(pos, nd.loadVA * Math.max(0.05, n.pf), Double::sum);   // its VA, scaled so /pf gives it back
             }
             for (long c : n.outs) {
@@ -190,6 +191,7 @@ public final class GridSolver {
                 if (cn == null) continue;
                 double s = through.getOrDefault(cur, 0.0) / Math.max(0.05, n.pf);
                 cn.amps = lv.amps(s);
+                cn.throughW = through.getOrDefault(cur, 0.0);
                 Long par = parent.get(cur);
                 GridData.Node pn = par == null ? null : nodes.get(par);
                 double upPu = pn == null || par == cur ? pu : pn.pu;
@@ -210,7 +212,7 @@ public final class GridSolver {
             long lossFe = Math.round(loss / Elec.W_PER_FE_T * 20);
             if (lossFe > 0 && n.problem.isEmpty()) d.draw(n, lossFe);
         }
-        for (GridData.Node nd : nodes.values()) if (nd.kind.load()) { nd.drawLast = nd.drawThis; nd.drawThis = 0; }
+        for (GridData.Node nd : nodes.values()) { nd.drawLast = nd.drawThis; nd.drawThis = 0; }
     }
 
     /** the voltage (per unit) at the node of `up` that touches converter cv's primary side */

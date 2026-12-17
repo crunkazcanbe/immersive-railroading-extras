@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SCS",
+  "HBH",
+  "FTF"
+ ],
+ "key": {
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "H": {
+   "item": "irextras:part",
+   "data": 6
+  },
+  "B": {
+   "item": "minecraft:brick_block"
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "T": {
+   "item": "irextras:part",
+   "data": 13
+  }
+ },
+ "result": {
+  "item": "irextras:ladle_furnace"
+ }
+}

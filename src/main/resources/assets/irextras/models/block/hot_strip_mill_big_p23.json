@@ -1,0 +1,158 @@
+{
+"credit": "IR Extras - finished in Blockbench: tools/bbmodels/hot_strip_mill_big_p23.bbmodel",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_hot_strip_mill_big_p23",
+"particle": "irextras:blocks/bb_hot_strip_mill_big_p23"
+},
+"elements": [
+{
+"__comment": "wrapper roll",
+"from": [
+-0.448,
+-0.448,
+-3.188
+],
+"to": [
+0.448,
+0.448,
+3.188
+],
+"faces": {
+"north": {
+"uv": [
+1.5,
+0.25,
+2.25,
+1
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+2.75,
+0.25,
+7.25,
+1
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.5,
+0.25,
+2.25,
+1
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+2.75,
+0.25,
+7.25,
+1
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.25,
+0.25,
+1,
+4.75
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.25,
+0.25,
+1,
+4.75
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "wrapper roll",
+"from": [
+-0.478,
+-0.478,
+-3.218
+],
+"to": [
+0.478,
+0.478,
+3.218
+],
+"faces": {
+"north": {
+"uv": [
+1.5,
+0.25,
+2.25,
+1
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+2.75,
+0.25,
+7.25,
+1
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.5,
+0.25,
+2.25,
+1
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+2.75,
+0.25,
+7.25,
+1
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.25,
+0.25,
+1,
+4.75
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.25,
+0.25,
+1,
+4.75
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"angle": 45,
+"axis": "z",
+"origin": [
+0,
+0,
+0
+]
+}
+}
+],
+"_zf": true
+}

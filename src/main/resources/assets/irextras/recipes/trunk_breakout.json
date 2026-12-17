@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "IUI",
+  "SCS",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "U": {
+   "item": "irextras:part",
+   "data": 15
+  },
+  "S": {
+   "item": "irextras:part",
+   "data": 12
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 18
+  }
+ },
+ "result": {
+  "item": "irextras:trunk_breakout",
+  "count": 2
+ }
+}

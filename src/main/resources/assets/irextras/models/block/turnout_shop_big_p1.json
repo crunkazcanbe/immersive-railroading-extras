@@ -1,0 +1,232 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/turnout_shop_big_p1001.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_turnout_shop_big_p1",
+"particle": "irextras:blocks/bb_turnout_shop_big_p1"
+},
+"elements": [
+{
+"__comment": "manganese melt",
+"from": [
+26.248,
+6.612,
+6.748
+],
+"to": [
+29.352,
+6.738,
+9.852
+],
+"faces": {
+"north": {
+"uv": [
+6.0,
+1.0,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+6.0,
+1.0,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+1.0,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+1.0,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+4.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+4.0,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "manganese melt",
+"from": [
+26.218,
+6.582,
+6.718
+],
+"to": [
+29.382,
+6.768,
+9.882
+],
+"faces": {
+"north": {
+"uv": [
+6.0,
+1.0,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+6.0,
+1.0,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+1.0,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+1.0,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+4.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+4.0,
+4.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+27.8,
+6.675,
+8.3
+],
+"axis": "y",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

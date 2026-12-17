@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/single_line_control"
+ "parent": "irextras:block/single_line_control",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [2.75, -2, 0], "scale": [0.55, 0.55, 0.55]}}
 }

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:mes_dashboard"
+  },
+  "facing=east": {
+   "model": "irextras:mes_dashboard",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:mes_dashboard",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:mes_dashboard",
+   "y": 270
+  }
+ }
+}

@@ -72,8 +72,9 @@ public final class Wear {
                 double km = kmh / 3600.0;                       // one second of running
                 r.km += km;
                 r.kmSinceService += km;
-                add(r, Part.WHEELS, km * 0.5 * (kmh > 120 ? 2 : 1) * rate * com.dogpound.railmap.ops6.Lubricators.wheel(mc, stock.getPosition().x, stock.getPosition().y, stock.getPosition().z));   // batch 6 E #23: greased flanges
-                add(r, Part.BEARINGS, km * (0.3 + 0.3 * load(stock) / 100.0) * rate);
+                add(r, Part.WHEELS, km * 0.5 * (kmh > 120 ? 2 : 1) * rate * com.dogpound.railmap.ops6.Lubricators.wheel(mc, stock.getPosition().x, stock.getPosition().y, stock.getPosition().z)   // batch 6 E #23: greased flanges
+                        * com.dogpound.railmap.shop7.Alignment.wheelFactor(mc, stock.getUUID(), r.km, r.wear[Part.WHEELS.ordinal()]));   // batch 7 F #72: an out-of-square bogie flanges
+                add(r, Part.BEARINGS, km * (0.3 + 0.3 * load(stock) / 100.0) * rate * com.dogpound.railmap.shop7.Alignment.bearingFactor(mc, stock.getUUID(), r.km, r.wear[Part.BEARINGS.ordinal()]));   // batch 7 F #72: overloaded corners of an out-of-level bogie
                 if (loco != null) {
                     add(r, Part.ENGINE, km * 0.4 * (0.5 + loco.getThrottle()) * rate);
                     if (!(loco instanceof LocomotiveSteam)) add(r, Part.ELECTRICAL, km * 0.2 * rate);

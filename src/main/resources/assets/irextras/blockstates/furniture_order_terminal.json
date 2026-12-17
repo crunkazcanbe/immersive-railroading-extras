@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:furniture_order_terminal"
+  },
+  "facing=east": {
+   "model": "irextras:furniture_order_terminal",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:furniture_order_terminal",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:furniture_order_terminal",
+   "y": 270
+  }
+ }
+}

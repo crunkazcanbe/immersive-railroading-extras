@@ -263,6 +263,35 @@ public final class RailMapConfig {
     @Config.Comment("Railway gear (signals, crossings, track circuits, station and lineside equipment) needs 12 V DC instrument power: lay the 12 V power wire beside it. With none it fails safe (signals dark = stop, crossings down, track circuits occupied). Gear placed before this update keeps working until it first gets 12 V.")
     public static boolean gearNeedsPower = true;
 
+    @Config.Comment("Railway gear, desks, screens and lineside plant also need their real MAINS supply (120 V desks and signals, 240 V medium gear, 480 V 3-phase motors) from an IR Extras grid cable touching the block. With none they are dark and their screens say NO SUPPLY / WRONG VOLTAGE / TRIPPED. Gear already in a world shows NO SUPPLY until a cable is laid to it. false = they run on 12 V alone, as before.")
+    public static boolean gearNeedsMains = true;
+
+    @Config.Comment("Full-size machines with a 12 V Control Port: true = DEAD until a 12 V DC wire reaches that port (her option A, 12-03: no self-made 12 V); false = they run on their mains alone with their own screens and buttons (built-in control transformer), and the Control Port only adds external screens, buttons, remote/redstone control and the control bus (option B). A machine's spec can opt out with \"need12\": false.")
+    public static boolean bigNeeds12V = false;
+
+    @Config.Comment("Client: full-size machines show breakdown effects (sparks, arcs, smoke plume, red-hot part, scorch marks, surge flash) and a light running vibration")
+    public static boolean bigMachineFx = true;
+
+    @Config.Comment("Client: running vibration on a full-size machine's MOVING parts (motors, rolls, belts): 0 = none, 1 = subtle (sub-pixel), 2 = strong. Foundations, frames and beams never shake (12-09: the whole Coke Oven Battery swayed)")
+    @Config.RangeInt(min = 0, max = 2)
+    public static int bigRunningVibration = 1;
+
+    @Config.Comment("Client: a full-size machine being built plays its assembly (the frame rising behind a welding line with sparks and steam, then the power-on). false = it just appears")
+    public static boolean bigAssemblyFx = true;
+
+    @Config.Comment("Heavy 480 V plant fed a badly wrong voltage or a dead short catches FIRE (sets the blocks round it alight). false = smoke and burn-out only")
+    public static boolean faultFires = true;
+
+    @Config.Comment("The biggest plant (medium-voltage machines, hydrogen and fuel stores) EXPLODES on a badly wrong voltage or a dead short. false = fire / burn-out only")
+    public static boolean faultExplosions = true;
+
+    @Config.Comment("Strength of those explosions (TNT = 4)")
+    @Config.RangeDouble(min = 0.5, max = 8)
+    public static double faultExplosionPower = 3.0;
+
+    @Config.Comment("Those explosions break blocks (false = they hurt whoever is near but leave the terrain standing)")
+    public static boolean faultExplosionTerrain = false;
+
     // ---- electrical safety (permits to work) -------------------------------------------------
 
     @Config.Comment("Permit to work: repairs, overhauls, settings changes and off-circuit tap moves on grid equipment at 1 kV and above need an ISSUED permit (isolated, earthed, proven dead, locked off with the padlock keys in a Permit Board's key safe). Working on it live zaps you.")

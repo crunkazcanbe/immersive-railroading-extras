@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GFG",
+  "LCH",
+  "PMP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 7
+  },
+  "L": {
+   "item": "minecraft:diamond"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "H": {
+   "item": "irextras:part",
+   "data": 6
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 1
+  }
+ },
+ "result": {
+  "item": "irextras:fab_cleanroom"
+ }
+}

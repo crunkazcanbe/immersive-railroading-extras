@@ -100,16 +100,24 @@ public class BlockController extends Block implements ITileEntityProvider {
             player.sendStatusMessage(new TextComponentString(com.dogpound.railmap.wire.WireNet.landWire(m, com.dogpound.railmap.wire.ItemWire.colour(held))), true);
             return true;
         }
+        if (screwdriver && m.bigExpanded() && m.bigTerm().burnt && !player.isSneaking()) {     // a full-size plant's 12 V terminal
+            player.sendStatusMessage(new TextComponentString(m.bigTerm().repair(m.wiredName())), true); return true;
+        }
         if (screwdriver && m.burnt && !player.isSneaking()) { player.sendStatusMessage(new TextComponentString(m.repair()), true); return true; }
         if (screwdriver) {
             player.sendMessage(new TextComponentString(player.isSneaking() && m.formed() ? m.unform("decommissioned with the screwdriver") : m.tryForm()));
             return true;
         }
+        if (!m.formed() && player.isSneaking() && held.isEmpty()) {          // build it full size on an empty site
+            player.sendStatusMessage(new TextComponentString(m.bigExpand(player)), true);
+            return true;
+        }
         if (!m.formed()) {
-            player.sendStatusMessage(new TextComponentString("§e" + type.label + " isn't commissioned yet: build its casing, then right-click with the Electrician's Screwdriver"), true);
+            player.sendStatusMessage(new TextComponentString("§e" + type.label + " isn't commissioned yet: build its casing, then right-click with the Electrician's Screwdriver (or sneak + right-click with an empty hand to build it full size)"), true);
             return true;
         }
         boolean front = side == state.getValue(FACING);
+        if (m.bigExpanded()) { player.sendStatusMessage(new TextComponentString(m.clickPanel(player)), true); return true; }   // its panel is on the desk hood
         if (front && m.pv("door") == 0) { player.sendStatusMessage(new TextComponentString(m.press("door", player)), true); return true; }   // open the cabinet
         Panel.C c = BlockGrid.panelHit(type.panel(), state.getValue(FACING), pos, player);
         if (front && c == null) { player.sendStatusMessage(new TextComponentString(m.press("door", player)), true); return true; }          // shut it

@@ -1,0 +1,379 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/cell_electrode_line_big_p0.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_cell_electrode_line_big_p0",
+"particle": "irextras:blocks/bb_cell_electrode_line_big_p0"
+},
+"elements": [
+{
+"__comment": "planetary gearbox",
+"from": [
+-1.46,
+-2.588,
+-1.46
+],
+"to": [
+1.46,
+-0.412,
+1.46
+],
+"faces": {
+"north": {
+"uv": [
+10.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+10.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+10.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+10.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+4.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+4.0,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "planetary gearbox",
+"from": [
+-1.47,
+-2.598,
+-1.47
+],
+"to": [
+1.47,
+-0.402,
+1.47
+],
+"faces": {
+"north": {
+"uv": [
+10.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+10.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+10.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+10.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+4.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+4.0,
+4.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+-1.5,
+0.0
+],
+"axis": "y",
+"angle": 45
+}
+},
+{
+"__comment": "mixer motor 7.5 kW",
+"from": [
+-1.112,
+-0.408,
+-1.112
+],
+"to": [
+1.112,
+2.608,
+1.112
+],
+"faces": {
+"north": {
+"uv": [
+6.0,
+1.0,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+6.0,
+1.0,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+1.0,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+1.0,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+6.0,
+3.0,
+8.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+6.0,
+3.0,
+8.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "mixer motor 7.5 kW",
+"from": [
+-1.122,
+-0.418,
+-1.122
+],
+"to": [
+1.122,
+2.618,
+1.122
+],
+"faces": {
+"north": {
+"uv": [
+6.0,
+1.0,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+6.0,
+1.0,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+1.0,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+1.0,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+6.0,
+3.0,
+8.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+6.0,
+3.0,
+8.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+1.1,
+0.0
+],
+"axis": "y",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

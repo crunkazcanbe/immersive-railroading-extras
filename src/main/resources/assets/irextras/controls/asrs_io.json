@@ -1,0 +1,232 @@
+{
+ "title": "asrs_io",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": -0.7,
+   "title": "P&D STATION",
+   "controls": [
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 13.6,
+     "v": 8.4,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.6,
+     "v": 7.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "curtain",
+     "t": "lamp",
+     "u": 11.75,
+     "v": 8.4,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "CURTAIN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.75,
+     "v": 7.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CURTAIN"
+    },
+    {
+     "id": "scan",
+     "t": "lamp",
+     "u": 9.9,
+     "v": 8.4,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ff2020",
+     "label": "SCAN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.9,
+     "v": 7.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCAN"
+    },
+    {
+     "id": "inl",
+     "t": "lamp",
+     "u": 8.05,
+     "v": 8.4,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "IN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.05,
+     "v": 7.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "IN"
+    },
+    {
+     "id": "infull",
+     "t": "lamp",
+     "u": 6.2,
+     "v": 8.4,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ff8020",
+     "label": "IN FULL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.2,
+     "v": 7.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "IN FULL"
+    },
+    {
+     "id": "outl",
+     "t": "lamp",
+     "u": 4.35,
+     "v": 8.4,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "OUT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.35,
+     "v": 7.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OUT"
+    },
+    {
+     "id": "outfull",
+     "t": "lamp",
+     "u": 2.5,
+     "v": 8.4,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ff8020",
+     "label": "OUT FULL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.5,
+     "v": 7.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OUT FULL"
+    },
+    {
+     "id": "cnt",
+     "t": "digits",
+     "u": 8.0,
+     "v": 6.4,
+     "w": 8.0,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 2.0,
+     "v": 6.2,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "c08010",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.0,
+     "v": 5.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 14.0,
+     "v": 6.2,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.0,
+     "v": 5.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": -0.25,
+   "title": "LANES",
+   "controls": [
+    {
+     "id": "in",
+     "t": "zone",
+     "u": 11.7,
+     "v": 3.9,
+     "w": 6.2,
+     "h": 1.7999999999999998,
+     "col": "000000",
+     "label": ""
+    },
+    {
+     "id": "out",
+     "t": "zone",
+     "u": 4.3,
+     "v": 3.9,
+     "w": 6.200000000000001,
+     "h": 1.7999999999999998,
+     "col": "000000",
+     "label": ""
+    }
+   ]
+  }
+ ]
+}

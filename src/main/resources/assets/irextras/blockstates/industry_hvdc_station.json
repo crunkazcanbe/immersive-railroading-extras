@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,formed=false": {
+   "model": "irextras:industry_hvdc_station"
+  },
+  "facing=north,formed=true": {
+   "model": "irextras:industry_hvdc_station_console"
+  },
+  "facing=east,formed=false": {
+   "model": "irextras:industry_hvdc_station",
+   "y": 90
+  },
+  "facing=east,formed=true": {
+   "model": "irextras:industry_hvdc_station_console",
+   "y": 90
+  },
+  "facing=south,formed=false": {
+   "model": "irextras:industry_hvdc_station",
+   "y": 180
+  },
+  "facing=south,formed=true": {
+   "model": "irextras:industry_hvdc_station_console",
+   "y": 180
+  },
+  "facing=west,formed=false": {
+   "model": "irextras:industry_hvdc_station",
+   "y": 270
+  },
+  "facing=west,formed=true": {
+   "model": "irextras:industry_hvdc_station_console",
+   "y": 270
+  }
+ }
+}

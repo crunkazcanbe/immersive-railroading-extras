@@ -33,7 +33,10 @@ public enum GridKind {
     ATS("grid_ats", "Transfer Switch Controller", "Automatic transfer switch: place it touching two incoming breakers (normal + standby) that feed one bus. Watches both sources, transfers on loss with delays and interlocks, starts the standby generator", 0),
     PQA("grid_pqa", "Power Quality Analyzer", "Measures the network it touches: voltage, frequency, unbalance, harmonics (THD), power factor, sags / swells - with alarms", 0),
     UPS("grid_ups", "12 V Battery Charger / UPS", "AC in at the back, 12 V DC out of the other faces from a real battery: signals, crossings, lights and relays keep working through a power cut while the battery lasts", 0),
-    RESTORE("grid_restore", "Black Start Panel", "Restores a dead grid in stages: black-start gensets, auxiliaries, transformers, feeders, traction last. Breakers it works need their key in REMOTE", 0);
+    RESTORE("grid_restore", "Black Start Panel", "Restores a dead grid in stages: black-start gensets, auxiliaries, transformers, feeders, traction last. Breakers it works need their key in REMOTE", 0),
+    // ---- R3 power system (12-15): grid nodes that live on a full-size plant's port block, no block of their own --------
+    STATION("grid_station", "Power Station Generator", "The generator terminal of a full-size power station (coal / gas turbine / hydro): governor, ramp rate, fuel", 4_000_000),
+    HVDC("grid_hvdc", "HVDC Converter Terminal", "AC or DC terminal of an HVDC converter station: links two asynchronous grids", 4_000_000);
 
     public final String id, label, tip;
     public final int capacity;
@@ -44,11 +47,17 @@ public enum GridKind {
 
     public boolean machine() { return this != CABLE; }
 
+    /** R3: a node on a full-size plant's port block - registers no BlockGrid */
+    public boolean portOnly() { return this == STATION || this == HVDC; }
+
+    /** a synchronous machine on the shaft: it has inertia, a governor and a speed (R3 Frequency) */
+    public boolean rotating() { return this == DIESEL || this == TURBINE || this == STATION; }
+
     /** makes power for the grid (and hands it to other mods' cables) */
-    public boolean generator() { return this == DIESEL || this == TURBINE || this == SOLAR || this == WIND; }
+    public boolean generator() { return this == DIESEL || this == TURBINE || this == SOLAR || this == WIND || this == STATION; }
 
     /** puts energy into a network: the intake and every generator */
-    public boolean source() { return this == INTAKE || generator(); }
+    public boolean source() { return this == INTAKE || generator() || this == HVDC; }
 
     /** a two-sided machine: back = primary network, other faces = secondary network */
     public boolean converter() { return this == TRANSFORMER || this == TRACTION || this == RECTIFIER || this == INVERTER || this == DCDC || this == UPS; }

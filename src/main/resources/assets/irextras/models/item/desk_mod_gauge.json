@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/desk_mod_gauge",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -1.071, 0], "scale": [0.514, 0.514, 0.514]}}
+}

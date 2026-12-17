@@ -1,0 +1,287 @@
+{
+"credit": "IR Extras - finished in Blockbench: tools/bbmodels/pf_upholstery_big_p5.bbmodel",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_pf_upholstery_big_p5",
+"particle": "irextras:blocks/bb_pf_upholstery_big_p5"
+},
+"elements": [
+{
+"__comment": "cutter gantry bridge",
+"from": [
+1.412,
+8.212,
+5.812
+],
+"to": [
+2.588,
+8.788,
+11.588
+],
+"faces": {
+"north": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+7.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+7.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+2.0,
+7.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+2.0,
+7.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "oscillating knife head",
+"from": [
+1.602,
+6.002,
+8.202
+],
+"to": [
+2.398,
+8.198,
+9.198
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+9.0,
+2.0,
+11.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+4.0,
+9.0,
+5.0,
+11.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+9.0,
+2.0,
+11.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+4.0,
+9.0,
+5.0,
+11.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+7.0,
+9.0,
+8.0,
+10.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+7.0,
+9.0,
+8.0,
+10.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "gantry leg",
+"from": [
+1.592,
+4.992,
+5.992
+],
+"to": [
+2.408,
+8.258,
+6.508
+],
+"faces": {
+"north": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+7.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+7.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+2.0,
+7.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+2.0,
+7.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "gantry leg",
+"from": [
+1.582,
+4.982,
+10.882
+],
+"to": [
+2.418,
+8.268,
+11.418
+],
+"faces": {
+"north": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+7.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+7.0,
+1.0,
+13.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+2.0,
+7.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+2.0,
+7.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"_zf": true
+}

@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PHP",
+  "HFH",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "H": {
+   "item": "irextras:part",
+   "data": 6
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 7
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  }
+ },
+ "result": {
+  "item": "irextras:curing_oven"
+ }
+}

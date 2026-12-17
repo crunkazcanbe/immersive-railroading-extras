@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PCP",
+  "RWR",
+  "IMI"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "R": {
+   "item": "minecraft:piston"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  }
+ },
+ "result": {
+  "item": "irextras:paper_mill"
+ }
+}

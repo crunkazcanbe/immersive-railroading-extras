@@ -1,0 +1,994 @@
+{
+ "title": "bridge_inspection_winch",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 0.38,
+   "title": "WINCH DESK",
+   "controls": [
+    {
+     "id": "line1",
+     "t": "digits",
+     "u": 11.0,
+     "v": 11.3,
+     "w": 6.8,
+     "h": 0.5,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "line2",
+     "t": "digits",
+     "u": 11.0,
+     "v": 10.7,
+     "w": 6.8,
+     "h": 0.5,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "line3",
+     "t": "digits",
+     "u": 11.0,
+     "v": 10.1,
+     "w": 6.8,
+     "h": 0.5,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "line4",
+     "t": "digits",
+     "u": 11.0,
+     "v": 9.5,
+     "w": 6.8,
+     "h": 0.5,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_depth",
+     "t": "digits",
+     "u": 5.8,
+     "v": 11.2,
+     "w": 2.0,
+     "h": 0.6,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.8,
+     "v": 10.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DEPTH M"
+    },
+    {
+     "id": "d_reach",
+     "t": "digits",
+     "u": 3.4,
+     "v": 11.2,
+     "w": 2.0,
+     "h": 0.6,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.4,
+     "v": 10.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "REACH M"
+    },
+    {
+     "id": "d_trav",
+     "t": "digits",
+     "u": 5.8,
+     "v": 9.8,
+     "w": 2.0,
+     "h": 0.6,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.8,
+     "v": 9.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ALONG M"
+    },
+    {
+     "id": "d_span",
+     "t": "digits",
+     "u": 3.4,
+     "v": 9.8,
+     "w": 2.0,
+     "h": 0.6,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.4,
+     "v": 9.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SPAN M"
+    },
+    {
+     "id": "d_cov",
+     "t": "digits",
+     "u": 13.6,
+     "v": 8.2,
+     "w": 2.0,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.6,
+     "v": 7.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SEEN"
+    },
+    {
+     "id": "d_def",
+     "t": "digits",
+     "u": 11.0,
+     "v": 8.2,
+     "w": 2.0,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.0,
+     "v": 7.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DEFECTS"
+    },
+    {
+     "id": "d_clear",
+     "t": "digits",
+     "u": 8.4,
+     "v": 8.2,
+     "w": 2.0,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.4,
+     "v": 7.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TO GROUND"
+    },
+    {
+     "id": "depg",
+     "t": "gauge",
+     "u": 14.0,
+     "v": 6.2,
+     "w": 1.4,
+     "h": 1.4,
+     "col": "f2f0e6",
+     "label": "DEPTH",
+     "max": 40
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.0,
+     "v": 5.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DEPTH"
+    },
+    {
+     "id": "reag",
+     "t": "gauge",
+     "u": 11.4,
+     "v": 6.2,
+     "w": 1.4,
+     "h": 1.4,
+     "col": "f2f0e6",
+     "label": "REACH",
+     "max": 60
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.4,
+     "v": 5.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "REACH"
+    },
+    {
+     "id": "covg",
+     "t": "gauge",
+     "u": 8.8,
+     "v": 6.2,
+     "w": 1.4,
+     "h": 1.4,
+     "col": "f2f0e6",
+     "label": "COVER %",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.8,
+     "v": 5.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "COVER %"
+    },
+    {
+     "id": "pang",
+     "t": "gauge",
+     "u": 6.2,
+     "v": 6.2,
+     "w": 1.4,
+     "h": 1.4,
+     "col": "f2f0e6",
+     "label": "PAN",
+     "max": 180
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.2,
+     "v": 5.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PAN"
+    },
+    {
+     "id": "tilg",
+     "t": "gauge",
+     "u": 3.6,
+     "v": 6.2,
+     "w": 1.4,
+     "h": 1.4,
+     "col": "f2f0e6",
+     "label": "TILT",
+     "max": 180
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.6,
+     "v": 5.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TILT"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 14.4,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.4,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 13.0,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "SUPPLY"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SUPPLY"
+    },
+    {
+     "id": "str",
+     "t": "lamp",
+     "u": 11.6,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "STRUCT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.6,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "STRUCT"
+    },
+    {
+     "id": "outr",
+     "t": "lamp",
+     "u": 10.2,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "OUTRIG"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.2,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OUTRIG"
+    },
+    {
+     "id": "slew",
+     "t": "lamp",
+     "u": 8.8,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ffb020",
+     "label": "SLEWED"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.8,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SLEWED"
+    },
+    {
+     "id": "under",
+     "t": "lamp",
+     "u": 7.4,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "8ad4ff",
+     "label": "UNDER"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.4,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "UNDER"
+    },
+    {
+     "id": "lamp",
+     "t": "lamp",
+     "u": 6.2,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "fff4d0",
+     "label": "LIGHT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.2,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIGHT"
+    },
+    {
+     "id": "def",
+     "t": "lamp",
+     "u": 5.2,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ff8020",
+     "label": "DEFECT",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.2,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DEFECT"
+    },
+    {
+     "id": "cont",
+     "t": "lamp",
+     "u": 4.2,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ff2020",
+     "label": "CONTACT",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.2,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CONTACT"
+    },
+    {
+     "id": "wind",
+     "t": "lamp",
+     "u": 3.2,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ff2020",
+     "label": "WIND",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.2,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WIND"
+    },
+    {
+     "id": "mov",
+     "t": "lamp",
+     "u": 2.2,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ffb020",
+     "label": "MOTOR"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.2,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MOTOR"
+    },
+    {
+     "id": "done",
+     "t": "lamp",
+     "u": 1.2,
+     "v": 4.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "COVERED"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.2,
+     "v": 4.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "COVERED"
+    }
+   ]
+  },
+  {
+   "side": "up",
+   "face": 9.15,
+   "title": "WINCH JOYSTICKS",
+   "controls": [
+    {
+     "id": "joyw",
+     "t": "zone",
+     "u": 13.4,
+     "v": -0.8,
+     "w": 3.0,
+     "h": 3.0,
+     "col": "202020",
+     "label": "WINCH"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.4,
+     "v": -2.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WINCH"
+    },
+    {
+     "id": "joyr",
+     "t": "zone",
+     "u": 9.8,
+     "v": -0.8,
+     "w": 3.0,
+     "h": 3.0,
+     "col": "202020",
+     "label": "REACH"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.8,
+     "v": -2.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "REACH"
+    },
+    {
+     "id": "joyt",
+     "t": "zone",
+     "u": 6.2,
+     "v": -0.8,
+     "w": 3.0,
+     "h": 3.0,
+     "col": "202020",
+     "label": "TRAVERSE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.2,
+     "v": -2.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TRAVERSE"
+    },
+    {
+     "id": "joyc",
+     "t": "zone",
+     "u": 2.6,
+     "v": -0.8,
+     "w": 3.0,
+     "h": 3.0,
+     "col": "202020",
+     "label": "CAM TILT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.6,
+     "v": -2.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CAM TILT"
+    },
+    {
+     "id": "joywv",
+     "t": "lamp",
+     "u": 12.1,
+     "v": -1.9,
+     "w": 0.35,
+     "h": 0.35,
+     "col": "ffb020",
+     "label": ""
+    },
+    {
+     "id": "joyrv",
+     "t": "lamp",
+     "u": 8.5,
+     "v": -1.9,
+     "w": 0.35,
+     "h": 0.35,
+     "col": "ffb020",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": -2.02,
+   "title": "WINCH SHELF",
+   "controls": [
+    {
+     "id": "k_boom",
+     "t": "key",
+     "u": 14.0,
+     "v": 5.4,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "c0a040",
+     "label": "BOOM",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.0,
+     "v": 4.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BOOM KEY"
+    },
+    {
+     "id": "m_outr",
+     "t": "lever",
+     "u": 12.0,
+     "v": 5.2,
+     "w": 0.6,
+     "h": 1.6,
+     "col": "e8c020",
+     "label": "OUTRIGGERS",
+     "pos": [
+      "UP",
+      "DOWN"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.0,
+     "v": 4.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OUTRIG"
+    },
+    {
+     "id": "m_light",
+     "t": "lever",
+     "u": 10.4,
+     "v": 5.2,
+     "w": 0.6,
+     "h": 1.6,
+     "col": "f0f0f0",
+     "label": "LIGHT",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.4,
+     "v": 4.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIGHT"
+    },
+    {
+     "id": "s_zoom",
+     "t": "selector",
+     "u": 8.6,
+     "v": 5.4,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "202020",
+     "label": "ZOOM",
+     "pos": [
+      "1X",
+      "2X",
+      "4X",
+      "8X"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.6,
+     "v": 4.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ZOOM"
+    },
+    {
+     "id": "s_side",
+     "t": "selector",
+     "u": 7.0,
+     "v": 5.4,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "202020",
+     "label": "SIDE",
+     "pos": [
+      "RIGHT",
+      "LEFT"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.0,
+     "v": 4.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SIDE"
+    },
+    {
+     "id": "find",
+     "t": "push",
+     "u": 5.4,
+     "v": 5.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2a6ad0",
+     "label": "FIND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.4,
+     "v": 4.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FIND"
+    },
+    {
+     "id": "slew",
+     "t": "push",
+     "u": 4.3,
+     "v": 5.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "e0a020",
+     "label": "SLEW"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.3,
+     "v": 4.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SLEW"
+    },
+    {
+     "id": "pan_l",
+     "t": "push",
+     "u": 3.2,
+     "v": 5.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "505860",
+     "label": "PAN L"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.2,
+     "v": 4.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PAN L"
+    },
+    {
+     "id": "pan_r",
+     "t": "push",
+     "u": 2.1,
+     "v": 5.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "505860",
+     "label": "PAN R"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.1,
+     "v": 4.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PAN R"
+    },
+    {
+     "id": "home",
+     "t": "push",
+     "u": 1.0,
+     "v": 5.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "505860",
+     "label": "HOME"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.0,
+     "v": 4.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOME"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 0.38,
+   "title": "WINCH DESK LOWER",
+   "controls": [
+    {
+     "id": "record",
+     "t": "push",
+     "u": 6.4,
+     "v": 8.0,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "1fa34a",
+     "label": "RECORD"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.4,
+     "v": 7.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RECORD"
+    },
+    {
+     "id": "complete",
+     "t": "push",
+     "u": 5.2,
+     "v": 8.0,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "2050d0",
+     "label": "COMPLETE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.2,
+     "v": 7.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "COMPLETE"
+    },
+    {
+     "id": "newinsp",
+     "t": "push",
+     "u": 4.0,
+     "v": 8.0,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "505860",
+     "label": "NEW"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.0,
+     "v": 7.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "NEW"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 2.8,
+     "v": 8.0,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.8,
+     "v": 7.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 1.6,
+     "v": 8.0,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.6,
+     "v": 7.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    }
+   ]
+  }
+ ]
+}

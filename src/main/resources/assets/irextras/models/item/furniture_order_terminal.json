@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/furniture_order_terminal",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-0.429, -0.643, 0], "scale": [0.686, 0.686, 0.686]}}
+}

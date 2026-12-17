@@ -1,0 +1,149 @@
+{
+"credit": "IR Extras - finished in Blockbench: tools/bbmodels/furniture_assembly_line_big_p16.bbmodel",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_furniture_assembly_line_big_p16",
+"particle": "irextras:blocks/bb_furniture_assembly_line_big_p16"
+},
+"elements": [
+{
+"__comment": "film carriage",
+"from": [
+-15.388,
+8.012,
+8.612
+],
+"to": [
+-14.012,
+9.988,
+11.388
+],
+"faces": {
+"north": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+7.0,
+1.0,
+10.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+7.0,
+1.0,
+10.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+2.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+2.0,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "film carriage bracket",
+"from": [
+-15.018,
+8.382,
+11.332
+],
+"to": [
+-14.382,
+9.618,
+12.268
+],
+"faces": {
+"north": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+7.0,
+1.0,
+10.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+4.0,
+1.0,
+5.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+7.0,
+1.0,
+10.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+2.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+2.0,
+4.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"_zf": true
+}

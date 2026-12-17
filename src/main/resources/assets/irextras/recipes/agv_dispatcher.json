@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SCS",
+  "MBM",
+  "PRP"
+ ],
+ "key": {
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "B": {
+   "item": "irextras:part",
+   "data": 22
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "irextras:agv_dispatcher"
+ }
+}

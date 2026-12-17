@@ -70,6 +70,11 @@ public final class GridPanelRenderer {
         double back = p.face < 0 ? 0 : p.face + 0.2;
         box(p.u0, p.v0, p.u1, p.v1, -(back - p.face), 0, p.plate);
         if (inside) for (Panel.C c : p.cs) drawShape(te, c, now, pt, blinkOn, lampTest);
+        if (inside && te instanceof com.dogpound.railmap.grid.TileGrid tg && tg.isBurnt()) {    // 12-12b: the burnt part behind the door
+            double cu = (p.u0 + p.u1) / 2;
+            boxC(cu, p.v0 + 2.2, 5.0, 2.6, 0.1, 1.1, 0x1A1614);                   // charred module
+            boxC(cu, p.v0 + 2.2, 5.4, 0.4, 0.05, 1.15, blinkOn ? 0xE05010 : 0x802008);   // still glowing at the seam
+        }
         drawDoor(te, p, doorAng, blinkOn);
         Panel.C lockAt = te.pv("loto") == 1 ? lockPoint(p) : null;
         if (lockAt != null) drawPadlock(lockAt.u + 1.3, lockAt.v - 0.4);
@@ -387,9 +392,11 @@ public final class GridPanelRenderer {
             case PULL: text(fr, c.label, c.u, c.v - 0.55, 0.2, 0.55, 0x151515, false); break;
             case TILE: {                                                                // the engraving on the window
                 String[] lines = c.label.split("\\|");
-                double lh = Math.min(0.55, c.h / (lines.length + 0.6));
+                boolean big = c.h > 4;                                                   // 12-10: a touch-screen button - readable caption, light on dark when off
+                double lh = Math.min(big ? Math.min(1.8, c.w / Math.max(4, c.label.length()) * 1.4) : 0.55, c.h / (lines.length + 0.6));
+                int col = big && te.pv(c.id) != 2 ? 0xD8D8D8 : 0x101010;
                 for (int i = 0; i < lines.length; i++)
-                    text(fr, lines[i], c.u, c.v + (lines.length - 1) * lh * 0.6 - i * lh * 1.2 - lh / 2 + lh / 2, 0.44, lh, 0x101010, false);
+                    text(fr, lines[i], c.u, c.v + (lines.length - 1) * lh * 0.6 - i * lh * 1.2 - lh / 2 + lh / 2, big ? 0.6 : 0.44, lh, col, false);   // big: in front of the lit glow
                 break;
             }
             default: break;

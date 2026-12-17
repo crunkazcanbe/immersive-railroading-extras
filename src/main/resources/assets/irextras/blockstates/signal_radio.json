@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:signal_radio"
+  },
+  "facing=east": {
+   "model": "irextras:signal_radio",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:signal_radio",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:signal_radio",
+   "y": 270
+  }
+ }
+}

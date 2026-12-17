@@ -94,7 +94,7 @@ public class TileTrainWash extends DepotTile {
             double max = prog() == 1 ? 4 : 8;
             for (EntityRollingStock s : cam72cam.mod.world.World.get(world).getEntities(EntityRollingStock.class)) {
                 Vec3d p = s.getPosition();
-                if (s.isDead() || Math.abs(p.y - pos.getY()) > 4 || pos.distanceSqToCenter(p.x, pos.getY() + 0.5, p.z) > 9) continue;
+                if (s.isDead() || Math.abs(p.y - pos.getY()) > 4 || pos.distanceSqToCenter(p.x, pos.getY() + 0.5, p.z) > 16) continue;   // console stands 3 out, clear of the loading gauge
                 double kmh = s instanceof EntityMoveableRollingStock m && m.getCurrentSpeed() != null ? Math.abs(m.getCurrentSpeed().metric()) : 0;
                 if (kmh > max) { tooFast = true; continue; }
                 busy = true;

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:dg_panel"
+  },
+  "facing=east": {
+   "model": "irextras:dg_panel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:dg_panel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:dg_panel",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:energy_optimizer"
+  },
+  "facing=east": {
+   "model": "irextras:energy_optimizer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:energy_optimizer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:energy_optimizer",
+   "y": 270
+  }
+ }
+}

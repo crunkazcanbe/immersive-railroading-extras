@@ -1,0 +1,448 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/sleeper_plant_big_p1000.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_sleeper_plant_big_p0",
+"particle": "irextras:blocks/bb_sleeper_plant_big_p0"
+},
+"elements": [
+{
+"__comment": "prestressing jack 1",
+"from": [
+27.4525,
+2.0525,
+6.4045
+],
+"to": [
+28.5475,
+3.1475,
+7.7955
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+1.0,
+10.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+1.0,
+10.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+12.0,
+1.0,
+13.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+12.0,
+1.0,
+13.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+5.0,
+2.0,
+6.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+5.0,
+2.0,
+6.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "prestressing jack 1",
+"from": [
+27.445,
+2.045,
+6.397
+],
+"to": [
+28.555,
+3.155,
+7.803
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+1.0,
+10.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+1.0,
+10.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+12.0,
+1.0,
+13.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+12.0,
+1.0,
+13.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+5.0,
+2.0,
+6.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+5.0,
+2.0,
+6.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+28.0,
+2.6,
+7.1
+],
+"axis": "z",
+"angle": 45
+}
+},
+{
+"__comment": "prestressing jack 1",
+"from": [
+27.4375,
+2.0375,
+6.3895
+],
+"to": [
+28.5625,
+3.1625,
+7.8105
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+1.0,
+10.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+1.0,
+10.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+12.0,
+1.0,
+13.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+12.0,
+1.0,
+13.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+5.0,
+2.0,
+6.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+5.0,
+2.0,
+6.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "prestressing jack 1",
+"from": [
+27.43,
+2.03,
+6.382
+],
+"to": [
+28.57,
+3.17,
+7.818
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+1.0,
+10.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+1.0,
+10.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+12.0,
+1.0,
+13.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+12.0,
+1.0,
+13.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+5.0,
+2.0,
+6.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+5.0,
+2.0,
+6.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+28.0,
+2.6,
+7.1
+],
+"axis": "z",
+"angle": 45
+}
+},
+{
+"__comment": "jacking crosshead 1",
+"from": [
+26.812,
+1.412,
+6.012
+],
+"to": [
+28.588,
+3.788,
+8.188
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+1.0,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+1.0,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+5.0,
+1.0,
+7.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+5.0,
+1.0,
+7.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+3.0,
+3.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

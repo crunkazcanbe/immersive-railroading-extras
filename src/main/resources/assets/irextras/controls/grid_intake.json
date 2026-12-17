@@ -3,75 +3,75 @@
  "surfaces": [
   {
    "side": "north",
-   "face": -0.15,
+   "face": -0.6,
    "title": "",
    "controls": [
     {
      "id": "vpis1",
      "t": "lamp",
-     "u": 9.8,
-     "v": 14.9,
+     "u": 3.2,
+     "v": 15.0,
      "w": 0.7,
-     "h": 0.3,
+     "h": 0.4,
      "col": "ff5a28",
      "label": ""
     },
     {
      "id": "vpis2",
      "t": "lamp",
-     "u": 8.0,
-     "v": 14.9,
+     "u": 4.6,
+     "v": 15.0,
      "w": 0.7,
-     "h": 0.3,
+     "h": 0.4,
      "col": "ff5a28",
      "label": ""
     },
     {
      "id": "vpis3",
      "t": "lamp",
-     "u": 6.2,
-     "v": 14.9,
+     "u": 6.0,
+     "v": 15.0,
      "w": 0.7,
-     "h": 0.3,
+     "h": 0.4,
      "col": "ff5a28",
      "label": ""
     }
    ]
   },
   {
-   "side": "north",
-   "face": 10.4,
+   "side": "east",
+   "face": -0.1,
    "title": "",
    "controls": [
     {
      "id": "surges",
      "t": "digits",
+     "u": 5.5,
+     "v": 13.0,
+     "w": 2.4,
+     "h": 1.0,
+     "col": "f0f0f0",
+     "label": "",
+     "fmt": "%03d"
+    },
+    {
+     "id": "surges",
+     "t": "digits",
+     "u": 8.5,
+     "v": 13.0,
+     "w": 2.4,
+     "h": 1.0,
+     "col": "f0f0f0",
+     "label": "",
+     "fmt": "%03d"
+    },
+    {
+     "id": "surges",
+     "t": "digits",
      "u": 11.5,
-     "v": 16.3,
-     "w": 0.7,
-     "h": 0.4,
-     "col": "f0f0f0",
-     "label": "",
-     "fmt": "%03d"
-    },
-    {
-     "id": "surges",
-     "t": "digits",
-     "u": 8.0,
-     "v": 16.3,
-     "w": 0.7,
-     "h": 0.4,
-     "col": "f0f0f0",
-     "label": "",
-     "fmt": "%03d"
-    },
-    {
-     "id": "surges",
-     "t": "digits",
-     "u": 4.5,
-     "v": 16.3,
-     "w": 0.7,
-     "h": 0.4,
+     "v": 13.0,
+     "w": 2.4,
+     "h": 1.0,
      "col": "f0f0f0",
      "label": "",
      "fmt": "%03d"

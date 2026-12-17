@@ -1,1 +1,3 @@
-{"parent": "irextras:block/station_modern_timetable"}
+{"parent": "irextras:block/station_modern_timetable",
+  "display": {"gui": {"rotation": [0, 0, 0], "translation": [0, -2.045, 0], "scale": [0.682, 0.682, 0.682]}}
+}

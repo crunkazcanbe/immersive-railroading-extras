@@ -111,7 +111,7 @@ public class SignalMastRenderer extends TileEntitySpecialRenderer<TileSignalMast
     /** Lens row order on a US colour-light head: green top, yellow middle, red bottom. */
     private static boolean matchesLens(Aspect.Lamp lamp, int lens) {
         switch (lamp) {
-            case GREEN: return lens == 0;
+            case GREEN: case GREEN_FLASH: return lens == 0;
             case YELLOW:
             case YELLOW_FLASH: return lens == 1;
             case RED: return lens == 2;
@@ -157,15 +157,7 @@ public class SignalMastRenderer extends TileEntitySpecialRenderer<TileSignalMast
 
     /** Row angle: vertical = clear, 45° = approach, horizontal = stop. Pure PRR. */
     private static double positionAngle(Aspect a) {
-        switch (a) {
-            case CLEAR:
-            case MEDIUM_CLEAR: return 90;
-            case APPROACH:
-            case ADVANCE_APPROACH:
-            case APPROACH_MEDIUM:
-            case MEDIUM_APPROACH: return 45;
-            default: return 0;
-        }
+        return a.band() == 2 ? 90 : a.band() == 1 ? 45 : 0;   // 12-10: every US aspect by its kind
     }
 
     /** B&amp;O colour position light: coloured pairs at angles, plus the orbital marker lamp. */
@@ -184,7 +176,7 @@ public class SignalMastRenderer extends TileEntitySpecialRenderer<TileSignalMast
             if (lit) Prims.glow(lx, ly, -0.08, 0.20, col);
         }
         // Orbital: the small white lamp above, lit on the most favourable aspects.
-        boolean orbital = aspect == Aspect.CLEAR || aspect == Aspect.MEDIUM_CLEAR;
+        boolean orbital = aspect.band() == 2;
         Prims.emissive(orbital);
         Prims.disc(0, 0.40, -0.06, 0.045, orbital ? 0xE8F0FF : 0x14161A, 1f);
         Prims.emissive(false);
@@ -215,15 +207,7 @@ public class SignalMastRenderer extends TileEntitySpecialRenderer<TileSignalMast
 
     /** Horizontal = stop, 45° up = approach, 60° up = clear. Upper quadrant practice. */
     private static double semaphoreAngle(Aspect a) {
-        switch (a) {
-            case CLEAR:
-            case MEDIUM_CLEAR: return 60;
-            case APPROACH:
-            case ADVANCE_APPROACH:
-            case APPROACH_MEDIUM:
-            case MEDIUM_APPROACH: return 45;
-            default: return 0;
-        }
+        return a.band() == 2 ? 60 : a.band() == 1 ? 45 : 0;   // 12-10: every US aspect by its kind
     }
 
     @Override

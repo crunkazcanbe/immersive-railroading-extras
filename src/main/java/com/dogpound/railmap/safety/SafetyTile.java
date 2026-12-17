@@ -20,7 +20,9 @@ import net.minecraft.util.math.BlockPos;
  * puts it on the Control Center's WIRED page, save + client sync. New gear never existed before its terminal, so it
  * is never "legacy": no 12 V means it is dead (and fails safe), from the moment it is placed.
  */
-public abstract class SafetyTile extends TileEntity implements ITickable, IControlled, IWiredGear {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public abstract class SafetyTile extends TileEntity implements ITickable, IControlled, IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     protected final ControlState ctl = new ControlState();
     protected final Terminal term = new Terminal();
     protected int age;
@@ -31,6 +33,8 @@ public abstract class SafetyTile extends TileEntity implements ITickable, IContr
     @Override public Terminal term() { return term; }
     @Override public void gearChanged() { controlsChanged(); }
     @Override public Panel wiredPanel() { return layout().all; }
+    /** a full-size machine still compact (old saves) keeps its old one-block controls (big/Big) */
+    @Override public com.dogpound.railmap.controls.Layout layout() { return com.dogpound.railmap.big.Big.layout(this); }
     @Override public String wiredPress(String id, String who) { return com.dogpound.railmap.cabinet.Cabinet.isCabinetId(id) ? "§7Cabinet MCBs and fuses are worked by hand, at the cabinet" : IControlled.operate(this, id, null); }
     @Override public int wiredState(String id) { return controlValue(id); }
 
@@ -44,7 +48,7 @@ public abstract class SafetyTile extends TileEntity implements ITickable, IContr
         return powered() ? ctl.get(id) : 0;
     }
 
-    @Override public String ptext(String key) { return (powered() || keepTextUnpowered()) && com.dogpound.railmap.cabinet.Cabinet.screenOk(ctl, key) ? ctl.text(key) : ""; }   // scr: its cabinet's screen MCB / fuse
+    @Override public String ptext(String key) { String f = term.faultScreen(ctl.texts, key); if (f != null) return f; return (powered() || keepTextUnpowered()) && com.dogpound.railmap.cabinet.Cabinet.screenOk(ctl, key) ? ctl.text(key) : ""; }   // scr: its cabinet's screen MCB / fuse
 
     protected boolean keepTextUnpowered() { return false; }
 

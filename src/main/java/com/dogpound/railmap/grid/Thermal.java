@@ -59,6 +59,7 @@ public final class Thermal {
                 if (w.rand.nextDouble() < 1.0 / (2000.0 * 50)) {
                     n.fanFail = true;
                     d.markDirty();
+                    com.dogpound.railmap.incident.IncidentLog.get(w).workOrder(w, p, "Transformer " + p.getX() + "," + p.getZ(), "BREAKDOWN cooling fan motor (ONAN only)", "AUTO (fault)", false);   // R4
                     GridTicker.alarm(w, pos, String.format(Locale.ROOT, "§e⚠ Transformer cooling FAN FAIL at %d %d %d after %.0f h: now ONAN only (67%% rating) - screwdriver to replace the fan motor",
                             p.getX(), p.getY(), p.getZ(), n.fanHours));
                     History.log(w, p, "FAN", String.format(Locale.ROOT, "cooling fan motor failed at %.0f running hours - derated to ONAN", n.fanHours));

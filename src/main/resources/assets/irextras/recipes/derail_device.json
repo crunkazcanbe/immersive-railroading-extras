@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " L ",
+  "IYI",
+  "III"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lever"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "Y": {
+   "type": "forge:ore_dict",
+   "ore": "dyeYellow"
+  }
+ },
+ "result": {
+  "item": "irextras:derail_device"
+ }
+}

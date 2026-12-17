@@ -112,6 +112,7 @@ public final class Insulation {
         if (w.isBlockLoaded(p)) {
             boolean flooded = false;
             for (EnumFacing f : EnumFacing.values()) if (w.getBlockState(p.offset(f)).getMaterial() == Material.WATER) { flooded = true; break; }
+            if (!flooded && com.dogpound.railmap.weather.Weather.floodMm(w, p) > 150) flooded = true;   // R4: the weather's surface flood over the substation yard (Weather2 rain too)
             if (flooded) rate += 1e-4;                                              // under water: about 2 h to break down
             else if (n.insul < 0.8 && w.isRainingAt(p.up())) rate += 2e-5;         // rain gets into weakened insulation
         }

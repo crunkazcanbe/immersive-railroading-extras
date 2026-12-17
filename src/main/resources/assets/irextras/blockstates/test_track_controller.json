@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:test_track_controller"
+  },
+  "facing=east": {
+   "model": "irextras:test_track_controller",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:test_track_controller",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:test_track_controller",
+   "y": 270
+  }
+ }
+}

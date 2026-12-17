@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:cab_mode_selector"
+  },
+  "facing=east": {
+   "model": "irextras:cab_mode_selector",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:cab_mode_selector",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:cab_mode_selector",
+   "y": 270
+  }
+ }
+}

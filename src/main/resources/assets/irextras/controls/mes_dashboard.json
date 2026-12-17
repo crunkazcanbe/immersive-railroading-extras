@@ -1,0 +1,801 @@
+{
+ "title": "mes_dashboard",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 8.2,
+   "title": "OEE ANDON",
+   "controls": [
+    {
+     "id": "plt",
+     "t": "digits",
+     "u": 26.0,
+     "v": 27.4,
+     "w": 9.6,
+     "h": 1.6,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "shiftd",
+     "t": "digits",
+     "u": 26.0,
+     "v": 24.6,
+     "w": 9.6,
+     "h": 0.8,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_oee",
+     "t": "gauge",
+     "u": 15.0,
+     "v": 26.2,
+     "w": 3.0,
+     "h": 3.0,
+     "col": "f2f0e6",
+     "label": "PLANT OEE",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 15.0,
+     "v": 24.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PLANT OEE"
+    },
+    {
+     "id": "g_a",
+     "t": "gauge",
+     "u": 10.0,
+     "v": 26.4,
+     "w": 2.2,
+     "h": 2.2,
+     "col": "f2f0e6",
+     "label": "AVAIL",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.0,
+     "v": 24.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AVAIL"
+    },
+    {
+     "id": "g_p",
+     "t": "gauge",
+     "u": 6.0,
+     "v": 26.4,
+     "w": 2.2,
+     "h": 2.2,
+     "col": "f2f0e6",
+     "label": "PERF",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.0,
+     "v": 24.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PERF"
+    },
+    {
+     "id": "g_q",
+     "t": "gauge",
+     "u": 2.0,
+     "v": 26.4,
+     "w": 2.2,
+     "h": 2.2,
+     "col": "f2f0e6",
+     "label": "QUALITY",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.0,
+     "v": 24.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "QUALITY"
+    },
+    {
+     "id": "wc",
+     "t": "lamp",
+     "u": -2.0,
+     "v": 28.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "WORLD CL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -2.0,
+     "v": 27.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WORLD CL"
+    },
+    {
+     "id": "low",
+     "t": "lamp",
+     "u": -3.9,
+     "v": 28.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ff2020",
+     "label": "OEE LOW",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -3.9,
+     "v": 27.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OEE LOW"
+    },
+    {
+     "id": "run",
+     "t": "lamp",
+     "u": -5.8,
+     "v": 28.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "RUNNING"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -5.8,
+     "v": 27.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUNNING"
+    },
+    {
+     "id": "down",
+     "t": "lamp",
+     "u": -7.7,
+     "v": 28.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "DOWN",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -7.7,
+     "v": 27.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DOWN"
+    },
+    {
+     "id": "latel",
+     "t": "lamp",
+     "u": -9.6,
+     "v": 28.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ff2020",
+     "label": "WO LATE",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -9.6,
+     "v": 27.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WO LATE"
+    },
+    {
+     "id": "wodone",
+     "t": "lamp",
+     "u": -11.5,
+     "v": 28.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "8ad4ff",
+     "label": "WO DONE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -11.5,
+     "v": 27.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WO DONE"
+    },
+    {
+     "id": "plan",
+     "t": "lamp",
+     "u": -13.4,
+     "v": 28.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "8ad4ff",
+     "label": "PLANNER"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -13.4,
+     "v": 27.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PLANNER"
+    },
+    {
+     "id": "opc",
+     "t": "lamp",
+     "u": -2.0,
+     "v": 26.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "c080ff",
+     "label": "CODED"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -2.0,
+     "v": 25.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CODED"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": -2.0,
+     "v": 24.4,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -2.0,
+     "v": 23.825,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": -3.9,
+     "v": 24.4,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "AC"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -3.9,
+     "v": 23.825,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AC"
+    },
+    {
+     "id": "supl",
+     "t": "lamp",
+     "u": -5.8,
+     "v": 24.4,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ffb020",
+     "label": "SUPV"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -5.8,
+     "v": 23.825,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SUPV"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 6.63,
+   "title": "MES SCREENS",
+   "controls": [
+    {
+     "id": "plant",
+     "t": "digits",
+     "u": 24.4,
+     "v": 20.2,
+     "w": 10.4,
+     "h": 0.8,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "oee",
+     "t": "digits",
+     "u": 24.4,
+     "v": 18.6,
+     "w": 10.4,
+     "h": 1.4,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "apq",
+     "t": "digits",
+     "u": 24.4,
+     "v": 16.8,
+     "w": 10.4,
+     "h": 0.8,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "coded",
+     "t": "digits",
+     "u": 24.4,
+     "v": 15.6,
+     "w": 10.4,
+     "h": 0.7,
+     "col": "ff8060",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "wo",
+     "t": "digits",
+     "u": 8.0,
+     "v": 20.2,
+     "w": 10.4,
+     "h": 0.8,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "qty",
+     "t": "digits",
+     "u": 8.0,
+     "v": 18.9,
+     "w": 10.4,
+     "h": 0.7,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 17.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WORK ORDERS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -8.4,
+     "v": 20.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHIFT REPORT / DOWNTIME"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": -8.4,
+     "v": 17.6,
+     "w": 2.0,
+     "h": 2.0,
+     "col": "303a48",
+     "label": "OPEN MES"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -8.4,
+     "v": 16.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OPEN MES"
+    }
+   ]
+  },
+  {
+   "side": "up",
+   "face": 3.8,
+   "title": "MES DESK",
+   "controls": [
+    {
+     "id": "prv",
+     "t": "push",
+     "u": 12.8,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "505860",
+     "label": "<PLANT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.8,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "<PLANT"
+    },
+    {
+     "id": "nxt",
+     "t": "push",
+     "u": 10.9,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "505860",
+     "label": "PLANT>"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.9,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PLANT>"
+    },
+    {
+     "id": "code",
+     "t": "push",
+     "u": 9.0,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "c08010",
+     "label": "CODE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.0,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CODE"
+    },
+    {
+     "id": "newwo",
+     "t": "push",
+     "u": 7.1,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "1fa34a",
+     "label": "NEW WO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.1,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "NEW WO"
+    },
+    {
+     "id": "rel",
+     "t": "push",
+     "u": 5.2,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "2050a0",
+     "label": "RELEASE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.2,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RELEASE"
+    },
+    {
+     "id": "close",
+     "t": "push",
+     "u": 3.3,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "c02020",
+     "label": "CLOSE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.3,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CLOSE"
+    },
+    {
+     "id": "wprv",
+     "t": "push",
+     "u": 1.4,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "505860",
+     "label": "<WO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.4,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "<WO"
+    },
+    {
+     "id": "wnxt",
+     "t": "push",
+     "u": -0.5,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "505860",
+     "label": "WO>"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -0.5,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WO>"
+    },
+    {
+     "id": "fromplan",
+     "t": "push",
+     "u": -2.4,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "20a0c0",
+     "label": "FROM PLAN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -2.4,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FROM PLAN"
+    },
+    {
+     "id": "shift",
+     "t": "push",
+     "u": -4.3,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "7040b0",
+     "label": "SHIFT END"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -4.3,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHIFT END"
+    },
+    {
+     "id": "reset",
+     "t": "push",
+     "u": -6.2,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "c02020",
+     "label": "RESET"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -6.2,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RESET"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": -8.1,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "f0d020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -8.1,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": -10.0,
+     "v": 4.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -10.0,
+     "v": 3.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "s_qty",
+     "t": "selector",
+     "u": 12.0,
+     "v": 6.4,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "202020",
+     "label": "QTY",
+     "pos": [
+      "10",
+      "25",
+      "50",
+      "100",
+      "250",
+      "500",
+      "1000"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.0,
+     "v": 5.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "QTY"
+    },
+    {
+     "id": "s_due",
+     "t": "selector",
+     "u": 9.6,
+     "v": 6.4,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "202020",
+     "label": "DUE",
+     "pos": [
+      "1H",
+      "2H",
+      "4H",
+      "8H",
+      "24H"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.6,
+     "v": 5.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DUE"
+    },
+    {
+     "id": "k_sup",
+     "t": "key",
+     "u": 7.0,
+     "v": 6.4,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "c0a040",
+     "label": "SUPERVISOR",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.0,
+     "v": 5.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SUPERVISOR"
+    }
+   ]
+  }
+ ]
+}

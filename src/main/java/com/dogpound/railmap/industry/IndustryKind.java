@@ -27,6 +27,13 @@ public enum IndustryKind {
             new String[]{"minecraft:gravel:0:4"}, new String[]{"minecraft:concrete_powder:8:4"}),
     POWER_STATION("power_station", "Burns coal delivered by train; pushes power into the grid or any mod's cables", 10, 0, 40000,
             new String[]{"minecraft:coal:0:1"}, new String[0]),
+    // ---- R3 power system (12-15): full-size stations that drive the grid (the coal one is POWER_STATION above) -----------
+    GAS_STATION("gas_station", "Open-cycle gas turbine station: fast start, fast ramp. Gas (or liquid fuel) piped in from any mod", 10, 0, 0,
+            new String[0], new String[0]),
+    HYDRO_STATION("hydro_station", "Hydro station: water from the reservoir behind it, the fastest ramp, black-start capable (no auxiliary supply needed)", 10, 0, 0,
+            new String[0], new String[0]),
+    HVDC_STATION("hvdc_station", "HVDC converter station: links two grids that need not be in step - two of them joined by a 60 kV DC cable", 10, 0, 0,
+            new String[0], new String[0]),
     TOWN_MARKET("town_market", "Buys bread, planks, iron and concrete. A well-supplied town grows", 30, 0, 0,
             new String[]{"minecraft:bread:0:2", "minecraft:planks:0:4", "minecraft:iron_ingot:0:1", "minecraft:concrete_powder:8:2"}, new String[0]);
 
@@ -43,7 +50,11 @@ public enum IndustryKind {
         this.id = id; this.tip = tip; this.cycle = cycle; this.needsFE = needsFE; this.makesFE = makesFE; this.in = in; this.out = out;
     }
 
-    public boolean producer() { return in.length == 0; }
+    public boolean producer() { return in.length == 0 && !grid(); }
+    /** R3: a station that generates into the railway grid (governor, ramp, fuel) */
+    public boolean station() { return this == POWER_STATION || this == GAS_STATION || this == HYDRO_STATION; }
+    /** R3: a plant with a grid terminal (stations + the HVDC converter) */
+    public boolean grid() { return station() || this == HVDC_STATION; }
     /** the town takes whichever goods it is offered, not all of them at once */
     public boolean anyInput() { return this == TOWN_MARKET; }
 }

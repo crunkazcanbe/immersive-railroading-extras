@@ -27,6 +27,7 @@ public final class IncidentTicker {
             IncidentOps.tick(w, now);
             Analytics.tick(w, now);
             if (sec % 5 == 0) workOrders(w);
+            com.dogpound.railmap.pax.MaintCrews.tick(w, now);   // R4: crews work the open orders
         } catch (RuntimeException | LinkageError ex) {
             if (sec % 60 == 0) RailMap.LOG.warn("IR Extras incident tick: {}", ex.toString());
         }
@@ -41,6 +42,10 @@ public final class IncidentTicker {
             if (!w.isBlockLoaded(p)) continue;
             TileEntity te = w.getTileEntity(p);
             if (te == null) { o.done = w.getTotalWorldTime(); o.closedWhy = "equipment removed"; log.changed(); continue; }
+            if (o.fault.startsWith("PREDICTED") || te instanceof com.dogpound.railmap.grid.TileGrid) {                                 // R4: a predictive order closes once it has been serviced
+                if (com.dogpound.railmap.pax.MaintCrews.serviced(w, te)) { o.done = w.getTotalWorldTime(); o.closedWhy = "serviced"; log.changed(); }
+                continue;
+            }
             if (te instanceof IWiredMachine m && m.wiredLamp() == 1) { o.done = w.getTotalWorldTime(); o.closedWhy = "fault cleared - verified remotely"; log.changed(); }
         }
     }

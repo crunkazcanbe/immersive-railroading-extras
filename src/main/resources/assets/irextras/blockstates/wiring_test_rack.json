@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:wiring_test_rack"
+  },
+  "facing=east": {
+   "model": "irextras:wiring_test_rack",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:wiring_test_rack",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:wiring_test_rack",
+   "y": 270
+  }
+ }
+}

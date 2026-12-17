@@ -34,7 +34,9 @@ import java.util.*;
  * Block instruments: link this box to another with the wrench (pick that box, then right-click an instrument dial here):
  * your commutator sets the needle on their dial and your bell plunger rings their bell.
  */
-public class TileSignalBox extends TileDispatcherBoard implements IControlled, IWiredGear {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileSignalBox extends TileDispatcherBoard implements IControlled, IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     public static final String[] KIND = {"", "distant", "home", "starter", "facing point lock", "points", "spare", "points",
             "facing point lock", "starter", "home", "shunt", "distant"};
     /** levers that must be pulled (reverse) before this one can be pulled */

@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "INI",
+  "IDI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "N": {
+   "item": "minecraft:redstone"
+  },
+  "D": {
+   "item": "minecraft:dye",
+   "data": 1
+  }
+ },
+ "result": {
+  "item": "irextras:panel_estop",
+  "count": 4
+ }
+}

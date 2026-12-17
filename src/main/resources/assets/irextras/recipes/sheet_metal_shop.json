@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SHS",
+  "MCM",
+  "PIP"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:shears"
+  },
+  "H": {
+   "item": "irextras:part",
+   "data": 4
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "I": {
+   "item": "minecraft:iron_block"
+  }
+ },
+ "result": {
+  "item": "irextras:sheet_metal_shop"
+ }
+}

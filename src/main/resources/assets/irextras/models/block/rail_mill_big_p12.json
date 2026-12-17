@@ -1,0 +1,232 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/rail_mill_big_p12.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_rail_mill_big_p12",
+"particle": "irextras:blocks/bb_rail_mill_big_p12"
+},
+"elements": [
+{
+"__comment": "roller",
+"from": [
+-0.218,
+-0.218,
+-1.188
+],
+"to": [
+0.218,
+0.218,
+1.188
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+0.25,
+1.25,
+0.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+0.25,
+1.25,
+0.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+1.75,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+1.75,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.25,
+0.25,
+0.5,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.25,
+0.25,
+0.5,
+2.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "roller",
+"from": [
+-0.248,
+-0.248,
+-1.218
+],
+"to": [
+0.248,
+0.248,
+1.218
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+0.25,
+1.25,
+0.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+0.25,
+1.25,
+0.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+1.75,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+1.75,
+0.25,
+3.5,
+0.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.25,
+0.25,
+0.5,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.25,
+0.25,
+0.5,
+2.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+0.0,
+0.0
+],
+"axis": "z",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

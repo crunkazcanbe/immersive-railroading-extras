@@ -39,7 +39,9 @@ import java.util.*;
  * Power comes in at the Drive Coupling as Forge Energy (an IR Extras Electric Motor normally drives it), so the plant
  * is a real load on the grid: a stalled or starved machine shows it on its panel.
  */
-public class TileMachine extends TileEntity implements ITickable, PanelHost, com.dogpound.railmap.wire.IWiredMachine, com.dogpound.railmap.industry.IndustryLink.Endpoint {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileMachine extends TileEntity implements ITickable, PanelHost, com.dogpound.railmap.wire.IWiredMachine, com.dogpound.railmap.industry.IndustryLink.Endpoint, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     private MachineType type;
     private boolean formed;
     private final List<BlockPos> members = new ArrayList<>();
@@ -348,6 +350,7 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
     @Override
     public boolean accepts(ItemStack s) {
         if (s.isEmpty() || type == null) return false;
+        if ((type == MachineType.ROLLING_MILL || type == MachineType.WELDING_CELL) && com.dogpound.railmap.qm8.Qm8Config.plantsRefuseRejects && com.dogpound.railmap.qm8.Cert.rejected(s)) return false;   // batch 8 F: quarantined lots
         switch (type) {
             case JAW_CRUSHER: return OreRegistry.oreOf(s) != null || isMat(s, com.dogpound.railmap.factory.ore.ItemMaterial.M.SLAG) || isWornSteel(s);
             case WASHING_PLANT: return s.getItem() == CommonProxy.crushed;
@@ -407,8 +410,159 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         members.clear(); memberSet.clear();
         IBlockState me = world.getBlockState(pos);
         if (me.getBlock() instanceof BlockController) world.setBlockState(pos, me.withProperty(BlockCasing.FORMED, false), 3);
-        markDirty(); sync();
-        return "§e" + type().label + " decommissioned: " + why;
+        boolean big = bigExpanded;
+        if (big) bigCleanup();
+        markDirty(); panelDirty = true; sync();
+        return "§e" + type().label + " decommissioned: " + why + (big ? " §7(its full-size frame is taken down)" : "");
+    }
+
+    // ---- full size (phase 2: "big expand" builds the plant's real casing + ports itself, inside its full-size frame) --
+    private boolean bigExpanded;
+    private final List<BlockPos> bigPlaced = new ArrayList<>();
+    /** the facing it was built with (the controller may already be gone when the frame comes down) */
+    private EnumFacing bigFacing = EnumFacing.NORTH;
+    /** the expanded plant's 12 V control terminal (a hand-built plant has none and needs none) */
+    private final com.dogpound.railmap.wire.Terminal term = new com.dogpound.railmap.wire.Terminal();
+
+    public boolean bigExpanded() { return bigExpanded; }
+    public EnumFacing bigFacing() { return bigFacing; }
+    public com.dogpound.railmap.big.BigSpec bigSpec() { return type() == null ? null : com.dogpound.railmap.big.BigSpec.of("factory_" + type().id); }
+    public com.dogpound.railmap.wire.Terminal bigTerm() { return term; }
+
+    /** build the plant full size on an empty site: its real pattern blocks (placed free, they drop nothing), the frame
+     *  around them, then commission it the ordinary way. Refuses on a hand-built (or half-built) site. */
+    public String bigExpand(EntityPlayer who) {
+        MachineType t = type();
+        if (t == null || world == null || world.isRemote) return "§cNo plant here";
+        if (formed) return "§7" + t.label + " is already commissioned" + (bigExpanded ? " at full size" : " (hand-built - it stays as it is)");
+        com.dogpound.railmap.big.BigSpec sp = bigSpec();
+        if (sp == null || sp.members.isEmpty()) return "§cNo full-size model for the " + t.label;
+        EnumFacing f = facing();
+        // the spec's blocks must be exactly the plant's pattern
+        Map<Long, Character> want = new HashMap<>(), got = new HashMap<>();
+        int[] c = t.controller();
+        for (int y = 0; y < t.height(); y++)
+            for (int z = 0; z < t.depth(); z++)
+                for (int x = 0; x < t.width(); x++) {
+                    char ch = t.pattern[y][z].charAt(x);
+                    if (ch != ' ' && ch != 'C') want.put(Structure.at(t, pos, f, x, y, z).toLong(), ch);
+                }
+        for (int[] m : sp.members) got.put(com.dogpound.railmap.big.BigSpec.cell(pos, f, m[0], m[1], m[2]).toLong(), (char) m[3]);
+        for (int[] m : sp.clear) got.put(com.dogpound.railmap.big.BigSpec.cell(pos, f, m[0], m[1], m[2]).toLong(), 'T');
+        if (!want.equals(got)) return "§cThe " + t.label + "'s full-size spec is out of date (its blocks don't match the plant's pattern) - regenerate it";
+        // a hand-built (or half-built) plant here: leave it to the screwdriver
+        for (Map.Entry<Long, Character> e : want.entrySet()) {
+            BlockPos p = BlockPos.fromLong(e.getKey());
+            net.minecraft.block.Block b = world.getBlockState(p).getBlock();
+            if (e.getValue() != 'T' && (b instanceof BlockCasing || b instanceof BlockPort))
+                return "§eThe " + t.label + " is already hand-built here - commission it with the screwdriver as before";
+        }
+        List<BlockPos> blocked = new ArrayList<>();
+        for (Map.Entry<Long, Character> e : want.entrySet()) {
+            BlockPos p = BlockPos.fromLong(e.getKey());
+            IBlockState st = world.getBlockState(p);
+            boolean ok = e.getValue() == 'T' ? st.getBlock().isReplaceable(world, p) || !st.isFullCube() : com.dogpound.railmap.big.Big.free(world, p);
+            if (!ok) blocked.add(p);
+        }
+        for (com.dogpound.railmap.big.BigSpec.Cell cl : sp.cells) {
+            BlockPos p = com.dogpound.railmap.big.BigSpec.cell(pos, f, cl.dx, cl.dy, cl.dz);
+            if (!want.containsKey(p.toLong()) && !p.equals(pos) && !com.dogpound.railmap.big.Big.free(world, p)) blocked.add(p);
+        }
+        if (!blocked.isEmpty()) return com.dogpound.railmap.big.Big.blockedMsg(sp, pos, blocked);
+        // build it
+        bigExpanded = true;                                                   // first: the frame's parts see their master
+        bigFacing = f;
+        IndustryData d = IndustryData.get(world);
+        for (Map.Entry<Long, Character> e : want.entrySet()) {
+            if (e.getValue() == 'T') continue;
+            BlockPos p = BlockPos.fromLong(e.getKey());
+            world.setBlockState(p, partFor(e.getValue()).getDefaultState(), 3);
+            d.setPlaced(p, true);
+            bigPlaced.add(p.toImmutable());
+        }
+        com.dogpound.railmap.big.Big.formCells(world, pos, f, sp);
+        String r = tryForm();
+        if (!formed) { bigCleanup(); return "§cFull-size build failed, taken down again: " + r; }
+        term.legacy = false;
+        put("p12", term.powered());
+        markDirty(); panelDirty = true; sync();
+        com.dogpound.railmap.alarm.Recorder.event(world, t.label + " built full size at " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
+        return "§aBuilt full size: " + sp.w + " wide x " + sp.d + " deep x " + sp.h + " high. §7Run 12 V power wire to its controller for the desk panel; " + r.replaceFirst("^§a⚙ ", "");
+    }
+
+    /** a plant whose Water Inlet ends up inside its full-size frame (washing plant, flotation...) */
+    private boolean waterInletInside() {
+        MachineType t = type();
+        if (t == null || waterWorks() || water.getFluidAmount() >= water.getCapacity()) return false;
+        for (String[] lv : t.pattern) for (String row : lv) if (row.indexOf('W') >= 0) return true;
+        return false;
+    }
+
+    /** full size, the Water Inlet is buried in the frame (12-09 showcase: washing plant + flotation could never get
+     *  water): take it from a still water source against any block of the frame, as the inlet does from its own face */
+    private void bigWater() {
+        com.dogpound.railmap.big.BigSpec sp = bigSpec();
+        if (sp == null) return;
+        for (com.dogpound.railmap.big.BigSpec.Cell c : sp.cells) {
+            BlockPos p = com.dogpound.railmap.big.BigSpec.cell(pos, bigFacing, c.dx, c.dy, c.dz);
+            for (EnumFacing f : EnumFacing.values()) {
+                IBlockState s = world.getBlockState(p.offset(f));
+                if (s.getMaterial() == net.minecraft.block.material.Material.WATER && s.getPropertyKeys().contains(net.minecraft.block.BlockLiquid.LEVEL)
+                        && s.getValue(net.minecraft.block.BlockLiquid.LEVEL) == 0) {
+                    fluidIn().fill(new FluidStack(net.minecraftforge.fluids.FluidRegistry.WATER, 63), true);
+                    return;
+                }
+            }
+        }
+    }
+
+    /** take a full-size plant back to its bare controller (nothing it placed drops anything) */
+    public String bigCollapse(String why) {
+        if (!bigExpanded) return "§7The " + (type() == null ? "plant" : type().label) + " isn't full size";
+        if (formed) return unform(why);
+        bigCleanup();
+        markDirty(); panelDirty = true; sync();
+        return "§eFull-size frame taken down: " + why;
+    }
+
+    /** remove the frame's parts and every block expand placed (the one being broken right now is already gone) */
+    private void bigCleanup() {
+        bigExpanded = false;
+        com.dogpound.railmap.big.BigSpec sp = bigSpec();
+        if (sp != null) com.dogpound.railmap.big.Big.removeCells(world, pos, bigFacing, sp);
+        IndustryData d = IndustryData.get(world);
+        for (BlockPos p : new ArrayList<>(bigPlaced)) {
+            net.minecraft.block.Block b = world.getBlockState(p).getBlock();
+            if (!(b instanceof BlockCasing || b instanceof BlockPort)) continue;     // broken by a player: its getDrops uses the mark up
+            d.setPlaced(p, false);
+            d.clear(p);
+            world.setBlockToAir(p);                                               // no drops: it was placed for free
+        }
+        bigPlaced.clear();
+        ps.remove("p12");
+    }
+
+    private static net.minecraft.block.Block partFor(char ch) {
+        if (ch == '#') return CommonProxy.casing;
+        BlockPort.Kind k = switch (ch) {
+            case 'I' -> BlockPort.Kind.ITEM_IN; case 'O' -> BlockPort.Kind.ITEM_OUT; case 'W' -> BlockPort.Kind.FLUID_IN;
+            case 'F' -> BlockPort.Kind.FLUID_OUT; case 'D' -> BlockPort.Kind.DRIVE; default -> BlockPort.Kind.POWER;
+        };
+        for (net.minecraft.block.Block b : CommonProxy.BLOCKS) if (b instanceof BlockPort bp && bp.kind == k) return b;
+        throw new IllegalStateException("no " + k + " port block");
+    }
+
+    /** a click on the plant's panel (the controller's face, or the desk hood of a full-size plant): the cabinet door
+     *  opens first, then the control aimed at is pressed; a blank spot shuts the door */
+    public String clickPanel(EntityPlayer p) {
+        MachineType t = type();
+        if (t == null) return "";
+        if (!formed) return "§e" + t.label + " isn't commissioned yet";
+        if (pv("door") == 0) return press("door", p);
+        com.dogpound.railmap.big.BigSpec sp = bigExpanded ? bigSpec() : null;
+        com.dogpound.railmap.grid.Panel.C c = com.dogpound.railmap.grid.BlockGrid.panelHit(t.panel(), facing(), pos, p,
+                sp == null ? 0 : sp.panelLift, sp == null ? 0 : sp.panelDz);
+        return press(c == null ? "door" : c.id, p);
     }
 
     // ---- panel ------------------------------------------------------------------------------------------------
@@ -424,6 +578,7 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
 
     public String press(String id, EntityPlayer p) {
         if (burnt && !id.equals("door")) return "§4🔥 BURNT OUT (" + burntWhy + ") - fix it with a screwdriver on the controller";
+        if (bigExpanded && !term.powered() && !id.equals("door") && !id.equals("estop")) return "§cDead - no 12 V §7(" + term.status() + "§7)";
         pressId = id; pressAt = world.getTotalWorldTime(); panelDirty = true;
         String r = operate(id);
         panelTick(); sync();
@@ -522,7 +677,7 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
     public String status() {
         MachineType t = type();
         return "§7" + t.label + " · " + (running ? "§arunning" : "§cstopped") + (t == MachineType.WINDMILL ? String.format(java.util.Locale.ROOT, "§7 · wind %.1f m/s · sails %s", millWind(), new String[]{"FULL", "REEFED", "FURLED"}[pv("sails")]) : electrical() ? "§7 · supply " + (supplyOk ? "§a" : "§c") + (supplyWhat.isEmpty() ? "?" : supplyWhat) + "§7 · store " + energy().getEnergyStored() * 100 / Math.max(1, energy().getMaxEnergyStored()) + "%" + (type == MachineType.ARC_FURNACE ? " · electrode " + electrodeLife + " heats" : "") : "§7 · power " + energy().getEnergyStored() * 100 / Math.max(1, energy().getMaxEnergyStored()) + "% stored")
-                + (fault.isEmpty() ? "" : " · §e" + fault) + (type == MachineType.SMELTER ? String.format(" · %.0f °C", temp) : "")
+                + (fault.isEmpty() ? "" : " · §e" + fault) + (bigExpanded ? " · " + term.status() : "") + (type == MachineType.SMELTER ? String.format(" · %.0f °C", temp) : "")
                 + (waterWorks() ? String.format(" · water %d L", water.getFluidAmount()) : "")
                 + (fin.getFluidAmount() > 0 ? " · in " + fin.getFluidAmount() + " mB " + fin.getFluid().getLocalizedName() : "")
                 + (fout.getFluidAmount() > 0 ? " · out " + fout.getFluidAmount() + " mB " + fout.getFluid().getLocalizedName() : "")
@@ -537,12 +692,19 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         if (world == null || type() == null) return;
         if (world.isRemote) { phase += phaseSpeed; return; }
         if (!formed) return;
+        // a plant with its own power (drive motor, power inlet, or the wind) runs its control transformer: the desk,
+        // its buttons and its screens light up with nothing wired to them; the 12 V pair is for EXTERNAL gear
+        if (bigExpanded && !electrical() && world.getTotalWorldTime() % 20 == (pos.hashCode() & 15)) auxInlet();
+        term.selfPowered = type() == MachineType.WINDMILL || energy().getEnergyStored() > 0 || (electrical() ? supplyOk : auxOk);
+        if (bigExpanded && term.tick(world, pos, wiredName())) { put("p12", term.powered()); sync(); }
+        if (bigExpanded) bigTermRules();
         if (world.getTotalWorldTime() % 20 == (pos.hashCode() & 15)) overdriveTick();
         if (burnt) { running = false; if (!"BURNT OUT".equals(fault)) fault = "BURNT OUT"; }
         load = 0;
         if (estop || estopFault) running = false;
         if (jamClear > 0 && --jamClear == 0) { fault = ""; clunk(1.2f); }
         if (electrical() && world.getTotalWorldTime() % 5 == 0) powerInlet();
+        if (bigExpanded && world.getTotalWorldTime() % 5 == 2 && waterInletInside()) bigWater();
         switch (type) {
             case JAW_CRUSHER: crusher(); break;
             case WASHING_PLANT: washer(); break;
@@ -583,10 +745,14 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
     private boolean draw(double fraction) {
         if (shed) { fault = "LOAD SHED - the grid dropped industry to keep the trains running"; return false; }
         if (!planHold.isEmpty()) { fault = planHold; return false; }                // next-48 #23: the production planner paused it
+        if (!procHold.isEmpty() && world.getTotalWorldTime() < procHoldUntil) { fault = procHold; return false; }   // batch 7 H: energy optimizer / air header holds
+        if (fault.startsWith("HOLD:")) fault = "";
+        if (world.getTotalWorldTime() < teachUntil) { fault = "TEACH - a pendant in T1 holds the cell"; return false; }   // batch 7 E #105
+        if (fault.startsWith("TEACH")) fault = "";
         if (fault.startsWith("PLANNER")) fault = "";
         if (fault.startsWith("LOAD SHED")) fault = "";
         if (fault.startsWith("PQ TRIP")) return false;
-        int need = (int) Math.ceil(type.power * fraction);
+        int need = (int) Math.ceil(type.power * fraction * (world.getTotalWorldTime() - heatAssistAt < 60 ? 1 - Math.min(0.3f, heatAssist) : 1));   // batch 7 H #109: recovered heat preheats it
         if (energy().getEnergyStored() < need) { fault = "no power - is the motor running?"; return false; }
         energy.use(need);
         load = (float) fraction;
@@ -673,10 +839,11 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
     }
 
     private void smelter() {
-        double sp = new double[]{0.5, 0.75, 1.0}[pv("setpoint")];
-        double target = running ? new double[]{1250, 1480, 1560}[pv("setpoint")] : 25;
-        if (running && !draw(sp)) target = 25;
-        temp += (float) ((target - temp) * (target > temp ? 0.004 * sp * 2 : 0.003));
+        float u = dcsU();                                                              // batch 7 E #102: PID-driven
+        double sp = u >= 0 ? u : new double[]{0.5, 0.75, 1.0}[pv("setpoint")];
+        double target = running ? (u >= 0 ? 25 + 1575 * u : new double[]{1250, 1480, 1560}[pv("setpoint")]) : 25;
+        if (running && sp > 0.001 && !draw(sp)) target = 25;
+        temp += (float) ((target - temp) * (target > temp ? (u >= 0 ? 0.006 : 0.004 * sp * 2) : 0.003));
         boolean molten = temp >= 1450;
         // casting: the melt pours into the ingot moulds (MOULD), 144 mB an ingot; PIPE holds it for the fluid hatch
         pouring = false;
@@ -796,7 +963,7 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
     private void panelTick() {
         if (type == null) return;
         put("lrun", running && formed);
-        put("lfault", !fault.isEmpty() && !fault.startsWith("no power") || estopFault);
+        put("lfault", !fault.isEmpty() && !fault.startsWith("no power") || estopFault || bigExpanded && term.fail != null);   // a failed part (BigEvents) lights FAULT too
         put("lpower", energy().getEnergyStored() > 0);
         put("load", (int) (load * 100));
         put("rate", rate > 0 ? rate : madeWindow * 1200 / (int) Math.max(1, world.getTotalWorldTime() - madeAt));
@@ -964,6 +1131,31 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         panelDirty = true; markDirty(); sync();
     }
 
+    public boolean isRunning() { return running; }
+
+    /** BigEvents repaired / diagnosed its terminal: save + sync */
+    public void bigTermChanged() { put("p12", term.powered()); markDirty(); panelDirty = true; sync(); }
+
+    /** furnaces lose a heater element, everything else a motor winding */
+    private com.dogpound.railmap.wire.Terminal.Fail burnPart() {
+        return switch (type()) { case ARC_FURNACE, SMELTER, COKE_OVEN, BLAST_FURNACE -> com.dogpound.railmap.wire.Terminal.Fail.HEATER; default -> com.dogpound.railmap.wire.Terminal.Fail.WINDING; };
+    }
+
+    /**
+     * A full-size plant follows the big-machine rules (12-03): a burn-up is a real failed part (multimeter, tool, new
+     * part, screwdriver reset - BigEvents), a failed part stops it, and with RailMapConfig.bigNeeds12V it is dead until
+     * 12 V reaches its Control Port.
+     */
+    private void bigTermRules() {
+        if (burnt) {
+            if (term.fail == null && term.tripped) { burnt = false; burntWhy = ""; fault = ""; overdrive = 0; panelDirty = true; markDirty(); sync(); }   // new part fitted
+            else if (term.fail == null) { term.fail(world, pos, burnPart(), burntWhy.isEmpty() ? "burnt out" : burntWhy, wiredName()); sync(); }
+        }
+        com.dogpound.railmap.big.BigSpec sp = bigSpec();
+        boolean dead = term.fail != null || term.tripped || sp != null && sp.ctlRequired() && !term.powered();
+        if (dead && running) { running = false; panelDirty = true; markDirty(); sync(); }
+    }
+
     /** a screwdriver on the burnt plant's controller */
     public String repair() {
         if (!burnt) return null;
@@ -1055,7 +1247,15 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         t.setIntArray("stRecipe", stRecipe); t.setIntArray("stProg", stProg);
         t.setTag("fin", fin.writeToNBT(new NBTTagCompound())); t.setTag("fout", fout.writeToNBT(new NBTTagCompound())); t.setTag("fout2", fout2.writeToNBT(new NBTTagCompound())); t.setInteger("electrode", electrodeLife);
         t.setInteger("tieN", tieN);
+        if (taughtTicks > 0) { t.setInteger("taughtT", taughtTicks); t.setFloat("taughtDev", taughtDev); t.setFloat("taughtBias", taughtBias); t.setInteger("taughtPts", taughtPts); t.setString("taughtName", taughtName); }
         t.setInteger("cycle", cycle); t.setInteger("ptimer", ptimer); t.setFloat("angle", angle); t.setFloat("chute", chute); t.setInteger("dumped", dumped);
+        if (bigExpanded) {
+            NBTTagList bp = new NBTTagList();
+            for (BlockPos p : bigPlaced) bp.appendTag(new NBTTagLong(p.toLong()));
+            t.setTag("bigPlaced", bp);
+            NBTTagCompound h = new NBTTagCompound(); term.write(h); t.setTag("bigTerm", h);
+            t.setInteger("bigFacing", bigFacing.getHorizontalIndex());
+        }
         if (waterWorks()) {
             t.setBoolean("surveyed", surveyed); t.setDouble("aquifer", aquifer); t.setBoolean("autoOn", autoOn);
             t.setBoolean("inletOpen", inletOpen); t.setBoolean("outletOpen", outletOpen);
@@ -1076,6 +1276,7 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         for (Map.Entry<String, String> e : pt.entrySet()) tc.setString(e.getKey(), e.getValue());
         t.setTag("pt", tc);
         t.setString("pressId", pressId); t.setLong("pressAt", pressAt);
+        t.setBoolean("bigExpanded", bigExpanded);
     }
 
     @Override
@@ -1112,11 +1313,18 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         if (t.hasKey("fout2")) fout2.readFromNBT(t.getCompoundTag("fout2"));
         electrodeLife = t.getInteger("electrode");
         tieN = t.getInteger("tieN");
+        taughtTicks = t.getInteger("taughtT"); taughtDev = t.getFloat("taughtDev"); taughtBias = t.getFloat("taughtBias"); taughtPts = t.getInteger("taughtPts"); taughtName = t.getString("taughtName");
         cycle = t.getInteger("cycle"); ptimer = t.getInteger("ptimer"); angle = t.getFloat("angle"); chute = t.getFloat("chute"); dumped = t.getInteger("dumped");
         surveyed = false;                                     // re-surveyed on the first tick; keeps the aquifer level
         aquifer = t.getDouble("aquifer"); autoOn = t.getBoolean("autoOn");
         inletOpen = t.getBoolean("inletOpen"); outletOpen = t.getBoolean("outletOpen");
         if (t.getBoolean("surveyed")) restoreAquifer = true;
+        bigExpanded = t.getBoolean("bigExpanded");
+        bigPlaced.clear();
+        NBTTagList bp = t.getTagList("bigPlaced", 4);
+        for (int i = 0; i < bp.tagCount(); i++) bigPlaced.add(BlockPos.fromLong(((NBTTagLong) bp.get(i)).getLong()));
+        if (t.hasKey("bigTerm")) term.read(t.getCompoundTag("bigTerm"));
+        bigFacing = EnumFacing.byHorizontalIndex(t.getInteger("bigFacing"));
     }
     private boolean restoreAquifer;
 
@@ -1126,6 +1334,7 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         NBTTagCompound t = p.getNbtCompound();
         try { if (t.hasKey("type")) setType(MachineType.valueOf(t.getString("type"))); } catch (IllegalArgumentException ignored) { }
         formed = t.getBoolean("formed"); running = t.getBoolean("running"); temp = t.getFloat("temp"); burnt = t.getBoolean("burnt");
+        bigExpanded = t.getBoolean("bigExpanded");
         NBTTagCompound pc = t.getCompoundTag("ps");
         for (String k : pc.getKeySet()) ps.put(k, pc.getInteger(k));
         NBTTagCompound tc = t.getCompoundTag("pt");
@@ -1192,7 +1401,7 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
             case ROLLING_MILL: return (fast ? 60 : 90) + (pv("gap") == 0 ? 15 : 0); case WIRE_DRAWER: return (fast ? 50 : 80) + (pv("die") == 0 ? 10 : 0);
             case ARC_FURNACE: return (int) (new int[]{360, 260, 190}[pv("tap")] * (pv("lance") == 1 && isOxygen(fin.getFluid()) && fin.getFluidAmount() >= 50 ? 0.65 : 1));
             case ELECTROLYSER: return new int[]{60, 40, 25}[pv("current")];
-            case WELDING_CELL: return new int[]{80, 120, 60}[pv("program")];
+            case WELDING_CELL: return taughtTicks > 0 ? taughtTicks : new int[]{80, 120, 60}[pv("program")];   // batch 7 E #105: a taught path
             case TIE_PLANT: return pv("process") == 0 ? 600 : 420;
             case WINDMILL: { double v = Math.min(12, millWind()) * (pv("sails") == 1 ? 0.55 : 1); return v < 3 ? 400 : (int) (40 * 12 / v); }
             case OIL_PRESS: return new int[]{60, 40, 25}[pv("feed")]; case SAWMILL: return new int[]{90, 60, 40}[pv("feed")]; case CRATE_PACKER: return fast ? 30 : 50;
@@ -1212,6 +1421,13 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
 
     /** a furnace that has to come up to heat first (coke oven, blast furnace, refinery column) */
     private boolean heat(double max) {
+        float u = dcsU();                                                              // batch 7 E #102: a PID Loop Tuning Panel drives the burners
+        if (u >= 0) {
+            double tg = running ? 25 + (max - 25) * u : 25;
+            if (running && u > 0.001 && !draw(u)) tg = 25;
+            temp += (float) ((tg - temp) * (tg > temp ? 0.004 : 0.002));
+            return running && temp >= hotEnough();
+        }
         double sp = new double[]{0.5, 0.75, 1.0}[pv("setpoint")];
         double target = running ? max * (0.8 + 0.2 * sp) : 25;
         if (running && !draw(sp * (temp < hotEnough() ? 1.0 : 0.6))) target = 25;
@@ -1314,6 +1530,31 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
     private static com.dogpound.railmap.grid.Elec.Level rated(MachineType t) {
         return t == MachineType.ARC_FURNACE ? com.dogpound.railmap.grid.Elec.Level.MV13800 : t == MachineType.ELECTROLYSER ? com.dogpound.railmap.grid.Elec.Level.DC750 : com.dogpound.railmap.grid.Elec.Level.AC480;
     }
+    /** a motor-driven (or wind) plant at full size: its Power Inlet feeds the auxiliaries - control transformer,
+     *  lamps, screens, brakes - at its marked level; the drive itself is the motor on its coupling */
+    private boolean auxOk;
+    private String auxWhat = "";
+    private void auxInlet() {
+        com.dogpound.railmap.big.BigSpec sp = bigSpec();
+        com.dogpound.railmap.big.BigSpec.Port pw = sp == null ? null : sp.port("pwr");
+        if (pw == null) { auxOk = false; return; }
+        BlockPos ip = com.dogpound.railmap.big.BigSpec.cell(pos, bigFacing, pw.dx, pw.dy, pw.dz);
+        com.dogpound.railmap.grid.Elec.Level want = com.dogpound.railmap.grid.Elec.Level.valueOf(sp.level);
+        com.dogpound.railmap.grid.GridData d = com.dogpound.railmap.grid.GridData.get(world);
+        com.dogpound.railmap.grid.GridData.Net net = null;
+        for (EnumFacing f : EnumFacing.values()) {
+            BlockPos q = ip.offset(f);
+            if (d.node(q) != null) { net = d.netAt(q, f.getOpposite()); if (net != null) break; }   // a plain cable counts
+        }
+        if (net == null || !net.problem.isEmpty() || net.level == null) { auxOk = false; auxWhat = net == null ? "no grid at the Power Inlet" : "aux supply dead"; return; }
+        if (net.level.volts > want.volts * 1.15 || net.level.ac != want.ac) {
+            auxOk = false; auxWhat = "aux fed " + net.level.label + ", built for " + want.label;
+            if (net.level.volts > want.volts * 1.15) term.fail(world, pos, com.dogpound.railmap.wire.Terminal.Fail.PCB, "auxiliary supply fed " + net.level.label + " (built for " + want.label + ")", wiredName());
+            return;
+        }
+        auxOk = net.level.volts >= want.volts * 0.8; auxWhat = net.level.label;
+    }
+
     public boolean electrical() { return type == MachineType.ARC_FURNACE || type == MachineType.ELECTROLYSER || type == MachineType.WELDING_CELL; }
     private boolean supplyOk = true, supplyAc;
     private String supplyWhat = "";
@@ -1328,11 +1569,16 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         com.dogpound.railmap.grid.GridData d = com.dogpound.railmap.grid.GridData.get(world);
         com.dogpound.railmap.grid.GridData.Net net = null;
         com.dogpound.railmap.grid.GridData.Node node = null;
-        for (BlockPos m : members) {
-            if (!(world.getBlockState(m).getBlock() instanceof com.dogpound.railmap.factory.block.BlockPort bp) || bp.kind != com.dogpound.railmap.factory.block.BlockPort.Kind.POWER) continue;
+        List<BlockPos> inlets = new ArrayList<>(members);
+        com.dogpound.railmap.big.BigSpec bsp = bigExpanded ? bigSpec() : null;
+        com.dogpound.railmap.big.BigSpec.Port bpw = bsp == null ? null : bsp.port("pwr");
+        if (bpw != null) inlets.add(0, com.dogpound.railmap.big.BigSpec.cell(pos, bigFacing, bpw.dx, bpw.dy, bpw.dz));   // its full-size Power Inlet block
+        for (BlockPos m : inlets) {
+            boolean bigInlet = world.getBlockState(m).getBlock() instanceof com.dogpound.railmap.big.BlockBigPort b && !b.control;
+            if (!bigInlet && (!(world.getBlockState(m).getBlock() instanceof com.dogpound.railmap.factory.block.BlockPort bp) || bp.kind != com.dogpound.railmap.factory.block.BlockPort.Kind.POWER)) continue;
             for (EnumFacing f : EnumFacing.values()) {
                 BlockPos q = m.offset(f);
-                if (!(world.getTileEntity(q) instanceof com.dogpound.railmap.grid.TileGrid)) continue;
+                if (d.node(q) == null) continue;                                    // any grid block, a plain cable too
                 net = d.netAt(q, f.getOpposite()); node = d.node(q);
                 if (net != null) break;
             }
@@ -1454,6 +1700,11 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
         progress = 0;
         int prog = pv("program");
         ItemStack out = prog == 0 ? part(0, 1) : prog == 1 ? part(1, 1) : part(10, 1);   // reinforced plate, machine frame, steel shaft
+        if (taughtTicks > 0 && !out.isEmpty()) {                                       // batch 7 E #105/#106: a taught path welds to its own accuracy
+            NBTTagCompound q = new NBTTagCompound();
+            q.setFloat("irxDev", (float) (world.rand.nextGaussian() * taughtDev + taughtBias));
+            out.setTagCompound(q);
+        }
         if (!emit(out)) { fault = "no room - empty the output hatch"; return; }
         if (fault.startsWith("no room")) fault = "";
         if (prog == 0) { if (countOre("plateSteel") >= 2) { takeOre("plateSteel", 2); takeOre("ingotSteel", 1); } else takeOre("ingotSteel", 3); }
@@ -1685,6 +1936,41 @@ public class TileMachine extends TileEntity implements ITickable, PanelHost, com
     public int planGet(String key) { return pv(key); }
     /** the planner switches a recipe / pass (rolling mill gap, welding program, assembly recipe) */
     public void planSet(String key, int v) { if (pv(key) != v) { put(key, v); progress = 0; markDirty(); } }
+
+    // ---- batch 7 H (proc7): energy optimizer / compressor cabinet holds ("HOLD: ...", expire by themselves), waste heat --
+    /** a hold from a proc7 controller, refreshed every second; transient + time-limited so it can never leave a plant stuck */
+    public String procHold = "";
+    public long procHoldUntil;
+    /** recovered waste heat preheating it: 0..0.3 off its energy draw while fresh (3 s) */
+    public float heatAssist;
+    public long heatAssistAt = -1000;
+
+    // ---- batch 7 E (dcs7): DCS operator station, PID loop panel, teach pendant -----------------------------------------
+    /** a PID panel's burner / heater output 0..1, held for 3 s after each write (then the plant's own selector rules again) */
+    public float dcsOut = -1;
+    public long dcsOutAt = -1000;
+    private float dcsU() { return dcsOut >= 0 && world.getTotalWorldTime() - dcsOutAt < 60 ? Math.min(1f, dcsOut) : -1; }
+    /** the heated plants a temperature loop can close around (coke oven, blast furnace, refinery column, smelter) */
+    public boolean dcsHeated() { MachineType t = type(); return t == MachineType.COKE_OVEN || t == MachineType.BLAST_FURNACE || t == MachineType.REFINERY || t == MachineType.SMELTER; }
+    public float dcsTemp() { return temp; }
+    /** the temperature the process needs (smelter: molten at 1450 °C) */
+    public int dcsWorkTemp() { return type() == MachineType.SMELTER ? 1450 : hotEnough(); }
+    public int dcsMaxTemp() { MachineType t = type(); return t == MachineType.COKE_OVEN ? 1250 : t == MachineType.BLAST_FURNACE ? 1650 : t == MachineType.REFINERY ? 420 : 1600; }
+    public float dcsLoad() { return load; }
+    public int dcsProgress() { return progressPct(); }
+    public int dcsMade() { return made; }
+    public boolean dcsEstop() { return estop || estopFault; }
+    public int dcsBin() { int n = 0; for (int i = 0; i < input.getSlots(); i++) n += input.getStackInSlot(i).getCount(); return n; }
+    public int dcsOutCount() { int n = 0; for (int i = 0; i < output.getSlots(); i++) n += output.getStackInSlot(i).getCount(); return n; }
+    /** a taught welding path (Robot Teach Pendant): ticks per part, weld error sigma + bias (mm), points; 0 ticks = the built-in programs */
+    public int taughtTicks, taughtPts;
+    public float taughtDev, taughtBias;
+    public String taughtName = "";
+    /** a pendant in T1 near the cell holds it (nobody runs AUTO while someone is teaching inside) */
+    public long teachUntil;
+    /** the cell's supply is healthy (the pendant hangs off the cell's control cabinet) */
+    public boolean dcsSupplyOk() { return !electrical() || supplyOk; }
+    public void teach(int ticks, float dev, float bias, int pts, String name) { taughtTicks = ticks; taughtDev = dev; taughtBias = bias; taughtPts = pts; taughtName = name == null ? "" : name; progress = 0; markDirty(); }
 
     // ---- the grid: load shedding (#88), power-quality trips (#94), the factory load ledger -------------------------
     private boolean shed;

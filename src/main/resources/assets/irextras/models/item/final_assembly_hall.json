@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/final_assembly_hall",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [1.406, -2.578, 0], "scale": [0.263, 0.263, 0.263]}}
+}

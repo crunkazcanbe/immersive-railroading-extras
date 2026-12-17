@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:fiber_patch_cabinet"
+  },
+  "facing=east": {
+   "model": "irextras:fiber_patch_cabinet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:fiber_patch_cabinet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:fiber_patch_cabinet",
+   "y": 270
+  }
+ }
+}

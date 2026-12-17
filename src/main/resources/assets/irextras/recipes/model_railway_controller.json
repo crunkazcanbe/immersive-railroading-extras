@@ -1,33 +1,34 @@
 {
- "type": "minecraft:crafting_shaped",
- "pattern": [
-  "RLR",
-  "PCP",
-  "WTW"
- ],
- "key": {
-  "R": {
-   "item": "irextras:instrument_wire"
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RLR",
+    "PCP",
+    "WTW"
+  ],
+  "key": {
+    "R": {
+      "item": "irextras:instrument_wire",
+      "data": 32767
+    },
+    "L": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "P": {
+      "item": "minecraft:stone_button"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "W": {
+      "item": "minecraft:planks",
+      "data": 0
+    },
+    "T": {
+      "item": "minecraft:iron_ingot"
+    }
   },
-  "L": {
-   "item": "minecraft:redstone_lamp"
-  },
-  "P": {
-   "item": "minecraft:stone_button"
-  },
-  "C": {
-   "item": "minecraft:comparator"
-  },
-  "W": {
-   "item": "minecraft:planks",
-   "data": 0
-  },
-  "T": {
-   "item": "minecraft:iron_ingot"
+  "result": {
+    "item": "irextras:model_railway_controller",
+    "count": 1
   }
- },
- "result": {
-  "item": "irextras:model_railway_controller",
-  "count": 1
- }
 }

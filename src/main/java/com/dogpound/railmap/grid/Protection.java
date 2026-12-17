@@ -56,6 +56,8 @@ public final class Protection {
         public double amps, earthAmps, time = INF, pickup;
         public String func = "", note = "", relayKind = "";
         public int hop;
+        /** R3: cable blocks between the fault and this breaker (+1000 per transformer crossed) - what a distance relay measures */
+        public int len;
         public Elec.Level level;
         public boolean bf;                  // relay has 50BF
     }
@@ -92,13 +94,14 @@ public final class Protection {
         GridData.Net cn = net;
         double scale = 1;
         boolean faultNet = true;
-        int hop = 0;
+        int hop = 0, len = 0;
         Set<Long> seen = new HashSet<>();
         for (int guard = 0; guard < 100_000 && seen.add(cur); guard++) {
             GridData.Node nd = d.nodes().get(cur);
             if (nd == null) break;
+            if (nd.kind == GridKind.CABLE) len++;
             if (nd.kind == GridKind.BREAKER && nd.breaker == 0) {
-                Dev v = device(d, cur, nd, cn, iFault * scale, faultNet && earth ? iFault : 0, at, hop, earth);
+                Dev v = device(d, cur, nd, cn, iFault * scale, faultNet && earth ? iFault : 0, at, hop, earth, len);
                 out.add(v);
                 hop++;
             }
@@ -111,6 +114,7 @@ public final class Protection {
                 if (cn != null && cn.level != null && up.level != null) scale *= cn.level.volts / up.level.volts;
                 cn = up;
                 faultNet = false;
+                len += 1000;                                                   // a transformer's impedance: far outside any line zone
                 cur = touch;
                 continue;
             }
@@ -120,9 +124,9 @@ public final class Protection {
     }
 
     /** what the relay(s) on breaker b do for this fault */
-    private static Dev device(GridData d, long b, GridData.Node bn, GridData.Net net, double amps, double earthAmps, long faultAt, int hop, boolean earth) {
+    private static Dev device(GridData d, long b, GridData.Node bn, GridData.Net net, double amps, double earthAmps, long faultAt, int hop, boolean earth, int len) {
         Dev v = new Dev();
-        v.breaker = b; v.amps = amps; v.earthAmps = earthAmps; v.hop = hop;
+        v.breaker = b; v.amps = amps; v.earthAmps = earthAmps; v.hop = hop; v.len = len;
         v.level = net == null ? null : net.level;
         BlockPos bp = BlockPos.fromLong(b);
         String why = "no relay";
@@ -138,7 +142,7 @@ public final class Protection {
                 if (t < v.time || v.relay == Long.MIN_VALUE) { v.time = t; v.func = func; v.relay = rp; v.relayKind = "Protection Relay"; v.pickup = pick; v.note = note; }
                 continue;
             }
-            Object[] o = iedTime(d, rp, r, bn, v.level, amps, earthAmps, faultAt);
+            Object[] o = iedTime(d, rp, r, bn, v.level, amps, earthAmps, faultAt, len, b);
             t = (Double) o[0]; func = (String) o[1]; note = (String) o[2];
             if (t < v.time || v.relay == Long.MIN_VALUE) { v.time = t; v.func = func; v.relay = rp; v.relayKind = "IED"; v.pickup = (Double) o[3]; v.note = note; v.bf = r.get("bf", 1) == 1; }
         }
@@ -149,7 +153,7 @@ public final class Protection {
     }
 
     /** {time s, function, note, phase pick-up A} of an IED for a fault */
-    static Object[] iedTime(GridData d, long rp, GridData.Node r, GridData.Node bn, Elec.Level lv, double amps, double earthAmps, long faultAt) {
+    static Object[] iedTime(GridData d, long rp, GridData.Node r, GridData.Node bn, Elec.Level lv, double amps, double earthAmps, long faultAt, int len, long breaker) {
         double is = ratedAmps(bn, lv) * r.get("is", 100) / 100.0 * Bench.setting(rp);   // test bench faults (her 48-next #19): wrong setting, CT error, open trip circuit
         amps *= Bench.ct(rp); earthAmps *= Bench.ct(rp);
         if (Bench.wiringOpen(d, rp)) return new Object[]{INF, "", "TRIP CIRCUIT OPEN (test bench) - the relay operates but nothing reaches the trip coil", is};
@@ -160,6 +164,19 @@ public final class Protection {
         if (faultAt == zoneOf(d, rp) && r.get("dif", 1) == 1) { t = 0.03; func = "87T differential"; }
         if (hi > 0 && amps >= hi * is) { double th = r.get("hid", 50) / 1000.0; if (th < t) { t = th; func = "50 I>> high-set"; } }
         else if (amps > is) { double tc = curve(r.get("curve", 0), amps / is, r.get("tms", 10) / 100.0); if (tc < t) { t = tc; func = "51 I> " + CURVES[Math.max(0, Math.min(4, r.get("curve", 0)))]; } }
+        // R3 21 distance: the relay measures V / I = how far down its line the fault is. Zone 1 (most of the line) trips at
+        // once, zone 2 (past the line end) after a delay, zone 3 (the next line too) is the slow backup
+        if (amps > is && lv != null && lv.ac) {
+            int z1 = r.get("z1", 0), z2 = r.get("z2", 0), z3 = r.get("z3", 0);
+            String zf = String.format(Locale.ROOT, " (%d m, Zf %.2f Ω)", len, lv.volts / Math.sqrt(3) / amps);
+            if (z1 > 0 && len <= z1 && 0.02 < t) { t = 0.02; func = "21 Z1 distance" + zf; }
+            else if (z2 > 0 && len <= z2 && r.get("z2d", 350) / 1000.0 < t) { t = r.get("z2d", 350) / 1000.0; func = "21 Z2 distance" + zf; }
+            else if (z3 > 0 && len <= z3 && r.get("z3d", 1000) / 1000.0 < t) { t = r.get("z3d", 1000) / 1000.0; func = "21 Z3 distance backup" + zf; }
+        }
+        // R3 87L line differential: the IED at the other end of the line (same channel) - a fault BETWEEN the two ends
+        // trips at once, and the far end is intertripped
+        if (r.get("l87", 0) > 0 && breaker != Long.MIN_VALUE && amps > is * 0.2 && 0.03 < t)
+            for (long pb : partnerBreakers(d, rp)) if (between(d, breaker, pb, faultAt)) { t = 0.03; func = "87L line differential (ch " + r.get("l87", 0) + ")"; break; }
         if (earthAmps > 0 && r.get("efon", 1) == 1) {
             double ins = is * r.get("efs", 20) / 100.0;
             if (earthAmps > ins) { double te = r.get("efd", 500) / 1000.0; if (te < t) { t = te; func = "50N/51N IN> earth fault"; } }
@@ -193,6 +210,8 @@ public final class Protection {
                 History.log(w, bp, "FAIL", String.format(Locale.ROOT, "DESTROYED interrupting %s (rated %d kA)", Elec.si(v.amps, "A"), bn.kA));
                 bn.breaker = 2;
                 bn.lastTrip = "destroyed by a " + Elec.si(v.amps, "A") + " fault";
+                event(w, "BREAKER FAILED violently at " + at(v.breaker) + " interrupting " + Elec.si(v.amps, "A"));
+                ArcFlash.fault(w, v.breaker, v.level, v.amps, 0.5, "breaker failure");
                 tripped.add(v.breaker);
                 AFTER.add(() -> {
                     if (w.isBlockLoaded(bp)) {
@@ -223,6 +242,13 @@ public final class Protection {
                 continue;
             }
             trip(w, d, v.breaker, v.relay, reason, v.amps);
+            if (v.func.startsWith("87L"))                                      // R3: the far end of the line opens too
+                for (long pr : partners(d, v.relay)) for (long pb : tripsOf(d, pr)) {
+                    GridData.Node pn = d.nodes().get(pb);
+                    if (pn != null && pn.breaker == 0) { trip(w, d, pb, pr, "87L INTERTRIP from IED " + at(v.relay), 0); event(w, "87L intertrip: breaker " + at(pb) + " opened from IED " + at(v.relay)); }
+                }
+            event(w, String.format(Locale.ROOT, "%s at %s: %s tripped breaker %s in %.2f s (%s)", cap(what), at(at), v.func, at(v.breaker), v.time + BREAKER_S, Elec.si(v.amps, "A")));
+            ArcFlash.fault(w, at, net == null ? null : net.level, amps, v.time + BREAKER_S, what);
             if (fp.toLong() != v.breaker) History.log(w, fp, "FAULT", String.format(Locale.ROOT, "%s - %s, cleared by breaker %s", what, Elec.si(amps, "A"), at(v.breaker)));
             alarm(w, v.breaker, String.format(Locale.ROOT, "§c⚡ %s: %s at %s tripped breaker %d %d %d - %s cleared in %.2f s", cap(what), v.func, at(v.relay), bp.getX(), bp.getY(), bp.getZ(),
                     Elec.si(v.amps, "A"), v.time + BREAKER_S));
@@ -233,7 +259,55 @@ public final class Protection {
             }
             return true;
         }
+        event(w, cap(what) + " at " + at(at) + ": NOTHING TRIPPED - the arc burns on");
+        ArcFlash.fault(w, at, net == null ? null : net.level, amps, 2.0, what + " (not cleared)");
         return false;
+    }
+
+    // ---- R3: line differential partners, the protection event log --------------------------------------------------
+    /** the other IEDs on this IED's 87L channel */
+    static List<Long> partners(GridData d, long rp) {
+        List<Long> l = new ArrayList<>();
+        GridData.Node r = d.nodes().get(rp);
+        int ch = r == null ? 0 : r.get("l87", 0);
+        if (ch <= 0) return l;
+        for (Map.Entry<Long, GridData.Node> e : d.nodes().entrySet())
+            if (e.getKey() != rp && e.getValue().kind == GridKind.IED && e.getValue().get("l87", 0) == ch) l.add(e.getKey());
+        return l;
+    }
+
+    static List<Long> partnerBreakers(GridData d, long rp) {
+        List<Long> l = new ArrayList<>();
+        for (long pr : partners(d, rp)) l.addAll(tripsOf(d, pr));
+        return l;
+    }
+
+    /** is the fault on the line between breakers a and b? (walking up the supply from one end meets the fault before the other end) */
+    static boolean between(GridData d, long a, long b, long fault) {
+        return walkMeets(d, a, fault, b) || walkMeets(d, b, fault, a);
+    }
+
+    private static boolean walkMeets(GridData d, long from, long fault, long stop) {
+        long cur = from;
+        Set<Long> seen = new HashSet<>();
+        for (int g = 0; g < 100_000 && seen.add(cur); g++) {
+            if (cur == fault) return true;
+            if (cur == stop) return false;
+            GridData.Node n = d.nodes().get(cur);
+            if (n == null || n.par == Long.MIN_VALUE || n.par == cur) return false;
+            cur = n.par;
+        }
+        return false;
+    }
+
+    /** the protection events of this world, newest first (the SCADA hub's PROTECTION page); R4: saved with the grid */
+    public static Deque<String> events(World w) { return GridData.get(w).events; }
+
+    public static void event(World w, String text) {
+        GridData d = GridData.get(w);
+        d.events.addFirst(com.dogpound.railmap.alarm.Recorder.clock(w, w.getTotalWorldTime()).replaceAll(".* ", "") + " " + text.replaceAll("§.", ""));
+        while (d.events.size() > 60) d.events.removeLast();
+        d.markDirty();
     }
 
     /** a worn breaker may not open: from 100 % wear the chance climbs to 50 % at 200 % */
@@ -253,6 +327,8 @@ public final class Protection {
         bn.wear += (float) (Math.pow(amps / Math.max(1, bn.kA * 1000.0), 2) / 30.0);   // ~30 full-rated interruptions wear the contacts out
         if (bn.wear >= 1) standing(w, "wear:" + breaker, AlarmManager.Cat.POWER, AlarmManager.Sev.MINOR,
                 String.format(Locale.ROOT, "Breaker %d %d %d MAINTENANCE DUE: contacts %d%% worn - overhaul it (screwdriver, under a permit)", bp.getX(), bp.getY(), bp.getZ(), Math.round(bn.wear * 100)), bp);
+        if (bn.wear >= 0.8) com.dogpound.railmap.incident.IncidentLog.get(w).workOrder(w, bp, "Breaker " + bp.getX() + "," + bp.getZ(),
+                String.format(Locale.ROOT, "PREDICTED: contacts %d%% worn after %d operations - overhaul (switch out first)", Math.round(bn.wear * 100), bn.ops), "AUTO (wear)", true);   // R4
         GridData.Node r = relay == Long.MIN_VALUE ? null : d.nodes().get(relay);
         if (r != null && r.kind == GridKind.IED) {
             String code = reason.startsWith("87") ? "l87" : reason.startsWith("50N") ? "l50n" : reason.startsWith("50BF") ? "lbf" : reason.startsWith("50 ") ? "l50"
@@ -341,7 +417,7 @@ public final class Protection {
             int uf = r.get("uf", 0), of = r.get("of", 0);
             if (fire == null && hz > 0 && (uf > 0 && hz * 10 < uf || of > 0 && hz * 10 > of)) {
                 int c = r.st("c81") + 1000; r.st.put("c81", c);
-                if (c >= r.get("ufd", 1000)) fire = String.format(Locale.ROOT, "81%s FREQUENCY %.2f Hz (set %.1f Hz) - load shed", hz * 10 < uf ? "U UNDER" : "O OVER", hz, (hz * 10 < uf ? uf : of) / 10.0);
+                if (c >= r.get("ufd", 1000)) fire = String.format(Locale.ROOT, "81%s FREQUENCY %.2f Hz (set %.1f Hz)", hz * 10 < uf ? "U UNDER" : "O OVER", hz, (hz * 10 < uf ? uf : of) / 10.0) + (hz * 10 < uf ? " - load shed" : " - generation excess");
             } else r.st.put("c81", 0);
             // 64: DC earth leakage (first fault on a floating DC system)
             boolean leak = net != null && net.efAmps < 0;
@@ -362,6 +438,7 @@ public final class Protection {
                         continue;
                     }
                     trip(w, d, p, rp, fire, ia);
+                    event(w, "IED " + at(rp) + ": " + fire + " -> breaker " + at(p));
                     alarm(w, p, String.format(Locale.ROOT, "§c⚡ IED %s: %s - tripped breaker %s", at(rp), fire, at(p)));
                 }
                 r.st.remove("p51"); r.st.put("c27", 0); r.st.put("c59", 0); r.st.put("c81", 0);
@@ -410,7 +487,7 @@ public final class Protection {
         List<Dev> order = new ArrayList<>(devs);
         order.sort(Comparator.comparingDouble(v -> v.time));
         Dev first = order.get(0);
-        if (first.time == INF) out.add("§4✖ NOTHING TRIPS - the fault would burn until something melts. Lower the pick-ups / turn on 50N");
+        if (first.time == INF) { out.add("§4✖ NOTHING TRIPS - the fault would burn until something melts. Lower the pick-ups / turn on 50N"); out.add(ArcFlash.studyLine(net.level, amps, 2.0)); }
         else {
             boolean right = first.hop == devs.stream().filter(v -> v.time != INF).mapToInt(v -> v.hop).min().orElse(0) && first.hop == 0;
             out.add(String.format(Locale.ROOT, "%s TRIPS FIRST: breaker %s (%s) in %.2f s incl. breaker", right ? "§a✔" : "§c✖", at(first.breaker), first.func, first.time + BREAKER_S));
@@ -426,6 +503,7 @@ public final class Protection {
                 }
                 prev = v;
             }
+            out.add(ArcFlash.studyLine(net.level, amps, first.time + BREAKER_S));          // R3: incident energy + PPE category
             Dev backup = order.size() > 1 && order.get(1).time != INF ? order.get(1) : null;
             out.add(backup == null ? "§e⚠ No backup: if breaker " + at(first.breaker) + " fails to open, nothing else clears this fault"
                     : String.format(Locale.ROOT, "§7Backup: if %s fails to open, %s clears in %.2f s%s", at(first.breaker), at(backup.breaker), backup.time + BREAKER_S, first.bf ? " (50BF would trip the next breaker up at +0.15 s)" : ""));

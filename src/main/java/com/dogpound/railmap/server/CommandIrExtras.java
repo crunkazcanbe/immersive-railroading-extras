@@ -34,10 +34,11 @@ public class CommandIrExtras extends CommandBase {
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) {
         World world = sender.getEntityWorld();
+        if (args.length > 0 && args[0].equalsIgnoreCase("plc")) { say(sender, com.dogpound.railmap.program.Graph.command(world, sender, args)); return; }   // 12-10 overhaul: logic controller self-test / info
         if (args.length > 0 && args[0].equalsIgnoreCase("wear")) { wear(server, sender, world, args); return; }
         if (args.length > 0 && args[0].equalsIgnoreCase("sig")) { com.dogpound.railmap.safety.SigCommand.run(sender, world, args); return; }   // signalling batch 3 (#11-20, #46, #48, #49)
         if (args.length > 0 && args[0].equalsIgnoreCase("safety")) { com.dogpound.railmap.safety.SafetyCommand.run(sender, world, args); return; }   // signalling safety (#19-28 + fault lab)
-        if (args.length > 0 && args[0].equalsIgnoreCase("track")) { com.dogpound.railmap.track.TrackCommand.run(sender, world, args); return; }   // track infrastructure (#13-18)
+        if (args.length > 0 && args[0].equalsIgnoreCase("track") && !(args.length > 1 && args[1].matches("\\d+"))) { com.dogpound.railmap.track.TrackCommand.run(sender, world, args); return; }   // track infrastructure (#13-18)
         if (com.dogpound.railmap.api.ApiCommand.run(sender, world, args)) return;   // railway platform API (#96-105)
         if (args.length > 0 && args[0].equalsIgnoreCase("plan")) { com.dogpound.railmap.planning.PlanCommand.run(sender, world, args); return; }   // operations planning + simulation (next-48 #1 3 4 6 7 8 9 40 42 46 48)
         if (args.length > 0 && args[0].equalsIgnoreCase("incident")) { com.dogpound.railmap.incident.IncidentCommand.run(sender, world, args); return; }   // incident command + control room (#67-80)
@@ -65,12 +66,43 @@ public class CommandIrExtras extends CommandBase {
         if (com.dogpound.railmap.drone.DroneCommand.command(world, sender, args)) return;   // IR Extras #2 + #4: /irextras drone ... | wxtrain ...
         if (com.dogpound.railmap.interior.InteriorCommand.command(world, sender, args)) return;   // walk-in train interiors: /irextras interior list|info|fit|parts|click|sit|water|selftest
         if (com.dogpound.railmap.cctv.CctvCommand.command(world, sender, args)) return;   // CCTV: /irextras cctv list|cam N|nvr|events|marks N|snap N|ptz|preset|selftest
+        if (com.dogpound.railmap.sig7.Sig7Command.command(world, sender, args)) return;   // batch 7 C signalling test gear: /irextras sig7 [proving|release|detect|relays|curve|logger|commission] list|selftest
         if (com.dogpound.railmap.newrail6.NR6Command.command(world, sender, args)) return;   // batch 6 #16-20: /irextras rack|ferry|motorail|garden|avalanche list|...|selftest, nr6 selftest
         if (com.dogpound.railmap.ride.RideCommand.command(world, sender, args)) return;   // batch 5 #5 ropeways + funiculars: /irextras ride list|line N|start|stop|estop|reset|wind|evac|speed|remove|selftest
         if (com.dogpound.railmap.cine.CineCommand.command(world, sender, args)) return;
+        if (com.dogpound.railmap.room7.Room7Command.command(world, sender, args)) return;   // batch 7 B control room: /irextras opswall | regdesk | recovery | territory | priority | handover [... selftest]
+        if (com.dogpound.railmap.shop7.Shop7Command.command(world, sender, args)) return;   // batch 7 F #72-80 workshop: /irextras alignrig | vibration | wiringrack | partswasher | reliability [... selftest], shop7 selftest
+        if (com.dogpound.railmap.tech8.Tech8Command.command(world, sender, args)) return;   // batch 8 D #14-16 high-tech factories: /irextras cellline | formation | fab | prober | textile | dyevat [list|selftest], tech8 selftest|give
+        if (com.dogpound.railmap.steel8.S8Command.command(world, sender, args)) return;   // batch 8 A #1-4 steelworks: /irextras bof | lf | ladlecrane | caster | stripmill [list|selftest], steel8 selftest|grades|ladle
+        if (com.dogpound.railmap.qm8.Qm8Command.command(world, sender, args)) return;   // batch 8 F #21-24: /irextras qualitylab | mes | bottling | firegas [list|selftest], qualitylab cert, qm8 selftest
+        if (com.dogpound.railmap.proc8.Proc8Command.command(world, sender, args)) return;   // batch 8 C #9-13 process plants: /irextras glassline | kiln | chemreactor | papermill | moulding [list|selftest], proc8 selftest
+        if (com.dogpound.railmap.irmb9.Irmb9Command.command(world, sender, args)) return;   // batch 9 #11-12 IR multiblock panels: /irextras irmb [list|selftest|parts|guard]
+        if (com.dogpound.railmap.engine9.Engine9Command.command(world, sender, args)) return;   // batch 9 #8-9: /irextras engineworks [list|selftest|fuel] | motorworks [list|selftest|resin] | engine9 selftest
+        if (com.dogpound.railmap.shape8.Shape8Command.command(world, sender, args)) return;   // batch 8 B #5-8 metal shaping: /irextras coldline | foundry | forge | cnc [list|selftest], cnc template, shape8 selftest
+        if (com.dogpound.railmap.track9.Track9Command.command(world, sender, args)) return;   // batch 9 track works: /irextras railmill | sleepers | turnout [list|selftest], track9 selftest
+        if (com.dogpound.railmap.wheel9.W9Command.command(world, sender, args)) return;   // batch 9 #4-5 wheelsets + bogies: /irextras wheelset | bogieframe | bogieline | wheel9 [list|selftest]
+        if (com.dogpound.railmap.furn10a.F10aCommand.command(world, sender, args)) return;   // batch 10 A furniture factory #1-5: /irextras sawmill | lathecnc | finishline | upholstery | glassshop [list|selftest], furn10a [selftest|parts|bus], furn10 selftest (falls through to 10 B)
+        if (com.dogpound.railmap.big.BigCommand.command(world, sender, args)) return;   // full-size machines: /irextras big [list|expand x y z|check x y z]
+        if (com.dogpound.railmap.furn10b.F10bCommand.command(world, sender, args)) return;   // batch 10 B furniture factory #6-10: /irextras sheetmetal | stonefab | porcelain | electronics | assemblyline | orderterm [list|selftest], furn10b [selftest|catalog|parts <id>|order <id> [qty]], furn10 selftest (10 B half)
+        if (com.dogpound.railmap.body9.Body9Command.command(world, sender, args)) return;   // batch 9 #6-7 boiler shop + carbody hall: /irextras boilershop | carbody | body9 [list|selftest]
+        if (com.dogpound.railmap.final9.F9Command.command(world, sender, args)) return;   // batch 9 #10 final assembly + test track: /irextras assembly | testbay | testtrack [list|selftest], final9 selftest|jobs|certs|components
+        if (com.dogpound.railmap.proc7.Proc7Command.command(world, sender, args)) return;   // batch 7 H #107-110 + #57: /irextras weighfeeder | compressors | heatrecovery | energyopt | bulkflow | proc7 [list|selftest]
+        if (com.dogpound.railmap.dcs7.Dcs7Command.command(world, sender, args)) return;   // batch 7 E #101-106 factory automation: /irextras dcs | pid | recipe | batch | pendant | vision [list|selftest]
+        if (com.dogpound.railmap.cab7.Cab7Command.command(world, sender, args)) return;   // batch 7 A cab: /irextras cab7 [loco|fault N on|off|reset|selftest]
+        if (com.dogpound.railmap.env7.Env7Command.command(world, sender, args)) return;   // batch 7 J #91-99 environment: /irextras floodbarrier | slope | windpark | noisemon | watertreat [list|selftest], env7 selftest
         if (com.dogpound.railmap.ops6.Ops6Command.command(world, sender, args)) return;   // batch 6 E #21-25: /irextras rco | crane | lube | masterclock | trainsim [... selftest]   // batch 5 #10 cinematic camera: /irextras cine tripods|desks|selftest
+        if (com.dogpound.railmap.net7.Net7Command.command(world, sender, args)) return;   // batch 7 G networks: /irextras patchcab|netswitch|spectrum|changeover|soc [list|selftest|...], net7 selftest
+        if (com.dogpound.railmap.trk7.Trk7Command.command(world, sender, args)) return;   // batch 7 K #43 #44 #45 #16 #118: /irextras ballastreg|railrenew|bridgewinch|restartpanel|blackoutgen [list|selftest], trk7 selftest
+        if (com.dogpound.railmap.stn7.Stn7Command.command(world, sender, args)) return;   // batch 7 I freight + stations: /irextras agv|dgpanel|hvac|fareconsole|energydesk|accesstest [list|selftest], stn7 selftest
+        if (com.dogpound.railmap.log8.Log8Command.command(world, sender, args)) return;   // batch 8 E factory logistics: /irextras bridgecrane|asrs|fagv|paintshop [list|selftest], log8 selftest
+        if (com.dogpound.railmap.power7.P7Command.command(world, sender, args)) return;   // batch 7 D power + test: /irextras loadbank|mimic|cablefault|cellmon|tmbench|brakedyno [list|selftest], power7 selftest
+        if (com.dogpound.railmap.big7.Big7Command.command(world, sender, args)) return;   // batch 7 L big showpieces: /irextras twin|scenariodesk|deskbuilder|master|trainer [list|selftest], big7 selftest
         if (com.dogpound.railmap.ctl.CtlCommand.command(world, sender, args)) return;     // next-48 grid / control / comms (#20-44): /irextras ctl ...
         if (com.dogpound.railmap.os.PrideOs.command(world, sender, args)) return;   // Pride OS desk computers: /irextras os selftest
+        if (com.dogpound.railmap.auto.Ars.command(world, sender, args)) return;   // R1: route set|cancel|list|ars ...
+        if (com.dogpound.railmap.auto.Timetabling.command(world, sender, args)) return;   
+        if (com.dogpound.railmap.pax.MaintCrews.command(world, sender, args)) return;   // R4: maint list | maint wear x y z pct   // R4: tt add|del|list|assign (booked timetable for driverless trains)
+        if (com.dogpound.railmap.auto.AutoCommand.command(world, sender, args)) return;   // showcase / command blocks: autoline <line> <a|b|c>, auto <line|shuttle|off> [line] [kmh] [dwell]
         if (com.dogpound.railmap.light.LightCommand.command(world, sender, args)) return;
         if (com.dogpound.railmap.cabinet.Cabinet.command(world, sender, args)) return;   // opening cabinets: /irextras cabinet list|specs|x y z status|selftest|door|mcb|fuse|blow|reset   // night lighting: /irextras light status|selftest|lux|flicker|fail|repair|flood
         if (args.length > 1 && (args[0].equalsIgnoreCase("drive") || args[0].equalsIgnoreCase("fill"))) {   // test: nearest loco / tank car
@@ -111,6 +143,29 @@ public class CommandIrExtras extends CommandBase {
                     l.getCurrentSpeed() == null ? 0 : l.getCurrentSpeed().metric()));
             return;
         }
+        if (args.length > 1 && (args[0].equalsIgnoreCase("train") || args[0].equalsIgnoreCase("handbrake"))) {   // test: coupled train where you look | handbrake <0..1> on the nearest car
+            if (!(sender instanceof net.minecraft.entity.player.EntityPlayer ep)) { say(sender, "Players only."); return; }
+            if (args[0].equalsIgnoreCase("handbrake")) {
+                cam72cam.immersiverailroading.entity.EntityMoveableRollingStock best = null;
+                double bd = 32 * 32;
+                for (cam72cam.immersiverailroading.entity.EntityMoveableRollingStock rs : cam72cam.mod.world.World.get(world).getEntities(cam72cam.immersiverailroading.entity.EntityMoveableRollingStock.class)) {
+                    double d = rs.getPosition().distanceToSquared(new cam72cam.mod.math.Vec3d(ep.posX, ep.posY, ep.posZ));
+                    if (!(rs instanceof cam72cam.immersiverailroading.entity.Locomotive) && d < bd) { bd = d; best = rs; }
+                }
+                if (best == null) { say(sender, "No car within 32 blocks."); return; }
+                best.setHandBrake(Float.parseFloat(args[1]));
+                say(sender, best.getDefinition().name() + " hand brake " + args[1]);
+                return;
+            }
+            net.minecraft.util.math.RayTraceResult hit = ep.rayTrace(12, 1f);
+            if (hit == null || hit.typeOfHit != net.minecraft.util.math.RayTraceResult.Type.BLOCK) { say(sender, "Look at the track first."); return; }
+            java.util.List<String> ids = new java.util.ArrayList<>();
+            for (String id : java.util.Arrays.asList(args).subList(1, args.length)) ids.add((id.startsWith("rolling_stock/") ? "" : "rolling_stock/") + id + (id.endsWith(".json") ? "" : ".json"));
+            java.util.List<Boolean> flips = new java.util.ArrayList<>(java.util.Collections.nCopies(ids.size(), false));
+            java.util.List<String> tex = new java.util.ArrayList<>(java.util.Collections.nCopies(ids.size(), (String) null));
+            say(sender, "Placed " + ConsistPlacer.placeFormation(cam72cam.mod.world.World.get(world), hit.getBlockPos(), ep.rotationYawHead, ids, flips, tex) + " of " + ids.size() + " coupled");
+            return;
+        }
         if (args.length > 1 && args[0].equalsIgnoreCase("stock")) {        // test: single cars in a row (uncoupled) on the track you look at
             if (!(sender instanceof net.minecraft.entity.player.EntityPlayer ep)) { say(sender, "Players only."); return; }
             net.minecraft.util.math.RayTraceResult hit = ep.rayTrace(12, 1f);
@@ -125,11 +180,13 @@ public class CommandIrExtras extends CommandBase {
             net.minecraft.util.math.RayTraceResult hit = ep.rayTrace(12, 1f);
             if (hit == null || hit.typeOfHit != net.minecraft.util.math.RayTraceResult.Type.BLOCK) { say(sender, "Look at the ground first."); return; }
             int len = Integer.parseInt(args[1]);
-            float deg = args.length > 2 ? Float.parseFloat(args[2]) : 0;
-            boolean left = args.length > 3 && args[3].equalsIgnoreCase("left");
+            boolean sw = args.length > 2 && args[2].equalsIgnoreCase("switch");   // track <length> switch <degrees> [left|right]: a turnout
+            int o = sw ? 1 : 0;
+            float deg = args.length > 2 + o ? Float.parseFloat(args[2 + o]) : 0;
+            boolean left = args.length > 3 + o && args[3 + o].equalsIgnoreCase("left");
             cam72cam.mod.item.ItemStack bp = new cam72cam.mod.item.ItemStack(cam72cam.immersiverailroading.IRItems.ITEM_TRACK_BLUEPRINT, 1);
             cam72cam.immersiverailroading.items.nbt.RailSettings.from(bp).with(b -> {
-                b.type = deg > 0 ? cam72cam.immersiverailroading.library.TrackItems.TURN : cam72cam.immersiverailroading.library.TrackItems.STRAIGHT;
+                b.type = sw ? cam72cam.immersiverailroading.library.TrackItems.SWITCH : deg > 0 ? cam72cam.immersiverailroading.library.TrackItems.TURN : cam72cam.immersiverailroading.library.TrackItems.STRAIGHT;
                 b.length = len;
                 if (deg > 0) b.degrees = deg;
                 b.direction = left ? cam72cam.immersiverailroading.library.TrackDirection.LEFT : cam72cam.immersiverailroading.library.TrackDirection.RIGHT;
@@ -143,7 +200,41 @@ public class CommandIrExtras extends CommandBase {
                     cam72cam.mod.entity.Player.Hand.PRIMARY, cam72cam.mod.util.Facing.UP,
                     new cam72cam.mod.math.Vec3d(hit.hitVec.x - b.getX(), hit.hitVec.y - b.getY(), hit.hitVec.z - b.getZ()));
             ep.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, was);
-            say(sender, "Laid " + (deg > 0 ? deg + " degree turn" : "straight") + ", length " + len);
+            say(sender, "Laid " + (sw ? deg + " degree switch" : deg > 0 ? deg + " degree turn" : "straight") + ", length " + len);
+            return;
+        }
+        if (args.length > 0 && args[0].equalsIgnoreCase("walk")) {          // diagnostics: follow the track ahead of you / plan a route to x y z
+            if (!(sender instanceof net.minecraft.entity.player.EntityPlayer ep)) { say(sender, "Players only."); return; }
+            cam72cam.mod.world.World w = cam72cam.mod.world.World.get(world);
+            cam72cam.immersiverailroading.tile.TileRail rail = com.dogpound.railmap.signal.TrackFollower.railUnder(w, ep.posX, ep.posY, ep.posZ);
+            if (rail == null) { say(sender, "Stand on the track."); return; }
+            double yaw = Math.toRadians(ep.rotationYaw), fx = -Math.sin(yaw), fz = Math.cos(yaw);
+            cam72cam.mod.math.Vec3i from = com.dogpound.railmap.auto.TrackPath.behind(rail, ep.posX, ep.posY, ep.posZ, fx, fz);
+            if (args.length > 3) {
+                double tx = Double.parseDouble(args[1]) + 0.5, ty = Double.parseDouble(args[2]), tz = Double.parseDouble(args[3]) + 0.5;
+                com.dogpound.railmap.auto.TrackPath p = null;
+                for (cam72cam.immersiverailroading.tile.TileRail r2 : com.dogpound.railmap.signal.TrackFollower.railsUnder(w, ep.posX, ep.posY, ep.posZ)) {   // on a turnout: every piece under you
+                    p = com.dogpound.railmap.auto.TrackPath.find(w, r2, com.dogpound.railmap.auto.TrackPath.behind(r2, ep.posX, ep.posY, ep.posZ, fx, fz),
+                            com.dogpound.railmap.RailMapConfig.routeSearchBlocks, com.dogpound.railmap.auto.TrackPath.near(tx, ty, tz, 4));
+                    if (p != null) break;
+                }
+                if (p == null) p = com.dogpound.railmap.auto.TrackPath.find(w, rail, from, com.dogpound.railmap.RailMapConfig.routeSearchBlocks,
+                        com.dogpound.railmap.auto.TrackPath.near(tx, ty, tz, 4));
+                say(sender, p != null ? String.format(java.util.Locale.ROOT, "Route found: %d pieces, %.0f m", p.steps.size(), p.length) : "No route: " + com.dogpound.railmap.auto.TrackPath.lastFail);
+                return;
+            }
+            com.dogpound.railmap.auto.TrackPath p = com.dogpound.railmap.auto.TrackPath.ahead(w, rail, from, 4000);
+            com.dogpound.railmap.auto.TrackPath.Step last = p.steps.get(p.steps.size() - 1);
+            say(sender, String.format(java.util.Locale.ROOT, "Ahead: %d pieces, %.0f m, stops at the piece at %s", p.steps.size(), p.length, last.pos));
+            java.util.List<Double> ds = new java.util.ArrayList<>();
+            StringBuilder sb = new StringBuilder("Under you:");
+            java.util.List<cam72cam.immersiverailroading.tile.TileRail> un = com.dogpound.railmap.signal.TrackFollower.railsUnder(w, ep.posX, ep.posY, ep.posZ, 4, ds);
+            for (int i = 0; i < un.size(); i++) {
+                double[] wp = com.dogpound.railmap.signal.TrackFollower.worldPath(un.get(i));
+                sb.append(String.format(java.util.Locale.ROOT, " [%s %s %.2f m %s]", un.get(i).info.settings.type, un.get(i).getPos(), Math.sqrt(ds.get(i)),
+                        wp == null || wp.length < 6 ? "no path" : String.format(java.util.Locale.ROOT, "%.1f,%.1f > %.1f,%.1f", wp[0], wp[2], wp[wp.length - 3], wp[wp.length - 1])));
+            }
+            say(sender, sb.toString());
             return;
         }
         if (args.length > 1 && args[0].equalsIgnoreCase("consist")) {      // place a whole coupled train on the track you look at
@@ -224,7 +315,7 @@ public class CommandIrExtras extends CommandBase {
                         Math.round(in.x), Math.round(in.y), Math.round(in.z), in.phase.label, in.held.size(), (world.getTotalWorldTime() - in.started) / 20));
             return;
         }
-        if (args.length > 0 && args[0].equalsIgnoreCase("traction")) {     // traction load flow: nearest electric loco; traction brake <0..1>
+        if (args.length > 0 && (args[0].equalsIgnoreCase("loadflow") || args[0].equalsIgnoreCase("traction"))) {     // loadflow (the "traction" name is taken by traction/TractionCommand first): traction load flow: nearest electric loco; traction brake <0..1>
             cam72cam.mod.world.World w = cam72cam.mod.world.World.get(world);
             net.minecraft.util.math.Vec3d at = sender.getPositionVector();
             cam72cam.immersiverailroading.entity.LocomotiveDiesel best = null;
@@ -326,7 +417,11 @@ public class CommandIrExtras extends CommandBase {
                 say(sender, b.length() == 0 ? "no controls" : b.toString());
                 return;
             }
-            say(sender, com.dogpound.railmap.controls.IControlled.operate(m, args[4], null));
+            if (args[4].startsWith("scr:") && te0(world, bp) instanceof com.dogpound.railmap.dcs7.PacketDcs7.Screen sc) {   // R3 tests: a click on a paged screen (SCADA hub boxes)
+                say(sender, sc.screenAction(sender instanceof net.minecraft.entity.player.EntityPlayer ep ? ep : null, 0, args[4].substring(4)));
+                return;
+            }
+            say(sender, com.dogpound.railmap.controls.IControlled.operate(m, args[4], args.length > 5 && args[5].equals("me") && sender instanceof net.minecraft.entity.player.EntityPlayer ep ? ep : null));   // "me": as the player (a SCREEN opens for them)
             return;
         }
         if (args.length > 3 && args[0].equalsIgnoreCase("wired")) {        // 12 V terminal of one piece of gear, or a console's whole bus
@@ -503,4 +598,6 @@ public class CommandIrExtras extends CommandBase {
     private static void say(ICommandSender sender, String msg) {
         sender.sendMessage(new TextComponentString(msg));
     }
+
+    private static net.minecraft.tileentity.TileEntity te0(net.minecraft.world.World w, net.minecraft.util.math.BlockPos p) { return w.getTileEntity(p); }
 }

@@ -29,25 +29,52 @@ import java.util.Map;
  * cycle. Loading Silos / Unloading Pits, hoppers and any mod's pipes reach the stockpile through the
  * normal item capability: they can only put in what the industry uses and only take out what it makes.
  */
-public class TileIndustry extends TileEntity implements ITickable, ISettingsHolder, IndustryLink.Endpoint {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileIndustry extends TileEntity implements ITickable, ISettingsHolder, IndustryLink.Endpoint,
+        com.dogpound.railmap.controls.IControlled, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.block.IFurniture, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     private IndustryKind kind = IndustryKind.COAL_MINE;
-    private final SettingsStore cfg = new SettingsStore(this);
-    private final ItemStackHandler stock = new ItemStackHandler(18) {
+    final SettingsStore cfg = new SettingsStore(this);
+    final ItemStackHandler stock = new ItemStackHandler(18) {
         @Override protected void onContentsChanged(int slot) { markDirty(); }
     };
-    private long fe, produced, consumed, cycles, prosperity;
+    long fe, produced, consumed, cycles, prosperity;
     private int progress;
-    private String status = "starting up";
+    String status = "starting up";
+    // ---- the full-size plant (phase 1): its desk's live controls, 12 V SigBus terminal and mains; unused while compact ----
+    final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();
+    final com.dogpound.railmap.wire.Terminal term = new com.dogpound.railmap.wire.Terminal();
+    final com.dogpound.railmap.big.BigMains bigMains = new com.dogpound.railmap.big.BigMains();
+    // ---- R3: a power station / HVDC converter with a grid terminal (null for every other industry) ----
+    Station station;
+    Hvdc hvdc;
+    private boolean gridLive;
+    private boolean aFeed, aFull, aFe;
+    private int tick;
 
     public TileIndustry() { }
-    public TileIndustry(IndustryKind k) { kind = k; }
+    public TileIndustry(IndustryKind k) { kind = k; unit(); }
+
+    /** R3: make the station / converter engine this kind needs */
+    private void unit() {
+        if (kind.station() && station == null) station = new Station(this);
+        if (kind == IndustryKind.HVDC_STATION && hvdc == null) hvdc = new Hvdc(this);
+    }
+
+    /** R3: for the SCADA hub */
+    public Station station() { return station; }
+    public Hvdc hvdc() { return hvdc; }
+    public boolean gridLive() { return gridLive; }
 
     public IndustryKind kind() { return kind; }
 
     // ---- every loaded industry, per dimension (freight contracts pair producers with consumers) ----
     public static final java.util.Map<Integer, java.util.Set<Long>> LOADED = new java.util.concurrent.ConcurrentHashMap<>();
     @Override public void onLoad() { if (world != null && !world.isRemote) { LOADED.computeIfAbsent(world.provider.getDimension(), d -> java.util.concurrent.ConcurrentHashMap.newKeySet()).add(pos.toLong()); IndustryLink.register(this); } }
-    @Override public void invalidate() { super.invalidate(); forget(); }
+    @Override public void invalidate() {
+        super.invalidate(); forget();
+        if (world != null && !world.isRemote) for (String k : new String[]{"feed", "full", "fe"}) com.dogpound.railmap.alarm.AlarmManager.get(world).clear("industry:" + pos.toLong() + ":" + k);
+    }
     @Override public void onChunkUnload() { forget(); }
     private void forget() { if (world != null && !world.isRemote && LOADED.containsKey(world.provider.getDimension())) LOADED.get(world.provider.getDimension()).remove(pos.toLong()); IndustryLink.forget(this); }
 
@@ -121,7 +148,27 @@ public class TileIndustry extends TileEntity implements ITickable, ISettingsHold
     public void update() {
         if (world != null && !world.isRemote && world.getTotalWorldTime() % 200 == 0) onLoad();   // placed this session: make sure it is known (a set add is cheap)
         if (world == null || world.isRemote) return;
-        if (kind == IndustryKind.POWER_STATION) pushPower();
+        if (kind.grid() && bigMains.formed(this)) {                    // R3: a station / converter on the grid: its own engine
+            boolean ch = term.tick(world, pos, wiredName());
+            ch |= bigMains.tick(this, term, wiredName(), 20);
+            if ((world.getTotalWorldTime() + (pos.toLong() & 15)) % 20 == 0) {   // (not `tick`: the old path below counts it too)
+                unit();
+                gridLive = station != null ? station.second() : hvdc.second();
+                if (gridLive) ch |= refreshGrid();
+            }
+            if (ch) controlsChanged();
+            if (gridLive) return;
+        }
+        if (bigMains.formed(this)) {                                   // full size: 12 V + mains + E-stop gate the works
+            boolean ch = term.tick(world, pos, wiredName());
+            ch |= bigMains.tick(this, term, wiredName(), live() && cfg.bool("on") ? 20 : 0);
+            if (++tick % 10 == 0) ch |= refresh();
+            if (ch) controlsChanged();
+            if (!term.powered()) { status = "no 12 V control supply"; return; }
+            if (!bigMains.ok(this)) { status = "no mains - " + bigMains.what(this); return; }
+            if (ctl.get("m_estop") == 1) { status = "E-STOP - release it to restart"; return; }
+        }
+        if (kind == IndustryKind.POWER_STATION && !gridLive) pushPower();
         if (!cfg.bool("on")) { status = "switched off"; return; }
         double speed = cfg.num("speed") / 100.0;
         if (kind == IndustryKind.FARM) speed *= world.isDaytime() ? 1.5 : 0.4;
@@ -224,6 +271,7 @@ public class TileIndustry extends TileEntity implements ITickable, ISettingsHold
     @Override
     public boolean hasCapability(Capability<?> cap, EnumFacing f) {
         if (cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return true;
+        if (cap == net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && kind == IndustryKind.GAS_STATION) return true;
         if (cap == CapabilityEnergy.ENERGY && (kind.needsFE > 0 || kind.makesFE > 0)) return true;
         return super.hasCapability(cap, f);
     }
@@ -232,6 +280,7 @@ public class TileIndustry extends TileEntity implements ITickable, ISettingsHold
     @SuppressWarnings("unchecked")
     public <T> T getCapability(Capability<T> cap, EnumFacing f) {
         if (cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return (T) face;
+        if (cap == net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && kind == IndustryKind.GAS_STATION) { unit(); return (T) station.tank; }
         if (cap == CapabilityEnergy.ENERGY && (kind.needsFE > 0 || kind.makesFE > 0)) return (T) energy;
         return super.getCapability(cap, f);
     }
@@ -256,6 +305,9 @@ public class TileIndustry extends TileEntity implements ITickable, ISettingsHold
     @Override
     public List<Setting> settingDefs() {
         List<Setting> l = new ArrayList<>();
+        unit();
+        if (station != null) station.settings(l);
+        if (hvdc != null) hvdc.settings(l);
         l.add(Setting.bool("Production", "on", "Working", "", true));
         l.add(Setting.num("Production", "speed", "Production rate", "", 100, 10, 400, 10, "%"));
         if (kind.out.length > 0)
@@ -293,7 +345,148 @@ public class TileIndustry extends TileEntity implements ITickable, ISettingsHold
     }
 
     @Override public SettingsStore settings() { return cfg; }
-    @Override public void onSettingsChanged(String key) { markDirty(); }
+    @Override public void onSettingsChanged(String key) { markDirty(); if (key.equals("on") || key.isEmpty()) { ctl.set("k_run", cfg.bool("on") ? 1 : 0); controlsChanged(); } }
+
+    // ---- the full-size plant's controls (ids: tools/gen_big_p1 industry desks) ------------------------------------
+    private boolean live() { return term.powered() && bigMains.ok(this); }
+
+    /** R3: the desk of a station / converter */
+    private boolean refreshGrid() {
+        java.util.Map<String, Integer> was = new java.util.HashMap<>(ctl.vals);
+        java.util.Map<String, String> wasT = new java.util.HashMap<>(ctl.texts);
+        ctl.set("pwr", term.powered() ? 1 : 0); ctl.set("sup", bigMains.ok(this) ? 1 : 0);
+        if (station != null) station.panel(); else hvdc.panel();
+        ctl.set("k_run", cfg.bool("on") ? 1 : 0);
+        if (ctl.get("lamptest") == 1 && world.getTotalWorldTime() - ctl.pressAt > 60) ctl.set("lamptest", 0);
+        return !was.equals(ctl.vals) || !wasT.equals(ctl.texts);
+    }
+
+    /** lamps, displays and gauges; true when anything changed */
+    private boolean refresh() {
+        java.util.Map<String, Integer> was = new java.util.HashMap<>(ctl.vals);
+        java.util.Map<String, String> wasT = new java.util.HashMap<>(ctl.texts);
+        boolean on = cfg.bool("on"), run = endpointState().equals("RUNNING") && live() && ctl.get("m_estop") == 0;
+        boolean feed = on && status.startsWith("waiting"), full = on && status.startsWith("stockpile full"), fes = on && status.startsWith("no power");
+        ctl.set("k_run", on ? 1 : 0);
+        ctl.set("pwr", term.powered() ? 1 : 0); ctl.set("sup", bigMains.ok(this) ? 1 : 0);
+        ctl.set("runl", run ? 1 : 0); ctl.set("feedl", feed ? 1 : 0); ctl.set("fulll", full ? 1 : 0); ctl.set("fel", fes ? 1 : 0); ctl.set("offl", on ? 0 : 1);
+        ctl.set("alarml", feed || full || fes || !bigMains.ok(this) || term.fail != null ? 1 : 0);
+        int in = 0, out = 0;
+        for (int i = 0; i < 9; i++) in += stock.getStackInSlot(i).getCount();
+        for (int i = 9; i < 18; i++) out += stock.getStackInSlot(i).getCount();
+        double speed = Math.max(0.1, cfg.num("speed") / 100.0);
+        ctl.set("g_prog", (int) Math.min(100, progress * 100 / Math.max(1, kind.cycle * 20 / speed)));
+        ctl.set("g_in", Math.min(100, in * 100 / 576)); ctl.set("g_out", Math.min(100, out * 100 / Math.max(1, cfg.num("cap"))));
+        long feMax = kind.makesFE > 0 ? 200_000 : 100_000;
+        ctl.set("g_fe", (int) Math.min(100, fe * 100 / feMax));
+        String st = endpointState();
+        if (term.fail != null && !term.burnt) st = term.failText(); else if (!live()) st = term.powered() ? (term.tripped ? "BREAKER OPEN" : "NO MAINS") : "NO 12 V"; else if (ctl.get("m_estop") == 1) st = "E-STOP";
+        ctl.texts.put("d_state", st); ctl.texts.put("d_made", String.valueOf(produced)); ctl.texts.put("d_used", String.valueOf(consumed));
+        ctl.texts.put("d_in", String.valueOf(in)); ctl.texts.put("d_out", String.valueOf(out)); ctl.texts.put("d_fe", String.valueOf(fe)); ctl.texts.put("d_cyc", String.valueOf(cycles));
+        if (ctl.get("lamptest") == 1 && world.getTotalWorldTime() - ctl.pressAt > 60) ctl.set("lamptest", 0);
+        alarm("feed", feed, aFeed, "waiting for deliveries (" + status + ")"); aFeed = feed;
+        alarm("full", full, aFull, "yard full - send a train to collect"); aFull = full;
+        alarm("fe", fes, aFe, "short of electricity (" + kind.needsFE + " FE a cycle)"); aFe = fes;
+        return !was.equals(ctl.vals) || !wasT.equals(ctl.texts);
+    }
+
+    private void alarm(String k, boolean now, boolean before, String text) {
+        String key = "industry:" + pos.toLong() + ":" + k;
+        if (now && !before) com.dogpound.railmap.alarm.AlarmManager.get(world).raise(world, key, com.dogpound.railmap.alarm.AlarmManager.Cat.FREIGHT,
+                com.dogpound.railmap.alarm.AlarmManager.Sev.MINOR, label() + ": " + text, pos, true);
+        else if (!now && before) com.dogpound.railmap.alarm.AlarmManager.get(world).clear(key);
+    }
+
+    @Override public com.dogpound.railmap.controls.ControlState controls() { return ctl; }
+    @Override public void controlsChanged() { markDirty(); if (world != null && !world.isRemote) { IBlockState s = world.getBlockState(pos); world.notifyBlockUpdate(pos, s, s, 3); } }
+    @Override public com.dogpound.railmap.controls.Layout layout() { return com.dogpound.railmap.big.Big.layout(this); }
+
+    private static boolean mechanical(String id) { return id.startsWith("k_") || id.startsWith("s_") || id.startsWith("m_") || id.equals("zin") || id.equals("zout"); }
+
+    @Override
+    public int controlValue(String id) {
+        if (mechanical(id)) return ctl.get(id);
+        if (!term.powered()) return 0;
+        if (ctl.get("lamptest") == 1) return Math.max(1, ctl.get(id));
+        return ctl.get(id);
+    }
+
+    @Override public String ptext(String key) { return term.powered() ? term.glitch(ctl.text(key), world) : ""; }
+
+    @Override
+    public String controlPress(String id, net.minecraft.entity.player.EntityPlayer who) {
+        if (gridLive && (id.equals("start") || id.equals("stop"))) {   // R3: start / stop the unit (DEBLOCK / BLOCK a converter)
+            boolean battery = station != null && station.type == Station.Type.HYDRO;   // a hydro's own station battery: works with the grid dead
+            if (!battery && !term.powered()) return "§cDead - no control power (no 480 V auxiliaries and no 12 V on the Control Port)";
+            String w = who == null ? "remote" : who.getName();
+            return id.equals("start") ? (station != null ? station.start(w) : hvdc.start(w)) : (station != null ? station.stop(w) : hvdc.stop(w));
+        }
+        switch (id) {
+            case "zin": case "zout": {
+                if (who == null) return "§7That is opened by hand";
+                who.openGui(com.dogpound.railmap.RailMap.instance, com.dogpound.railmap.RailMap.GUI_OFFICE_STORE + (id.equals("zin") ? 0 : 1), world, pos.getX(), pos.getY(), pos.getZ());
+                return "";
+            }
+            case "k_run": {
+                boolean on = !cfg.bool("on");
+                cfg.set("on", String.valueOf(on)); ctl.set("k_run", on ? 1 : 0); markDirty();
+                com.dogpound.railmap.alarm.Recorder.event(world, label() + (on ? " switched ON" : " switched OFF") + " at the desk");
+                return on ? "§aWorks ON" : "§eWorks OFF";
+            }
+            case "m_estop": {
+                boolean set = ctl.get("m_estop") == 0;
+                com.dogpound.railmap.alarm.Recorder.event(world, label() + (set ? " E-STOP pressed" : " E-STOP released"));
+                return null;                                            // the mushroom latches / releases itself
+            }
+            default:
+        }
+        if (mechanical(id)) return null;
+        if (!term.powered()) return "§cDead - no 12 V";
+        if (id.equals("test")) { ctl.set("lamptest", 1); ctl.pressAt = world.getTotalWorldTime(); return "§7Lamp test"; }
+        if (!bigMains.ok(this)) return "§cNo mains (" + bigMains.what(this) + ")";
+        switch (id) {
+            case "start":
+                if (ctl.get("m_estop") == 1) return "§cE-STOP is in - release it first";
+                cfg.set("on", "true"); ctl.set("k_run", 1); markDirty();
+                com.dogpound.railmap.alarm.Recorder.event(world, label() + " started");
+                return "§aStarted";
+            case "stop":
+                cfg.set("on", "false"); ctl.set("k_run", 0); markDirty();
+                com.dogpound.railmap.alarm.Recorder.event(world, label() + " stopped");
+                return "§eStopped";
+            case "ack": {
+                String pre = "industry:" + pos.toLong() + ":";
+                com.dogpound.railmap.alarm.AlarmManager am = com.dogpound.railmap.alarm.AlarmManager.get(world);
+                for (com.dogpound.railmap.alarm.AlarmManager.Alarm a : am.all()) if (a.key.startsWith(pre) && !a.acked) am.ack(a.id, who == null ? "console" : who.getName());
+                return "§7Alarms acknowledged";
+            }
+            case "screen":
+                if (who instanceof net.minecraft.entity.player.EntityPlayerMP mp) com.dogpound.railmap.RailMap.NETWORK.sendTo(com.dogpound.railmap.network.PacketSettings.data(this), mp);
+                return "";
+            default: return null;
+        }
+    }
+
+    // ---- 12 V SigBus terminal: the console's WIRED page, Control Buttons, instruments ----
+    @Override public com.dogpound.railmap.wire.Terminal term() { return term; }
+    @Override public void gearChanged() { controlsChanged(); }
+    @Override public String gearState() { return endpointState(); }
+    @Override public void gearInfo(Map<String, Object> m) { m.put("mains", bigMains.what(this)); m.put("status", status); }
+    @Override public String wiredName() { return world == null ? kind.id : label(); }
+    @Override public com.dogpound.railmap.grid.Panel wiredPanel() { return layout().all; }
+    @Override public String wiredPress(String id, String who) { return com.dogpound.railmap.controls.IControlled.operate(this, id, null); }
+    @Override public int wiredState(String id) { return controlValue(id); }
+
+    // ---- the IN / OUT bays (zones zin / zout): the stockpile's two halves as chests ----
+    @Override public net.minecraft.inventory.IInventory storage(int k) { return k == 0 ? new StockView(this, stock, 0, "Deliveries") : k == 1 ? new StockView(this, stock, 9, "Output") : null; }
+    @Override public String storeName(int k) { return k == 0 ? "Deliveries" : "Output"; }
+    @Override public int storeSize(int k) { return 9; }
+    /** the stockpile was never dropped when an industry was broken: unchanged */
+    @Override public void dropAll() {}
+
+    @Override public NBTTagCompound getUpdateTag() { return writeToNBT(new NBTTagCompound()); }
+    @Override public net.minecraft.network.play.server.SPacketUpdateTileEntity getUpdatePacket() { return new net.minecraft.network.play.server.SPacketUpdateTileEntity(pos, 0, getUpdateTag()); }
+    @Override public void onDataPacket(net.minecraft.network.NetworkManager n, net.minecraft.network.play.server.SPacketUpdateTileEntity p) { readFromNBT(p.getNbtCompound()); }
 
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound t) {
@@ -304,6 +497,9 @@ public class TileIndustry extends TileEntity implements ITickable, ISettingsHold
         t.setLong("cycles", cycles); t.setLong("prosperity", prosperity);
         t.setInteger("progress", progress); t.setString("status", status);
         cfg.write(t);
+        ctl.write(t); term.write(t); bigMains.write(t);
+        if (station != null) station.write(t);
+        if (hvdc != null) hvdc.write(t);
         return t;
     }
 
@@ -316,5 +512,9 @@ public class TileIndustry extends TileEntity implements ITickable, ISettingsHold
         cycles = t.getLong("cycles"); prosperity = t.getLong("prosperity");
         progress = t.getInteger("progress"); status = t.getString("status");
         cfg.read(t);
+        ctl.read(t); term.read(t); bigMains.read(t);
+        unit();
+        if (station != null) station.read(t);
+        if (hvdc != null) hvdc.read(t);
     }
 }

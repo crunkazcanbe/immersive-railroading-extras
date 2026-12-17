@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/station_power_full"
+ "parent": "irextras:block/station_power_full",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.221, -2.647, 0], "scale": [0.397, 0.397, 0.397]}}
 }

@@ -1,0 +1,31 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "LSL",
+  "BPV",
+  "LSL"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:leather"
+  },
+  "S": {
+   "item": "irextras:part",
+   "data": 12
+  },
+  "B": {
+   "item": "irextras:bundled_cable"
+  },
+  "P": {
+   "item": "irextras:grid_cable"
+  },
+  "V": {
+   "item": "irextras:instrument_wire",
+   "data": 16
+  }
+ },
+ "result": {
+  "item": "irextras:trunk_cable",
+  "count": 4
+ }
+}

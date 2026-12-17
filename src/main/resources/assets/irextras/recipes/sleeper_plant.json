@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "HCH",
+  "FSF",
+  "PRP"
+ ],
+ "key": {
+  "H": {
+   "item": "irextras:part",
+   "data": 4
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "S": {
+   "item": "minecraft:cauldron"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "R": {
+   "item": "minecraft:concrete",
+   "data": 8
+  }
+ },
+ "result": {
+  "item": "irextras:sleeper_plant"
+ }
+}

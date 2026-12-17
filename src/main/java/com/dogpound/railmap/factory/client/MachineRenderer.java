@@ -51,14 +51,14 @@ public class MachineRenderer extends TileEntitySpecialRenderer<TileMachine> {
         PARTS.put(MachineType.SMELTER, new Part[0]);
         PARTS.put(MachineType.ASSEMBLY_LINE, new Part[]{new Part("press", 'B', 1, 0.5, 0, 1.5, 0.35f),
                 new Part("robot1", 'W', 1, 1.55, 0, 2.5, 50f), new Part("robot2", 'W', 1, -0.55, 0, 3.5, 50f)});
-        PARTS.put(MachineType.BULK_LOADER, new Part[]{new Part("chute", 'L', 1, 0, 0, 0, 1.6f)});
+        PARTS.put(MachineType.BULK_LOADER, new Part[]{new Part("chute", 'L', 1, 0, 0, 0, 2.4f)});
         PARTS.put(MachineType.UNLOADER, new Part[0]);
         PARTS.put(MachineType.BOREHOLE_PUMP, new Part[]{new Part("shaft", 'S', 2, 0.5, 0.5, 3.0, 14f)});
         PARTS.put(MachineType.WATER_TOWER, new Part[0]);
         PARTS.put(MachineType.OVERHEAD_LOADER, new Part[0]);
-        PARTS.put(MachineType.CAR_DUMPER, new Part[]{new Part("cradle", 'R', 2, -0.5, 2.0, 0, 1f)});
-        PARTS.put(MachineType.TANK_LOADER, new Part[]{new Part("arm", 'A', 2, 0, 47 / 16.0, 0, -70f)});
-        PARTS.put(MachineType.TANK_UNLOADER, new Part[]{new Part("arm", 'A', 2, 2 / 16.0, 9 / 16.0, 0, -60f)});
+        PARTS.put(MachineType.CAR_DUMPER, new Part[]{new Part("cradle", 'R', 2, -2.5, 2.875, 0, 1f)});
+        PARTS.put(MachineType.TANK_LOADER, new Part[]{new Part("arm", 'A', 2, 0, 5.30, 0, -80f)});
+        PARTS.put(MachineType.TANK_UNLOADER, new Part[]{new Part("arm", 'A', 2, 2 / 16.0, 9 / 16.0, 0, -90f)});
         PARTS.put(MachineType.COKE_OVEN, new Part[0]);
         PARTS.put(MachineType.BLAST_FURNACE, new Part[0]);
         PARTS.put(MachineType.REFINERY, new Part[0]);
@@ -271,7 +271,13 @@ public class MachineRenderer extends TileEntitySpecialRenderer<TileMachine> {
         GlStateManager.popMatrix();
 
         renderFluids(te, t, x, y, z, turns, light);
-        GridPanelRenderer.render(te, t.panel(), f, te.getWorld(), te.getPos(), x, y, z, pt);
+        com.dogpound.railmap.big.BigSpec sp = te.bigExpanded() ? te.bigSpec() : null;
+        if (sp == null) { GridPanelRenderer.render(te, t.panel(), f, te.getWorld(), te.getPos(), x, y, z, pt); return; }
+        if (te.pv("p12") == 0) return;                                             // full size without 12 V: the desk panel is dark
+        double up = sp.panelLift / 16.0, out = sp.panelDz / 16.0;                  // on the desk hood (north frame), turned like the plant
+        double ox = 0, oz = out;
+        for (int i = 0; i < turns; i++) { double nx = -oz, nz = ox; ox = nx; oz = nz; }
+        GridPanelRenderer.render(te, t.panel(), f, te.getWorld(), te.getPos(), x + ox, y + up, z + oz, pt);
     }
 
     // ---- live fluids ------------------------------------------------------------------------------------------

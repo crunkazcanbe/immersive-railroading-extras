@@ -16,8 +16,31 @@ import net.minecraft.util.math.BlockPos;
  * the next recompute. ponytail: greedy growth from this cell — an L-shaped arrangement can make
  * cells disagree about the rectangle; keep walls rectangular.
  */
-public class TileDisplayPanel extends TileRailDisplay {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileDisplayPanel extends TileRailDisplay implements com.dogpound.railmap.wire.IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     public static final int MAX_SIZE = 16;
+
+    // ---- her rule 2026-10-26: the wall's controller (bottom-left panel) carries the 12 V terminal and the 120 V mains
+    // (infra.GearSupply, from a grid cable touching that panel); every panel of the wall answers with the controller's
+    private final com.dogpound.railmap.wire.Terminal term = new com.dogpound.railmap.wire.Terminal();
+
+    @Override public com.dogpound.railmap.wire.Terminal term() { TileRailDisplay c = controller(); return c instanceof TileDisplayPanel p && p != this ? p.term : term; }
+    @Override public void gearChanged() { TileRailDisplay c = controller(); c.markDirty(); if (world != null && !world.isRemote) { IBlockState s = world.getBlockState(c.getPos()); world.notifyBlockUpdate(c.getPos(), s, s, 3); } }
+    @Override public String wiredName() { return "Map Screen"; }
+    @Override public String gearState() { return term().powered() ? cols() + " x " + rows() + " panel map screen" : "DARK - " + net.minecraft.util.text.TextFormatting.getTextWithoutFormattingCodes(term().status()); }
+
+    @Override
+    public void update() {
+        if (!world.isRemote && isController()) {
+            if (term.tick(world, pos, wiredName())) gearChanged();
+            if (!term.powered()) return;                               // dark: no scans either
+        }
+        super.update();
+    }
+
+    @Override public net.minecraft.nbt.NBTTagCompound writeToNBT(net.minecraft.nbt.NBTTagCompound t) { super.writeToNBT(t); term.write(t); return t; }
+    @Override public void readFromNBT(net.minecraft.nbt.NBTTagCompound t) { super.readFromNBT(t); term.read(t); }
 
     private BlockPos rectOrigin;   // controller position
     private int cols = 1, rows = 1;

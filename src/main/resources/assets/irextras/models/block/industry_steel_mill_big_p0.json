@@ -1,0 +1,292 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/industry_steel_mill_big_p1000.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_industry_steel_mill_big_p0",
+"particle": "irextras:blocks/bb_industry_steel_mill_big_p0"
+},
+"elements": [
+{
+"__comment": "crane bridge",
+"from": [
+-15.603,
+17.997,
+15.997
+],
+"to": [
+-3.997,
+19.603,
+18.003
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+3.5,
+6.5,
+4.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0.5,
+3.5,
+6.5,
+4.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+7.5,
+3.5,
+8.5,
+4.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+7.5,
+3.5,
+8.5,
+4.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+9.5,
+3.5,
+15.5,
+4.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+9.5,
+3.5,
+15.5,
+4.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "crane trolley",
+"from": [
+-11.018,
+15.382,
+16.182
+],
+"to": [
+-8.982,
+18.018,
+17.818
+],
+"faces": {
+"north": {
+"uv": [
+5.5,
+0.5,
+6.5,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+5.5,
+0.5,
+6.5,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+7.5,
+0.5,
+8.5,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+7.5,
+0.5,
+8.5,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+5.5,
+1.5,
+6.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "scrap bucket",
+"from": [
+-11.388,
+11.012,
+15.412
+],
+"to": [
+-8.612,
+15.388,
+18.588
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+0.5,
+2.0,
+2.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0.5,
+0.5,
+2.0,
+2.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+3.0,
+0.5,
+4.5,
+2.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+3.0,
+0.5,
+4.5,
+2.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+9.5,
+0.5,
+11.0,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+9.5,
+0.5,
+11.0,
+2.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

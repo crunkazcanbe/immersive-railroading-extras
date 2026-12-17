@@ -1,1 +1,3 @@
-{"parent": "irextras:block/station_master"}
+{"parent": "irextras:block/station_master",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.417, -1.667, 0], "scale": [0.521, 0.521, 0.521]}}
+}

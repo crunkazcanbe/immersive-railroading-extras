@@ -65,6 +65,27 @@ public class BlockWireChase extends Block {
                     : "§7Plugged the hole in the " + side.getName() + " face"), true);
             return true;
         }
+        boolean trunk = h.getItem() instanceof net.minecraft.item.ItemBlock ib && ib.getBlock() instanceof BlockTrunk bt && !bt.breakout;
+        if ((h.getItem() instanceof com.dogpound.railmap.grid.ItemPowerCable || trunk) && !pl.isSneaking()) {   // pull a power cable (or a trunk: its mains) through the wall
+            if (w.isRemote) return true;
+            String key;
+            if (trunk) key = BlockTrunk.SPEC;
+            else {
+                com.dogpound.railmap.grid.Elec.Spec sp = com.dogpound.railmap.grid.ItemPowerCable.spec(h);
+                key = sp == com.dogpound.railmap.grid.Elec.Spec.LEGACY ? "-" : sp.key();
+            }
+            if (t.hasPower() && !t.power.equals(key)) { pl.sendStatusMessage(new TextComponentString("§cThere's already a different power cable in this chase - break it out first"), true); return true; }
+            boolean pulled = !t.hasPower();
+            if (pulled) { t.power = key; if (!pl.capabilities.isCreativeMode) h.shrink(1); }
+            if (!t.hole(side)) t.setHole(side, true); else { t.sync(); t.gridSync(); }
+            w.playSound(null, p, SoundEvents.BLOCK_STONE_HIT, SoundCategory.BLOCKS, 0.8f, 1.3f);
+            pl.sendStatusMessage(new TextComponentString((pulled ? "§aPower cable pulled through the chase" : "§aCable gland") + "§7 - it comes out at the drilled holes (" + side.getName() + " face open)"), true);
+            for (EnumFacing f : EnumFacing.values()) {
+                if (w.getTileEntity(p.offset(f)) instanceof TileWireChase o && o.hasPower()) o.gridSync();
+                if (w.getBlockState(p.offset(f)).getBlock() instanceof BlockTrunk) BlockTrunk.gridSync(w, p.offset(f));
+            }
+            return true;
+        }
         if (h.getItem() instanceof ItemBlock ib && !(ib.getBlock() instanceof BlockWireChase) && !pl.isSneaking()) {
             if (w.isRemote) return true;
             t.camo = String.valueOf(ib.getBlock().getRegistryName()); t.camoMeta = ib.getMetadata(h.getMetadata());
@@ -88,11 +109,28 @@ public class BlockWireChase extends Block {
         return false;
     }
 
+    @Override @SuppressWarnings("deprecation")
+    public void neighborChanged(IBlockState s, World w, BlockPos p, net.minecraft.block.Block b, BlockPos from) {
+        if (!w.isRemote && w.getTileEntity(p) instanceof TileWireChase t && t.hasPower()) t.gridSync();
+    }
+
+    @Override
+    public void breakBlock(World w, BlockPos p, IBlockState s) {
+        if (!w.isRemote && w.getTileEntity(p) instanceof TileWireChase t && t.hasPower()) {
+            ItemStack c = new ItemStack(net.minecraft.block.Block.REGISTRY.getObject(new net.minecraft.util.ResourceLocation(RailMap.MODID, "grid_cable")));
+            if (!"-".equals(t.power)) com.dogpound.railmap.grid.ItemPowerCable.with(c, com.dogpound.railmap.grid.Elec.Spec.parse(t.power));
+            spawnAsEntity(w, p, c);
+            t.power = ""; t.gridSync();
+        }
+        super.breakBlock(w, p, s);
+    }
+
     @Override
     public void addInformation(ItemStack s, World w, List<String> t, ITooltipFlag f) {
         t.add("§7A wall with a cable chase inside: all wire colours + 12 V run hidden through it");
         t.add("§7Gauges, screens, buttons and gauge panels on it are wired in at the back");
         t.add("§7Right-click a face with Instrument Wire to drill a little hole (sneak to plug it): wire goes in there");
+        t.add("§7Right-click a face with a Power Cable to pull it through the wall: it joins cables / machines only at the holes");
         t.add("§7Right-click with any block to make it look like that block");
     }
 }

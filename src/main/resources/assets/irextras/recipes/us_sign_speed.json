@@ -1,0 +1,31 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "MDM",
+  " S ",
+  " S "
+ ],
+ "key": {
+  "M": [
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotIron"
+   },
+   {
+    "type": "forge:ore_dict",
+    "ore": "ingotSteel"
+   }
+  ],
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "dyeYellow"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "irextras:us_sign_speed",
+  "count": 3
+ }
+}

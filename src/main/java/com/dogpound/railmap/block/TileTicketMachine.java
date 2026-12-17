@@ -41,7 +41,9 @@ import java.util.Map;
  *       signal while a train is boarding (doors, lights, a departure bell).</li>
  * </ul>
  */
-public class TileTicketMachine extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileTicketMachine extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- working controls (requested feature): key a destination number on the keypad (1 = nearest station, as on the
     // touch screen's list), SINGLE / RETURN on the screen, OK or ENTER prints the ticket; MENU opens the full touch
     // screen, CALL TRAIN feeds the ticket in your hand, C / CLEAR / CANCEL / coin return clear the entry, HELP explains.

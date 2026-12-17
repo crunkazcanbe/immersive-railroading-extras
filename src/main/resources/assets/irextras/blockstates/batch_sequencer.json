@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:batch_sequencer"
+  },
+  "facing=east": {
+   "model": "irextras:batch_sequencer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:batch_sequencer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:batch_sequencer",
+   "y": 270
+  }
+ }
+}

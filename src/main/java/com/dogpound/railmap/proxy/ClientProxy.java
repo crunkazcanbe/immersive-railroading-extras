@@ -42,6 +42,8 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(com.dogpound.railmap.client.CabDisplay.class);
         MinecraftForge.EVENT_BUS.register(com.dogpound.railmap.client.GridSounds.class);
         com.dogpound.railmap.client.CabDisplay.initKeys();
+        com.dogpound.railmap.guide.client.GuideClient.init();   // the Engineer's Handbook: G key, item opener
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("create")) com.dogpound.railmap.compat.create.CreateCompatClient.init();   // 12-12 compat
         MinecraftForge.EVENT_BUS.register(new com.dogpound.railmap.signs.SignRender());
         ClientRegistry.bindTileEntitySpecialRenderer(TileDisplayPanel.class, new DisplayPanelRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.block.TileFreightOffice.class, new com.dogpound.railmap.client.render.FreightOfficeRenderer());
@@ -76,6 +78,7 @@ public class ClientProxy extends CommonProxy {
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.wire.TileGaugePanel.class, new com.dogpound.railmap.client.render.WireRenderers.Panel());
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.wire.TileWireChase.class, new com.dogpound.railmap.client.render.WireRenderers.Chase());
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.signal.TileRailSign.class, new com.dogpound.railmap.client.render.RailSignRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.ussigns.TileUsSign.class, new com.dogpound.railmap.client.render.UsSignRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.block.TileWayside.Scale.class,
                 new com.dogpound.railmap.client.render.WaysideRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(com.dogpound.railmap.block.TileWayside.Aei.class,
@@ -143,7 +146,7 @@ public class ClientProxy extends CommonProxy {
             ModelLoader.setCustomModelResourceLocation(com.dogpound.railmap.proxy.CommonProxy.instrumentWire, c, new ModelResourceLocation(com.dogpound.railmap.proxy.CommonProxy.instrumentWire.getRegistryName(), "inventory"));
         for (net.minecraft.item.Item it : new net.minecraft.item.Item[]{com.dogpound.railmap.proxy.CommonProxy.workPermit, com.dogpound.railmap.proxy.CommonProxy.lotoKey, com.dogpound.railmap.proxy.CommonProxy.studyLaptop})
             ModelLoader.setCustomModelResourceLocation(it, 0, new ModelResourceLocation(it.getRegistryName(), "inventory"));
-        for (net.minecraft.item.Item it : new net.minecraft.item.Item[]{com.dogpound.railmap.proxy.CommonProxy.screwdriver, com.dogpound.railmap.proxy.CommonProxy.padlock, com.dogpound.railmap.proxy.CommonProxy.substationKit})
+        for (net.minecraft.item.Item it : new net.minecraft.item.Item[]{com.dogpound.railmap.proxy.CommonProxy.screwdriver, com.dogpound.railmap.proxy.CommonProxy.padlock, com.dogpound.railmap.proxy.CommonProxy.substationKit, com.dogpound.railmap.proxy.CommonProxy.tractionKit})
             ModelLoader.setCustomModelResourceLocation(it, 0, new ModelResourceLocation(it.getRegistryName(), "inventory"));
         ModelLoader.setCustomModelResourceLocation(railMap, 0,
                 new ModelResourceLocation(railMap.getRegistryName(), "inventory"));
@@ -184,6 +187,15 @@ public class ClientProxy extends CommonProxy {
     public void openScaleGui(net.minecraft.util.math.BlockPos pos, String what, float scale) {
         net.minecraft.client.Minecraft.getMinecraft().displayGuiScreen(
                 new com.dogpound.railmap.client.gui.GuiScale(pos, what, scale));
+    }
+
+    @Override
+    public void openPlcGui(int kind, net.minecraft.util.math.BlockPos pos) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
+        net.minecraft.tileentity.TileEntity t = mc.world == null ? null : mc.world.getTileEntity(pos);
+        if (kind == 0 && t instanceof com.dogpound.railmap.program.TileLogicController c) mc.displayGuiScreen(new com.dogpound.railmap.client.gui.GuiGraphEditor(c));
+        else if (kind == 1 && t instanceof com.dogpound.railmap.safety.TilePanelElement e) mc.displayGuiScreen(new com.dogpound.railmap.client.gui.GuiPanelPart(e));
+        else if (kind == 2 && t instanceof com.dogpound.railmap.program.TileTouchScreen s) mc.displayGuiScreen(new com.dogpound.railmap.client.gui.GuiTouchScreen(s));
     }
 
     @Override

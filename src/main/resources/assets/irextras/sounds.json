@@ -30646,5 +30646,365 @@
     "stream": false
    }
   ]
+ },
+ "voice.lj.detector": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/detector",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.milepost": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/milepost",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.defect": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/defect",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.defects": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/defects",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.total": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/total",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.axles": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/axles",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.axle": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/axle",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.temperature": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/temperature",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.degrees": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/degrees",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.degree": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/degree",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.repeat": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/repeat",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.dragging": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/dragging",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.excessive": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/excessive",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.restricting": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/restricting",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.medium": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/medium",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.diverging": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/diverging",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.advance": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/advance",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.kilometres": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/kilometres",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.kilometers": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/kilometers",
+    "stream": false
+   }
+  ]
+ },
+ "voice.lj.bound": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/lj/bound",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.detector": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/detector",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.milepost": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/milepost",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.defect": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/defect",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.defects": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/defects",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.total": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/total",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.axles": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/axles",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.axle": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/axle",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.temperature": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/temperature",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.degrees": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/degrees",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.degree": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/degree",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.repeat": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/repeat",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.dragging": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/dragging",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.excessive": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/excessive",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.restricting": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/restricting",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.medium": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/medium",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.diverging": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/diverging",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.advance": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/advance",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.kilometres": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/kilometres",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.kilometers": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/kilometers",
+    "stream": false
+   }
+  ]
+ },
+ "voice.cori.bound": {
+  "subtitle": "irextras.sub.voice",
+  "sounds": [
+   {
+    "name": "irextras:voice/cori/bound",
+    "stream": false
+   }
+  ]
  }
 }

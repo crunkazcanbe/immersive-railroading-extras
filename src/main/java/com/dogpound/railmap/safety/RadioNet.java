@@ -62,6 +62,7 @@ public final class RadioNet {
             territory = true;
             if (!m.healthy()) continue;
             double r = rssi(w, m, x, y, z);
+            if (com.dogpound.railmap.net7.Net7.ci(w, m, r, x, y, z) < com.dogpound.railmap.net7.Net7.CI_MIN) continue;   // batch 7 G: co-channel interference
             if (r > br) { br = r; best = m; }
         }
         return new Object[]{br >= THRESHOLD ? best : null, br, territory};

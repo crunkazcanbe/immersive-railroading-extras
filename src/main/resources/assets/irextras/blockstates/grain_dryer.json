@@ -1,18 +1,33 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,formed=false": {
    "model": "irextras:grain_dryer"
   },
-  "facing=east": {
+  "facing=north,formed=true": {
+   "model": "irextras:grain_dryer_console"
+  },
+  "facing=east,formed=false": {
    "model": "irextras:grain_dryer",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,formed=true": {
+   "model": "irextras:grain_dryer_console",
+   "y": 90
+  },
+  "facing=south,formed=false": {
    "model": "irextras:grain_dryer",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,formed=true": {
+   "model": "irextras:grain_dryer_console",
+   "y": 180
+  },
+  "facing=west,formed=false": {
    "model": "irextras:grain_dryer",
+   "y": 270
+  },
+  "facing=west,formed=true": {
+   "model": "irextras:grain_dryer_console",
    "y": 270
   }
  }

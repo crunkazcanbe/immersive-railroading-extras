@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:recovery_calculator"
+  },
+  "facing=east": {
+   "model": "irextras:recovery_calculator",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:recovery_calculator",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:recovery_calculator",
+   "y": 270
+  }
+ }
+}

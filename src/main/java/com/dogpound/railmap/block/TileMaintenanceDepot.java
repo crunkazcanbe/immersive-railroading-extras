@@ -11,7 +11,9 @@ import net.minecraft.util.ITickable;
  * between 8 and 10 bar on 12 V and the repair tools use air (no repairs under 5 bar, the gauge shows it); the column
  * jack raises / lowers on its buttons (E-stop halts it) and a unit on a fully raised jack is repaired twice as fast.
  */
-public class TileMaintenanceDepot extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileMaintenanceDepot extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- 12 V terminal (requested feature): needs 12 V DC instrument power; with none it is no repairs
     private final com.dogpound.railmap.wire.Terminal term = new com.dogpound.railmap.wire.Terminal();
     @Override public com.dogpound.railmap.wire.Terminal term() { return term; }

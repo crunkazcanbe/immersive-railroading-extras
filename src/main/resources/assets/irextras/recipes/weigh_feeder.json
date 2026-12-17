@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "HHH",
+  "BCB",
+  "IPI"
+ ],
+ "key": {
+  "H": {
+   "item": "minecraft:hopper"
+  },
+  "B": {
+   "item": "minecraft:rail"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 3
+  }
+ },
+ "result": {
+  "item": "irextras:weigh_feeder"
+ }
+}

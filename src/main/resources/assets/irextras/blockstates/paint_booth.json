@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,formed=false": {
+   "model": "irextras:paint_booth"
+  },
+  "facing=north,formed=true": {
+   "model": "irextras:paint_booth_console"
+  },
+  "facing=east,formed=false": {
+   "model": "irextras:paint_booth",
+   "y": 90
+  },
+  "facing=east,formed=true": {
+   "model": "irextras:paint_booth_console",
+   "y": 90
+  },
+  "facing=south,formed=false": {
+   "model": "irextras:paint_booth",
+   "y": 180
+  },
+  "facing=south,formed=true": {
+   "model": "irextras:paint_booth_console",
+   "y": 180
+  },
+  "facing=west,formed=false": {
+   "model": "irextras:paint_booth",
+   "y": 270
+  },
+  "facing=west,formed=true": {
+   "model": "irextras:paint_booth_console",
+   "y": 270
+  }
+ }
+}

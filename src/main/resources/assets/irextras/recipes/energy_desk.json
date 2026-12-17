@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SCS",
+  "KMK",
+  "PRP"
+ ],
+ "key": {
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "K": {
+   "item": "irextras:part",
+   "data": 18
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 21
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "irextras:energy_desk"
+ }
+}

@@ -60,6 +60,19 @@ public class BlockPort extends Block implements ITileEntityProvider {
     @Override
     public void addInformation(ItemStack s, World w, List<String> t, ITooltipFlag f) { t.add("§7" + kind.tip); }
 
+    /** a part a full-size expand put there for free gives nothing back when broken (no dupes) */
+    @Override
+    public void getDrops(net.minecraft.util.NonNullList<net.minecraft.item.ItemStack> drops, net.minecraft.world.IBlockAccess w, BlockPos p, IBlockState s, int fortune) {
+        if (BlockCasing.freebie(w, p)) return;
+        super.getDrops(drops, w, p, s, fortune);
+    }
+
+    @Override
+    public void onBlockAdded(World w, BlockPos p, IBlockState s) {
+        if (!w.isRemote) com.dogpound.railmap.factory.machine.IndustryData.get(w).setPlaced(p, false);   // a stale mark never eats a bought part
+        super.onBlockAdded(w, p, s);
+    }
+
     @Override
     public void breakBlock(World w, BlockPos p, IBlockState s) {
         BlockCasing.unformOwner(w, p);

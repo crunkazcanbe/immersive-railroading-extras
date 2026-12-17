@@ -71,6 +71,13 @@ public final class Disruptions {
     private static final Map<Integer, List<Incident>> BY_DIM = new HashMap<>();
     private static final Map<UUID, Integer> DELAY = new HashMap<>();          // seconds late, per driverless train
     private static final Map<UUID, Long> NO_POWER_SINCE = new HashMap<>();
+    /** 12-12: other mods' wrecked vehicles per dimension, refreshed every pass */
+    private static final Map<Integer, Map<UUID, com.dogpound.railmap.api.Transport.Vehicle>> FOREIGN = new HashMap<>();
+
+    private static int dimOf(Incident in) {
+        for (Map.Entry<Integer, List<Incident>> e : BY_DIM.entrySet()) if (e.getValue().contains(in)) return e.getKey();
+        return 0;
+    }
     private static int nextId = 1;
     /** bumps when the blocked line changes: driverless trains replan their routes */
     private static int version;
@@ -79,7 +86,7 @@ public final class Disruptions {
 
     public static List<Incident> incidents(int dim) { return BY_DIM.getOrDefault(dim, Collections.emptyList()); }
 
-    public static int delaySeconds(UUID train) { return DELAY.getOrDefault(train, 0); }
+    public static int delaySeconds(UUID train) { return Math.max(DELAY.getOrDefault(train, 0), Timetabling.lateSeconds(train)); }   // R4: + timetable lateness
 
     // ---- once a second (from the autopilot pass) -------------------------------------------
 
@@ -93,6 +100,10 @@ public final class Disruptions {
         cam72cam.mod.world.World umc = cam72cam.mod.world.World.get(world);
         Map<UUID, EntityMoveableRollingStock> all = new HashMap<>();
         for (EntityMoveableRollingStock s : umc.getEntities(EntityMoveableRollingStock.class)) if (!s.isDead()) all.put(s.getUUID(), s);
+        Map<UUID, com.dogpound.railmap.api.Transport.Vehicle> other = new HashMap<>();   // 12-12: other mods' wrecks (Traincraft)
+        try { for (com.dogpound.railmap.api.Transport.Vehicle v : com.dogpound.railmap.api.Transport.wayside(world)) if (v.uuid != null && v.wreck != 0) other.put(v.uuid, v); }
+        catch (RuntimeException | LinkageError ignored) { }
+        FOREIGN.put(dim, other);
 
         // wrecks: every wrecked car joins an incident (cars of one pile-up share it)
         for (EntityMoveableRollingStock s : all.values()) {
@@ -112,6 +123,22 @@ public final class Disruptions {
                 in.stock.add(s.getUUID());
                 spread(in, all);
             }
+        }
+
+        for (com.dogpound.railmap.api.Transport.Vehicle v : other.values()) {           // 12-12: a Traincraft wreck blocks the line the same way
+            Incident in = find(list, v.uuid);
+            if (in != null) continue;
+            for (Incident o : list) if (o.kind == Kind.WRECK && o.blocking() && o.near(v.x, v.y, v.z, 12)) { in = o; break; }
+            if (in == null) {
+                in = new Incident(nextId++, Kind.WRECK, now);
+                in.phase = RailMapConfig.recoveryCrewSeconds > 0 ? Phase.REPORTED : Phase.WORKING;
+                in.what = v.name + " (" + com.dogpound.railmap.api.Transport.adapter(v.adapter).label() + ")";
+                list.add(in);
+                alarm(world, "§cWRECK: " + in.what + " " + state(v.wreck) + " - line blocked (incident #" + in.id + ")", new Vec3d(v.x, v.y, v.z));
+                version++;
+            }
+            in.stock.add(v.uuid);
+            spread(in, all);
         }
 
         // stranded trains: a driverless train standing with no power blocks its line
@@ -137,7 +164,7 @@ public final class Disruptions {
         for (Iterator<Incident> it = list.iterator(); it.hasNext(); ) {
             Incident in = it.next();
             in.held.removeIf(u -> !data.trains().containsKey(u));            // back to manual / gone: not waiting any more
-            in.stock.removeIf(u -> !all.containsKey(u) && in.kind == Kind.WRECK);   // scrapped / picked up
+            in.stock.removeIf(u -> !all.containsKey(u) && !other.containsKey(u) && in.kind == Kind.WRECK);   // scrapped / picked up / back on the rails
             if (in.blocking()) step(world, in, all, now);
             if (in.phase == Phase.CLEAR) {
                 // release the held trains one at a time, nearest first (they were queued in arrival order)
@@ -173,7 +200,9 @@ public final class Disruptions {
         // wrecks still on the ground
         List<EntityMoveableRollingStock> wrecked = new ArrayList<>();
         for (UUID u : in.stock) { EntityMoveableRollingStock s = all.get(u); if (s != null && s.wreck != 0) wrecked.add(s); }
-        if (wrecked.isEmpty()) {
+        List<com.dogpound.railmap.api.Transport.Vehicle> otherWrecks = new ArrayList<>();
+        for (UUID u : in.stock) { com.dogpound.railmap.api.Transport.Vehicle v = FOREIGN.getOrDefault(world.provider.getDimension(), Collections.emptyMap()).get(u); if (v != null) otherWrecks.add(v); }
+        if (wrecked.isEmpty() && otherWrecks.isEmpty()) {
             clear(world, in, now, in.phase == Phase.WORKING ? "the recovery crew cleared " + in.what : in.what + " is back on the rails");
             return;
         }
@@ -191,10 +220,20 @@ public final class Disruptions {
                     in.phase = Phase.WORKING;
                     in.phaseAt = now;
                     in.nextWork = now + com.dogpound.railmap.incident.IncidentHooks.workSeconds(world, in, RailMapConfig.recoveryWorkSeconds) * 20L;
-                    alarm(world, "Recovery crew on site at incident #" + in.id + ": " + wrecked.size() + " car(s) to clear", null);
+                    alarm(world, "Recovery crew on site at incident #" + in.id + ": " + (wrecked.size() + otherWrecks.size()) + " car(s) to clear", null);
                 }
                 break;
             case WORKING: {
+                if (wrecked.isEmpty()) {                                              // 12-12: only other mods' cars left
+                    if (now < in.nextWork) break;
+                    com.dogpound.railmap.api.Transport.Vehicle v = otherWrecks.get(0);
+                    com.dogpound.railmap.api.Transport.Adapter a = com.dogpound.railmap.api.Transport.adapter(v.adapter);
+                    String did = "";
+                    try { did = a == null ? "" : a.crewStep(world, v); } catch (RuntimeException | LinkageError ignored) { }
+                    if (!did.isEmpty()) alarm(world, "Incident #" + in.id + ": " + v.name + " " + did, null);
+                    in.nextWork = now + com.dogpound.railmap.incident.IncidentHooks.workSeconds(world, in, RailMapConfig.recoveryWorkSeconds) * 20L;
+                    break;
+                }
                 EntityMoveableRollingStock s = wrecked.get(0);
                 try {
                     cam72cam.immersiverailroading.wreck.Wrecks.crewEffects(s, s.wreck >= 2);
@@ -232,8 +271,9 @@ public final class Disruptions {
         List<Vec3d> ps = new ArrayList<>();
         for (UUID u : in.stock) {
             EntityMoveableRollingStock s = all.get(u);
-            if (s == null) continue;
-            Vec3d p = s.getPosition();
+            com.dogpound.railmap.api.Transport.Vehicle v = s != null ? null : FOREIGN.getOrDefault(dimOf(in), Collections.emptyMap()).get(u);
+            if (s == null && v == null) continue;
+            Vec3d p = s != null ? s.getPosition() : new Vec3d(v.x, v.y, v.z);
             ps.add(p);
             sx += p.x; sy += p.y; sz += p.z; n++;
         }

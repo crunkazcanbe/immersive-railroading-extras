@@ -97,6 +97,8 @@ public class TilePlatformPanel extends DepotTile {
             if (s instanceof EntityCoupleableRollingStock c) { Locomotive l = Autopilot.find(w, me); if (l != null) try { mine = l.getTrain().contains(c); } catch (RuntimeException ignored) { } }
             if (!mine) return true;
         }
+        for (com.dogpound.railmap.graph.TrainNode t : com.dogpound.railmap.server.TrainTracker.latest(w))   // 12-12: a Traincraft / Create train standing there
+            if (t.foreign && p.distanceSqToCenter(t.x, t.y, t.z) <= 64) return true;
         return false;
     }
 
@@ -109,6 +111,8 @@ public class TilePlatformPanel extends DepotTile {
             if (s.getUUID().equals(me) || p.distanceSqToCenter(v.x, v.y, v.z) > 24 * 24) continue;
             if (s.getCurrentSpeed() != null && Math.abs(s.getCurrentSpeed().metric()) > 2) return true;
         }
+        for (com.dogpound.railmap.graph.TrainNode t : com.dogpound.railmap.server.TrainTracker.latest(w))   // 12-12: other mods' trains
+            if (t.foreign && Math.abs(t.speedKmh) > 2 && p.distanceSqToCenter(t.x, t.y, t.z) <= 24 * 24) return true;
         return false;
     }
 

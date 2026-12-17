@@ -1,0 +1,223 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/sheet_metal_shop_big_p1021.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_sheet_metal_shop_big_p9",
+"particle": "irextras:blocks/bb_sheet_metal_shop_big_p9"
+},
+"elements": [
+{
+"__comment": "plating hoist",
+"from": [
+-11.388,
+6.212,
+14.212
+],
+"to": [
+-10.012,
+8.988,
+15.188
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+1.0,
+2.0,
+4.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+1.0,
+2.0,
+4.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+4.0,
+1.0,
+5.0,
+4.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+4.0,
+1.0,
+5.0,
+4.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+7.0,
+1.0,
+8.0,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+7.0,
+1.0,
+8.0,
+2.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "barrel rack",
+"from": [
+-11.018,
+4.782,
+14.382
+],
+"to": [
+-10.382,
+6.218,
+15.018
+],
+"faces": {
+"north": {
+"uv": [
+10.0,
+1.0,
+11.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+10.0,
+1.0,
+11.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+10.0,
+1.0,
+11.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+10.0,
+1.0,
+11.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+13.0,
+1.0,
+14.0,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+13.0,
+1.0,
+14.0,
+2.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

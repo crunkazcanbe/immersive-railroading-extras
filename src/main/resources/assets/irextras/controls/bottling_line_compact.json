@@ -1,0 +1,1071 @@
+{
+ "title": "bottling_line",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 0.43,
+   "title": "LINE CONTROL",
+   "controls": [
+    {
+     "id": "stat",
+     "t": "digits",
+     "u": 16.9,
+     "v": 5.95,
+     "w": 8.6,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "bpm",
+     "t": "digits",
+     "u": 19.2,
+     "v": 5.2,
+     "w": 4.0,
+     "h": 0.5,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "prod",
+     "t": "digits",
+     "u": 14.6,
+     "v": 5.2,
+     "w": 4.2,
+     "h": 0.5,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "good",
+     "t": "digits",
+     "u": 19.2,
+     "v": 4.65,
+     "w": 4.0,
+     "h": 0.42,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "rejd",
+     "t": "digits",
+     "u": 14.6,
+     "v": 4.65,
+     "w": 4.2,
+     "h": 0.42,
+     "col": "ff6060",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_speed",
+     "t": "gauge",
+     "u": 11.2,
+     "v": 5.4,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "f2f0e6",
+     "label": "SPEED",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.2,
+     "v": 4.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SPEED"
+    },
+    {
+     "id": "g_temp",
+     "t": "gauge",
+     "u": 9.4,
+     "v": 5.4,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "f2f0e6",
+     "label": "WASH C",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.4,
+     "v": 4.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WASH C"
+    },
+    {
+     "id": "g_bowl",
+     "t": "gauge",
+     "u": 7.6,
+     "v": 5.4,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "f2f0e6",
+     "label": "WATER",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.6,
+     "v": 4.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WATER"
+    },
+    {
+     "id": "g_co2",
+     "t": "gauge",
+     "u": 5.8,
+     "v": 5.4,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "f2f0e6",
+     "label": "CO2",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.8,
+     "v": 4.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CO2"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 21.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 21.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 20.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "30e060",
+     "label": "480V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 20.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "480V"
+    },
+    {
+     "id": "run",
+     "t": "lamp",
+     "u": 19.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "30e060",
+     "label": "RUN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUN"
+    },
+    {
+     "id": "starv",
+     "t": "lamp",
+     "u": 18.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "ffb020",
+     "label": "STARVED",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 18.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "STARVED"
+    },
+    {
+     "id": "full",
+     "t": "lamp",
+     "u": 17.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "ffb020",
+     "label": "FULL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 17.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FULL"
+    },
+    {
+     "id": "rejl",
+     "t": "lamp",
+     "u": 16.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "ff2020",
+     "label": "REJ HI",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 16.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "REJ HI"
+    },
+    {
+     "id": "jaml",
+     "t": "lamp",
+     "u": 15.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "ff2020",
+     "label": "JAM",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 15.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "JAM"
+    },
+    {
+     "id": "webl",
+     "t": "lamp",
+     "u": 14.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "ff2020",
+     "label": "WEB",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WEB"
+    },
+    {
+     "id": "co2l",
+     "t": "lamp",
+     "u": 13.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "ffb020",
+     "label": "CO2 LO",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CO2 LO"
+    },
+    {
+     "id": "heatok",
+     "t": "lamp",
+     "u": 12.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "30e060",
+     "label": "HOT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOT"
+    },
+    {
+     "id": "chillok",
+     "t": "lamp",
+     "u": 11.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "8ad4ff",
+     "label": "CHILL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CHILL"
+    },
+    {
+     "id": "cipl",
+     "t": "lamp",
+     "u": 10.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "8ad4ff",
+     "label": "CIP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CIP"
+    },
+    {
+     "id": "deliv",
+     "t": "lamp",
+     "u": 9.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "30e060",
+     "label": "DELIV"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DELIV"
+    },
+    {
+     "id": "estl",
+     "t": "lamp",
+     "u": 8.2,
+     "v": 3.9,
+     "w": 0.32,
+     "h": 0.32,
+     "col": "ff2020",
+     "label": "ESTOP",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.2,
+     "v": 3.39,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ESTOP"
+    },
+    {
+     "id": "t_wash",
+     "t": "tile",
+     "u": 20.4,
+     "v": 6.75,
+     "w": 1.8,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "WASH"
+    },
+    {
+     "id": "t_fill",
+     "t": "tile",
+     "u": 18.4,
+     "v": 6.75,
+     "w": 1.8,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "FILL"
+    },
+    {
+     "id": "t_cap",
+     "t": "tile",
+     "u": 16.4,
+     "v": 6.75,
+     "w": 1.8,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "CAP"
+    },
+    {
+     "id": "t_lab",
+     "t": "tile",
+     "u": 14.4,
+     "v": 6.75,
+     "w": 1.8,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "LABEL"
+    },
+    {
+     "id": "t_pack",
+     "t": "tile",
+     "u": 12.4,
+     "v": 6.75,
+     "w": 1.8,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "PACK"
+    },
+    {
+     "id": "s_speed",
+     "t": "selector",
+     "u": 21.0,
+     "v": 2.3,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "202020",
+     "label": "BPM",
+     "pos": [
+      "30",
+      "60",
+      "90",
+      "120"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 21.0,
+     "v": 1.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BPM"
+    },
+    {
+     "id": "s_prod",
+     "t": "selector",
+     "u": 19.6,
+     "v": 2.3,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "202020",
+     "label": "PRODUCT",
+     "pos": [
+      "WATER",
+      "LEMON",
+      "COLA",
+      "APPLE",
+      "MELON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.6,
+     "v": 1.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PRODUCT"
+    },
+    {
+     "id": "s_fill",
+     "t": "selector",
+     "u": 18.2,
+     "v": 2.3,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "202020",
+     "label": "FILL ML",
+     "pos": [
+      "320",
+      "330",
+      "340"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 18.2,
+     "v": 1.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FILL ML"
+    },
+    {
+     "id": "s_co2",
+     "t": "selector",
+     "u": 16.8,
+     "v": 2.3,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "202020",
+     "label": "CO2 VOL",
+     "pos": [
+      "2.5",
+      "3.0",
+      "3.5",
+      "4.0"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 16.8,
+     "v": 1.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CO2 VOL"
+    },
+    {
+     "id": "s_torque",
+     "t": "selector",
+     "u": 15.4,
+     "v": 2.3,
+     "w": 0.75,
+     "h": 0.75,
+     "col": "202020",
+     "label": "TORQUE",
+     "pos": [
+      "LOW",
+      "STD",
+      "HIGH"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 15.4,
+     "v": 1.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TORQUE"
+    },
+    {
+     "id": "k_run",
+     "t": "key",
+     "u": 14.0,
+     "v": 2.3,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "c0a040",
+     "label": "RUN",
+     "pos": [
+      "OFF",
+      "RUN"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.0,
+     "v": 1.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUN"
+    },
+    {
+     "id": "k_heat",
+     "t": "key",
+     "u": 12.8,
+     "v": 2.3,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "c0a040",
+     "label": "HEAT",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.8,
+     "v": 1.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HEAT"
+    },
+    {
+     "id": "k_chill",
+     "t": "key",
+     "u": 11.6,
+     "v": 2.3,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "c0a040",
+     "label": "CHILL",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.6,
+     "v": 1.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CHILL"
+    },
+    {
+     "id": "k_deliv",
+     "t": "key",
+     "u": 10.4,
+     "v": 2.3,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "c0a040",
+     "label": "AUTO DLV",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.4,
+     "v": 1.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AUTO DLV"
+    },
+    {
+     "id": "start",
+     "t": "push",
+     "u": 9.0,
+     "v": 2.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "1fa34a",
+     "label": "START"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.0,
+     "v": 1.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "START"
+    },
+    {
+     "id": "stop",
+     "t": "push",
+     "u": 8.05,
+     "v": 2.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "c02020",
+     "label": "STOP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.05,
+     "v": 1.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "STOP"
+    },
+    {
+     "id": "cip",
+     "t": "push",
+     "u": 7.1,
+     "v": 2.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "20a0c0",
+     "label": "CIP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.1,
+     "v": 1.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CIP"
+    },
+    {
+     "id": "clrjam",
+     "t": "push",
+     "u": 9.0,
+     "v": 1.3,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "c08010",
+     "label": "JAM"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.0,
+     "v": 0.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "JAM"
+    },
+    {
+     "id": "rstlbl",
+     "t": "push",
+     "u": 8.05,
+     "v": 1.3,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "c08010",
+     "label": "LABEL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.05,
+     "v": 0.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LABEL"
+    },
+    {
+     "id": "co2cyl",
+     "t": "push",
+     "u": 7.1,
+     "v": 1.3,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "505860",
+     "label": "CO2"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.1,
+     "v": 0.65,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CO2"
+    },
+    {
+     "id": "deliver",
+     "t": "push",
+     "u": 21.0,
+     "v": 1.05,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "1fa34a",
+     "label": "DELIVER"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 21.0,
+     "v": 0.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DELIVER"
+    },
+    {
+     "id": "rcount",
+     "t": "push",
+     "u": 19.8,
+     "v": 1.05,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "505860",
+     "label": "R.CNT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.8,
+     "v": 0.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "R.CNT"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 18.6,
+     "v": 1.05,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "f0d020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 18.6,
+     "v": 0.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 17.4,
+     "v": 1.05,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 17.4,
+     "v": 0.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 16.2,
+     "v": 1.05,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 16.2,
+     "v": 0.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "m_estop",
+     "t": "mushroom",
+     "u": 5.4,
+     "v": 2.3,
+     "w": 1.4,
+     "h": 1.4,
+     "col": "d01818",
+     "label": "E-STOP"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 2.83,
+   "title": "STATION DISPLAYS",
+   "controls": [
+    {
+     "id": "temps",
+     "t": "digits",
+     "u": 25.2,
+     "v": 4.4,
+     "w": 3.2,
+     "h": 0.5,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "cases",
+     "t": "digits",
+     "u": -13.0,
+     "v": 4.4,
+     "w": 4.4,
+     "h": 0.5,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 3.23,
+   "title": "LABELLER DISPLAY",
+   "controls": [
+    {
+     "id": "fill",
+     "t": "digits",
+     "u": -1.7,
+     "v": 4.6,
+     "w": 4.0,
+     "h": 0.5,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 2.2,
+   "title": "LINE STORES",
+   "controls": [
+    {
+     "id": "zwat",
+     "t": "zone",
+     "u": 29.5,
+     "v": 2.9,
+     "w": 4.2,
+     "h": 3.8,
+     "col": "000000",
+     "label": "WATER"
+    },
+    {
+     "id": "zrej",
+     "t": "zone",
+     "u": 2.8,
+     "v": 2.3,
+     "w": 2.4,
+     "h": 4.4,
+     "col": "000000",
+     "label": "REJECTS"
+    },
+    {
+     "id": "zout",
+     "t": "zone",
+     "u": -8.4,
+     "v": 2.9,
+     "w": 4.4,
+     "h": 4.6,
+     "col": "000000",
+     "label": "CASES OUT"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 3.8,
+   "title": "MAGAZINE + HOPPERS",
+   "controls": [
+    {
+     "id": "zbot",
+     "t": "zone",
+     "u": 28.7,
+     "v": 17.6,
+     "w": 5.4,
+     "h": 1.6,
+     "col": "000000",
+     "label": "BOTTLES"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 7.3,
+   "title": "HOPPERS",
+   "controls": [
+    {
+     "id": "zing",
+     "t": "zone",
+     "u": 16.5,
+     "v": 18.8,
+     "w": 3.4,
+     "h": 2.6,
+     "col": "000000",
+     "label": "INGREDIENTS"
+    },
+    {
+     "id": "zcap",
+     "t": "zone",
+     "u": 4.8,
+     "v": 19.6,
+     "w": 3.2,
+     "h": 3.6,
+     "col": "000000",
+     "label": "CAPS + LABELS"
+    }
+   ]
+  }
+ ]
+}

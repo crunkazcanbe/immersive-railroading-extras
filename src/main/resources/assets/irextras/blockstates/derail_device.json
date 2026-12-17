@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,on=true": {
+   "model": "irextras:derail_device_on"
+  },
+  "facing=east,on=true": {
+   "model": "irextras:derail_device_on",
+   "y": 90
+  },
+  "facing=south,on=true": {
+   "model": "irextras:derail_device_on",
+   "y": 180
+  },
+  "facing=west,on=true": {
+   "model": "irextras:derail_device_on",
+   "y": 270
+  },
+  "facing=north,on=false": {
+   "model": "irextras:derail_device_off"
+  },
+  "facing=east,on=false": {
+   "model": "irextras:derail_device_off",
+   "y": 90
+  },
+  "facing=south,on=false": {
+   "model": "irextras:derail_device_off",
+   "y": 180
+  },
+  "facing=west,on=false": {
+   "model": "irextras:derail_device_off",
+   "y": 270
+  }
+ }
+}

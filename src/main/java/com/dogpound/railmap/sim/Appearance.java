@@ -50,6 +50,7 @@ public final class Appearance {
             }
             int col = -1;
             if (c != null && c.livery == 1) col = colour(cd, s, trainColour);
+            else if (c != null && c.livery == 2 && c.liveryRgb >= 0) col = c.liveryRgb;          // batch 8 #20 paint shop colour
             int rgb = rgb(tint(DepotTicker.live(s.getUUID()), c, col));
             if (rgb == 0xFFFFFF) continue;
             out.add(new int[]{s.getId(), rgb});
@@ -121,6 +122,6 @@ public final class Appearance {
         SimData.Car c = SimData.get(mc).peek(s.getUUID());
         FleetData.Unit u = DepotTicker.live(s.getUUID());
         return String.format(Locale.ROOT, "dirt %d %% · paint %d %% weathered · body %d %% damaged · %s livery", Math.round(dirt(u) * 100), Math.round(weather(u, c) * 100),
-                Math.round(c == null ? 0 : c.body), c != null && c.livery == 1 ? "company" : "builder's");
+                Math.round(c == null ? 0 : c.body), c != null && c.livery == 1 ? "company" : c != null && c.livery == 2 ? String.format(Locale.ROOT, "paint-shop #%06X", c.liveryRgb & 0xFFFFFF) : "builder's");
     }
 }

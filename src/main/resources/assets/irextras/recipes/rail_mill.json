@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "MGM",
+  "FCF",
+  "HBH"
+ ],
+ "key": {
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "G": {
+   "item": "irextras:part",
+   "data": 5
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "H": {
+   "item": "irextras:part",
+   "data": 4
+  },
+  "B": {
+   "item": "minecraft:furnace"
+  }
+ },
+ "result": {
+  "item": "irextras:rail_mill"
+ }
+}

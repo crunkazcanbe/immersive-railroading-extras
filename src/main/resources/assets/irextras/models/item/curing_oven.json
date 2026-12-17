@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/curing_oven",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.484, -2.661, 0], "scale": [0.435, 0.435, 0.435]}}
+}

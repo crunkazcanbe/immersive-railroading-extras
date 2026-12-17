@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/track_layer"
+ "parent": "irextras:block/track_layer",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -0.789, 0], "scale": [0.253, 0.253, 0.253]}}
 }

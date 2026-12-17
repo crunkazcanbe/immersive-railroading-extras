@@ -31,7 +31,9 @@ import java.util.List;
  * It reports what it's doing on a comparator: the signal is the served car's fill level, 0–15,
  * so "stop the train when the hopper is full" is just a comparator and a redstone line.
  */
-public class TileFreightTerminal extends TileEntity implements ITickable, com.dogpound.railmap.signal.IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileFreightTerminal extends TileEntity implements ITickable, com.dogpound.railmap.signal.IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- working controls (requested feature): the silo's chute station opens / shuts the slide gate, the pit's post
     // starts / stops the conveyor; both have a latching E-stop. Shut / stopped / E-stopped = no loading or unloading.
     private final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();
@@ -243,11 +245,28 @@ public class TileFreightTerminal extends TileEntity implements ITickable, com.do
 
     /** the industry (or other stockpile block) this terminal works from */
     private net.minecraft.util.math.BlockPos yardPos() {
-        for (EnumFacing dir : EnumFacing.values()) {
-            TileEntity te = world.getTileEntity(pos.offset(dir));
-            if (te != null && te.hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, dir.getOpposite())) return pos.offset(dir);
+        for (net.minecraft.util.math.BlockPos at : stockpileFrom()) {
+            for (EnumFacing dir : EnumFacing.values()) {
+                TileEntity te = world.getTileEntity(at.offset(dir));
+                if (te != null && !(te instanceof TileFreightTerminal) && te.hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, dir.getOpposite())) return at.offset(dir);
+            }
         }
         return null;
+    }
+
+    /** where a stockpile may touch: the bin itself, then every block of the gantry legs down to the ground */
+    private List<net.minecraft.util.math.BlockPos> stockpileFrom() {
+        List<net.minecraft.util.math.BlockPos> l = new java.util.ArrayList<>();
+        l.add(pos);
+        if (!loader) return l;
+        net.minecraft.block.Block leg = com.dogpound.railmap.proxy.CommonProxy.gantryLeg;
+        for (EnumFacing side : EnumFacing.HORIZONTALS) {
+            for (int out = 1; out <= BlockFreightTerminal.LEG_OFFSET; out++) {
+                net.minecraft.util.math.BlockPos b = pos.offset(side, out);
+                for (int d = 0; d < 12 && world.getBlockState(b).getBlock() == leg; d++, b = b.down()) l.add(b);
+            }
+        }
+        return l;
     }
 
     private int move(IItemHandler from, IItemHandler to, int rate) {
@@ -281,14 +300,16 @@ public class TileFreightTerminal extends TileEntity implements ITickable, com.do
 
     /** The stockpile: the first neighbouring block that exposes an item handler. */
     private IItemHandler adjacentInventory() {
-        for (EnumFacing dir : EnumFacing.values()) {
-            TileEntity te = world.getTileEntity(pos.offset(dir));
-            if (te == null) {
-                continue;
-            }
-            EnumFacing side = dir.getOpposite();
-            if (te.hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, side)) {
-                return te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, side);
+        for (net.minecraft.util.math.BlockPos at : stockpileFrom()) {
+            for (EnumFacing dir : EnumFacing.values()) {
+                TileEntity te = world.getTileEntity(at.offset(dir));
+                if (te == null || te instanceof TileFreightTerminal) {
+                    continue;
+                }
+                EnumFacing side = dir.getOpposite();
+                if (te.hasCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, side)) {
+                    return te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, side);
+                }
             }
         }
         return null;
@@ -323,7 +344,7 @@ public class TileFreightTerminal extends TileEntity implements ITickable, com.do
             cam72cam.mod.math.Vec3d p = stock.getPosition();
             double dx = p.x - cx, dy = p.y - cy, dz = p.z - cz;
             double dist = Math.sqrt(dx * dx + dz * dz);
-            if (dist > range() || Math.abs(dy) > range()) {
+            if (dist > range() || (loader ? dy > 1 || dy < -10 : Math.abs(dy) > range())) {   // the bin hangs 6 over the rail
                 continue;
             }
             if (stock instanceof EntityMoveableRollingStock m && m.getCurrentSpeed() != null
@@ -346,7 +367,7 @@ public class TileFreightTerminal extends TileEntity implements ITickable, com.do
     }
 
     private Car findGenericCar() {
-        AxisAlignedBB box = new AxisAlignedBB(pos).grow(range(), range(), range());
+        AxisAlignedBB box = new AxisAlignedBB(pos).grow(range(), range(), range()).expand(0, loader ? -10 : 0, 0);
         List<Entity> ents = world.getEntitiesWithinAABB(Entity.class, box);
         Entity best = null;
         double bestDist = Double.MAX_VALUE;

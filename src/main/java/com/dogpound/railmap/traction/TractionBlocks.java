@@ -18,7 +18,7 @@ public final class TractionBlocks {
                 new DepotBlock("charge_post", TileChargePost::new, new double[]{2, 0, 2, 14, 16, 14},
                         "Train Charging Post: plug post + power-electronics cabinet, kW meter and charge-profile screen",
                         "PLUG the battery train standing at it, pick ECO / NORMAL / RAPID, START. Draws its kW from the grid cable. Mains + 12 V"),
-                new DepotBlock("h2_compressor", TileH2Compressor::new, new double[]{0, 0, 1, 16, 14, 15},
+                new com.dogpound.railmap.big.BlockBigUnit("h2_compressor", net.minecraft.block.material.Material.IRON, TileH2Compressor::new, new double[]{0, 0, 1, 16, 14, 15}, false,
                         "Hydrogen Compressor: 3-stage diaphragm compressor, 30 -> 500 bar, from an Electrolysis Plant's hydrogen",
                         "Pipe pi_hydrogen into it; fills the Storage Tubes within 8 blocks. AUTO key. Mains + 12 V"),
                 new DepotBlock("h2_storage", TileH2Storage::new, new double[]{0, 0, 1, 16, 16, 15},

@@ -1,0 +1,479 @@
+{
+ "title": "cell_controller",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 4.23,
+   "title": "CELL",
+   "controls": [
+    {
+     "id": "d_state",
+     "t": "digits",
+     "u": 8.0,
+     "v": 15.0,
+     "w": 6.6,
+     "h": 0.7,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_count",
+     "t": "digits",
+     "u": 8.0,
+     "v": 14.2,
+     "w": 6.6,
+     "h": 0.55,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_cfg",
+     "t": "digits",
+     "u": 8.0,
+     "v": 13.5,
+     "w": 6.6,
+     "h": 0.5,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "grnL",
+     "t": "lamp",
+     "u": 11.4,
+     "v": 12.6,
+     "w": 0.4,
+     "h": 0.4,
+     "col": "30e060",
+     "label": "RUN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.4,
+     "v": 12.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUN"
+    },
+    {
+     "id": "ambL",
+     "t": "lamp",
+     "u": 9.2,
+     "v": 12.6,
+     "w": 0.4,
+     "h": 0.4,
+     "col": "ffb020",
+     "label": "WAIT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.2,
+     "v": 12.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WAIT"
+    },
+    {
+     "id": "redL",
+     "t": "lamp",
+     "u": 7.0,
+     "v": 12.6,
+     "w": 0.4,
+     "h": 0.4,
+     "col": "ff2020",
+     "label": "FAULT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.0,
+     "v": 12.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FAULT"
+    },
+    {
+     "id": "bluL",
+     "t": "lamp",
+     "u": 4.8,
+     "v": 12.6,
+     "w": 0.4,
+     "h": 0.4,
+     "col": "2050ff",
+     "label": "LOCK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.8,
+     "v": 12.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOCK"
+    },
+    {
+     "id": "permL",
+     "t": "lamp",
+     "u": 11.4,
+     "v": 11.6,
+     "w": 0.4,
+     "h": 0.4,
+     "col": "30e060",
+     "label": "PERMIT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.4,
+     "v": 11.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PERMIT"
+    },
+    {
+     "id": "outL",
+     "t": "lamp",
+     "u": 9.2,
+     "v": 11.6,
+     "w": 0.4,
+     "h": 0.4,
+     "col": "5bcefa",
+     "label": "OUT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.2,
+     "v": 11.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OUT"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 7.0,
+     "v": 11.6,
+     "w": 0.4,
+     "h": 0.4,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.0,
+     "v": 11.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 4.8,
+     "v": 11.6,
+     "w": 0.4,
+     "h": 0.4,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.8,
+     "v": 11.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAINS"
+    },
+    {
+     "id": "s_mode",
+     "t": "selector",
+     "u": 11.2,
+     "v": 9.6,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "MODE",
+     "pos": [
+      "AUTO",
+      "MANUAL",
+      "MAINT"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.2,
+     "v": 8.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MODE"
+    },
+    {
+     "id": "s_size",
+     "t": "selector",
+     "u": 9.1,
+     "v": 9.6,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "202020",
+     "label": "SIZE",
+     "pos": [
+      "4",
+      "6",
+      "8",
+      "12"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.1,
+     "v": 8.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SIZE"
+    },
+    {
+     "id": "s_perm",
+     "t": "selector",
+     "u": 7.1,
+     "v": 9.6,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "202020",
+     "label": "PERMIT",
+     "pos": [
+      "-",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.1,
+     "v": 8.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PERMIT"
+    },
+    {
+     "id": "s_out",
+     "t": "selector",
+     "u": 5.1,
+     "v": 9.6,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "202020",
+     "label": "OUT",
+     "pos": [
+      "-",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.1,
+     "v": 8.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OUT"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 4.23,
+   "title": "CELL 2",
+   "controls": [
+    {
+     "id": "cstart",
+     "t": "push",
+     "u": 11.4,
+     "v": 7.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "1fa34a",
+     "label": "START"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.4,
+     "v": 6.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "START"
+    },
+    {
+     "id": "cstop",
+     "t": "push",
+     "u": 10.1,
+     "v": 7.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "505860",
+     "label": "STOP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.1,
+     "v": 6.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "STOP"
+    },
+    {
+     "id": "rst",
+     "t": "push",
+     "u": 8.8,
+     "v": 7.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "2050a0",
+     "label": "RESET"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.8,
+     "v": 6.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RESET"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 7.5,
+     "v": 7.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.5,
+     "v": 6.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 6.2,
+     "v": 7.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "f0d020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.2,
+     "v": 6.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 4.9,
+     "v": 7.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.9,
+     "v": 6.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "k_mute",
+     "t": "key",
+     "u": 3.4,
+     "v": 9.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "c0a040",
+     "label": "GUARD",
+     "pos": [
+      "ON",
+      "MUTE"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.4,
+     "v": 8.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "GUARD"
+    },
+    {
+     "id": "m_estop",
+     "t": "mushroom",
+     "u": 4.0,
+     "v": 12.4,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "d01818",
+     "label": "E-STOP"
+    }
+   ]
+  }
+ ]
+}

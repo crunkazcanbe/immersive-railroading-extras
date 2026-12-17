@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:cable_fault_bench"
+  },
+  "facing=east": {
+   "model": "irextras:cable_fault_bench",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:cable_fault_bench",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:cable_fault_bench",
+   "y": 270
+  }
+ }
+}

@@ -30,7 +30,9 @@ import java.util.Map;
  * counters, RATE selector, MARK, PRINT), a six-drive disk array whose activity lights flicker as it writes, and a UPS.
  * While it has 12 V it records the whole railway (see Recorder); PRINT feeds an incident-report book out of the printer.
  */
-public class TileEventRecorder extends TileEntity implements ITickable, IControlled, IWiredGear {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileEventRecorder extends TileEntity implements ITickable, IControlled, IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     private final ControlState ctl = new ControlState();
     private final Terminal term = new Terminal();
     private int age;

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:motor_test_bench"
+  },
+  "facing=east": {
+   "model": "irextras:motor_test_bench",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:motor_test_bench",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:motor_test_bench",
+   "y": 270
+  }
+ }
+}

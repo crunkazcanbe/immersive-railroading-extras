@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:scenario_desk"
+  },
+  "facing=east": {
+   "model": "irextras:scenario_desk",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:scenario_desk",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:scenario_desk",
+   "y": 270
+  }
+ }
+}

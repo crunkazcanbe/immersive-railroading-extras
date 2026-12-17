@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/yard_panel"
+ "parent": "irextras:block/yard_panel",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.227, -2.5, 0], "scale": [0.409, 0.409, 0.409]}}
 }

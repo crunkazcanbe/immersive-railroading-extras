@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:digital_twin"
+  },
+  "facing=east": {
+   "model": "irextras:digital_twin",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:digital_twin",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:digital_twin",
+   "y": 270
+  }
+ }
+}

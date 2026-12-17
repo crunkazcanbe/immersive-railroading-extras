@@ -26,10 +26,10 @@ import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 
 import java.util.List;
 
-/** Pride Pipe, Gate Valve and Flow Meter: steel water mains that join onto any mod's pipes, tanks and machines. */
+/** Steel Pipe, Gate Valve and Flow Meter: steel water mains that join onto any mod's pipes, tanks and machines. */
 public class BlockPipe extends Block implements ITileEntityProvider {
     public enum Kind {
-        PIPE("pipe", "§7Carries any fluid, 250 mB/t; joins onto any mod's pipes and tanks"),
+        PIPE("pipe", "§7Flanged steel pipe: any fluid, 250 mB/t; joins onto any mod's pipes and tanks; stands / hangers fit themselves"),
         VALVE("gate_valve", "§7Right-click the handwheel to open / shut; a redstone signal shuts it"),
         METER("flow_meter", "§7Shows the flow through it; comparator reads the flow");
         public final String id, tip;
@@ -38,6 +38,8 @@ public class BlockPipe extends Block implements ITileEntityProvider {
 
     public static final PropertyBool[] CONN = new PropertyBool[6];
     public static final PropertyBool OPEN = PropertyBool.create("open");
+    /** a pipe stand under it / a hanger rod above it, when there is something solid to fix to and no pipe goes that way */
+    public static final PropertyBool STAND = PropertyBool.create("stand"), HANGER = PropertyBool.create("hanger");
     static { for (EnumFacing f : EnumFacing.values()) CONN[f.ordinal()] = PropertyBool.create(f.getName()); }
 
     public final Kind kind;
@@ -49,13 +51,13 @@ public class BlockPipe extends Block implements ITileEntityProvider {
         setTranslationKey(Factory.MODID + "." + kind.id);
         setHardness(2.5f); setSoundType(SoundType.METAL);
         setCreativeTab(FactoryTab.INSTANCE);
-        IBlockState d = blockState.getBaseState().withProperty(OPEN, true);
+        IBlockState d = blockState.getBaseState().withProperty(OPEN, true).withProperty(STAND, false).withProperty(HANGER, false);
         for (PropertyBool p : CONN) d = d.withProperty(p, false);
         setDefaultState(d);
     }
 
     @Override protected BlockStateContainer createBlockState() {
-        return new BlockStateContainer(this, CONN[0], CONN[1], CONN[2], CONN[3], CONN[4], CONN[5], OPEN);
+        return new BlockStateContainer(this, CONN[0], CONN[1], CONN[2], CONN[3], CONN[4], CONN[5], OPEN, STAND, HANGER);
     }
     @Override public IBlockState getStateFromMeta(int m) { return getDefaultState(); }
     @Override public int getMetaFromState(IBlockState s) { return 0; }
@@ -68,7 +70,9 @@ public class BlockPipe extends Block implements ITileEntityProvider {
     @Override @SuppressWarnings("deprecation")
     public IBlockState getActualState(IBlockState s, IBlockAccess w, BlockPos p) {
         for (EnumFacing f : EnumFacing.values()) s = s.withProperty(CONN[f.ordinal()], connects(w, p, f));
-        return s.withProperty(OPEN, !(w.getTileEntity(p) instanceof TilePipe t) || t.open);
+        boolean stand = !s.getValue(CONN[0]) && w.getBlockState(p.down()).isSideSolid(w, p.down(), EnumFacing.UP);
+        boolean hanger = !stand && kind != Kind.VALVE && !s.getValue(CONN[1]) && w.getBlockState(p.up()).isSideSolid(w, p.up(), EnumFacing.DOWN);
+        return s.withProperty(STAND, stand).withProperty(HANGER, hanger).withProperty(OPEN, !(w.getTileEntity(p) instanceof TilePipe t) || t.open);
     }
 
     @Override @SuppressWarnings("deprecation")

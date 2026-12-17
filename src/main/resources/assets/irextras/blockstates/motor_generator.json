@@ -1,0 +1,27 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:motor_generator"
+  },
+  "facing=south": {
+   "model": "irextras:motor_generator",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "irextras:motor_generator",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "irextras:motor_generator",
+   "y": 270
+  },
+  "facing=down": {
+   "model": "irextras:motor_generator",
+   "x": 90
+  },
+  "facing=up": {
+   "model": "irextras:motor_generator",
+   "x": 270
+  }
+ }
+}

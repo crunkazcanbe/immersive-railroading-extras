@@ -1,0 +1,247 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/industry_farm_big_p1001.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_industry_farm_big_p1",
+"particle": "irextras:blocks/bb_industry_farm_big_p1"
+},
+"elements": [
+{
+"__comment": "grain cleaner",
+"from": [
+-4.388,
+6.012,
+8.412
+],
+"to": [
+2.788,
+10.588,
+15.588
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+0.5,
+12.5,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+0.5,
+12.5,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+9.0,
+0.5,
+12.5,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+9.0,
+0.5,
+12.5,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+4.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+4.0,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "cleaner sieve",
+"from": [
+-4.003,
+10.597,
+8.997
+],
+"to": [
+2.403,
+11.203,
+15.003
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+5.0,
+3.5,
+5.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0.5,
+5.0,
+3.5,
+5.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+4.5,
+5.0,
+7.5,
+5.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+4.5,
+5.0,
+7.5,
+5.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+5.0,
+0.5,
+8.0,
+3.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+5.0,
+0.5,
+8.0,
+3.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "cleaner label",
+"from": [
+-3.618,
+7.982,
+8.332
+],
+"to": [
+2.018,
+9.418,
+8.418
+],
+"faces": {
+"north": {
+"uv": [
+8.5,
+5.0,
+11.5,
+5.5
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

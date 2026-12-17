@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:controlled_restart_panel"
+  },
+  "facing=east": {
+   "model": "irextras:controlled_restart_panel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:controlled_restart_panel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:controlled_restart_panel",
+   "y": 270
+  }
+ }
+}

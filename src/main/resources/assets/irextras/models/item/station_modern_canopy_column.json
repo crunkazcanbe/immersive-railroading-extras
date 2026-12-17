@@ -1,1 +1,3 @@
-{"parent": "irextras:block/station_modern_canopy_column"}
+{"parent": "irextras:block/station_modern_canopy_column",
+  "display": {"gui": {"rotation": [0, 0, 0], "translation": [0, -3.362, 0], "scale": [0.517, 0.517, 0.517]}}
+}

@@ -1,7 +1,402 @@
 {
- "parent": "irextras:block/cable_side_thin",
- "textures": {
-  "jacket": "irextras:blocks/cable_lv",
-  "particle": "irextras:blocks/cable_lv"
- }
+"format_version": "1.21.11",
+"credit": "Made with Blockbench",
+"textures": {
+"0": "irextras:blocks/cable_lv",
+"1": "irextras:blocks/cable_fit_galv",
+"4": "irextras:blocks/cable_fit_nylon",
+"particle": "irextras:blocks/cable_lv"
+},
+"elements": [
+{
+"name": "jacket",
+"from": [
+7,
+0,
+0
+],
+"to": [
+9,
+2,
+8
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+2,
+1.4
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0,
+0,
+7.01,
+1.4
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0,
+0,
+2,
+1.4
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0,
+0,
+7.01,
+1.4
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0,
+0,
+2,
+7.01
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0,
+0,
+2,
+7.01
+],
+"texture": "#0"
+}
+}
+},
+{
+"name": "jacket top",
+"from": [
+7,
+0,
+0
+],
+"to": [
+9,
+3,
+8
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+1.4,
+2
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0,
+0,
+7.01,
+2
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0,
+0,
+1.4,
+2
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0,
+0,
+7.01,
+2
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0,
+0,
+1.4,
+7.01
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0,
+0,
+1.4,
+7.01
+],
+"texture": "#0"
+}
+}
+},
+{
+"name": "nylon clip",
+"from": [
+6,
+1,
+1
+],
+"to": [
+10,
+2,
+2
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+2.5,
+0.25
+],
+"texture": "#4"
+},
+"east": {
+"uv": [
+0,
+0,
+0.8,
+0.25
+],
+"texture": "#4"
+},
+"south": {
+"uv": [
+0,
+0,
+2.5,
+0.25
+],
+"texture": "#4"
+},
+"west": {
+"uv": [
+0,
+0,
+0.8,
+0.25
+],
+"texture": "#4"
+},
+"up": {
+"uv": [
+0,
+0,
+2.5,
+0.8
+],
+"texture": "#4"
+},
+"down": {
+"uv": [
+0,
+0,
+2.5,
+0.8
+],
+"texture": "#4"
+}
+}
+},
+{
+"name": "clip leg",
+"from": [
+6,
+0,
+1
+],
+"to": [
+7,
+3,
+2
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+0.26,
+2.45
+],
+"texture": "#4"
+},
+"east": {
+"uv": [
+0,
+0,
+0.8,
+2.45
+],
+"texture": "#4"
+},
+"south": {
+"uv": [
+0,
+0,
+0.26,
+2.45
+],
+"texture": "#4"
+},
+"west": {
+"uv": [
+0,
+0,
+0.8,
+2.45
+],
+"texture": "#4"
+},
+"up": {
+"uv": [
+0,
+0,
+0.26,
+0.8
+],
+"texture": "#4"
+},
+"down": {
+"uv": [
+0,
+0,
+0.26,
+0.8
+],
+"texture": "#4"
+}
+}
+},
+{
+"name": "clip leg",
+"from": [
+9,
+0,
+1
+],
+"to": [
+10,
+3,
+2
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+0.26,
+2.45
+],
+"texture": "#4"
+},
+"east": {
+"uv": [
+0,
+0,
+0.8,
+2.45
+],
+"texture": "#4"
+},
+"south": {
+"uv": [
+0,
+0,
+0.26,
+2.45
+],
+"texture": "#4"
+},
+"west": {
+"uv": [
+0,
+0,
+0.8,
+2.45
+],
+"texture": "#4"
+},
+"up": {
+"uv": [
+0,
+0,
+0.26,
+0.8
+],
+"texture": "#4"
+},
+"down": {
+"uv": [
+0,
+0,
+0.26,
+0.8
+],
+"texture": "#4"
+}
+}
+}
+]
 }

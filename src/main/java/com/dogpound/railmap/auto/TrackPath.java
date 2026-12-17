@@ -51,6 +51,9 @@ public final class TrackPath {
     public double length;
     /** Set by {@link #find}: the step index where the target was reached, else -1. */
     public int targetIndex = -1;
+    /** R4: the search ran into track in unloaded chunks before reaching the target - this route only goes that far
+     *  (a driverless train drives to its end on a braking curve and replans as the chunks load ahead of it) */
+    public boolean partial;
 
     /** Distance along the route to the point nearest (x,z), or -1 if the route never passes within {@code radius}. */
     public double distanceTo(double x, double y, double z, double radius) {
@@ -136,14 +139,20 @@ public final class TrackPath {
      * track wins; every junction is tried both ways. Returns null if nothing within
      * {@code budget} blocks reaches it.
      */
+    /** why the last find() came back empty: where its search got furthest (diagnostics: /irextras walk) */
+    public static String lastFail = "";
+
     public static TrackPath find(World world, TileRail start, Vec3i cameFrom, double budget, Goal goal) {
         TrackFollower f = new TrackFollower(world, budget);
         PriorityQueue<Node> open = new PriorityQueue<>((x, y) -> Double.compare(x.dist, y.dist));
         Map<Long, Double> best = new HashMap<>();
         open.add(new Node(start, cameFrom, null, pieceLength(start)));
         int expanded = 0;
+        Node far = null, edge = null;
+        double edgeAway = Double.MAX_VALUE;
         while (!open.isEmpty() && expanded++ < 6000) {
             Node n = open.poll();
+            if (far == null || n.dist > far.dist) far = n;
             long key = n.rail.getPos().toLong() * 31 + (n.from == null ? 0 : n.from.toLong());
             Double b = best.get(key);
             if (b != null && b <= n.dist) continue;
@@ -151,11 +160,20 @@ public final class TrackPath {
             if (goal.reached(n.rail)) return n.build();
             if (n.dist > budget) continue;
             List<TileRail> next = f.candidatesAhead(n.rail, n.from);
+            // R4: the line goes on into unloaded chunks here (a yard turnout beside it may still be loaded, so not only
+            // when nothing is found): remember the edge nearest the target (or the farthest one)
+            if (endUnloaded(world, n.rail, n.from)) {
+                double a = goal.away(n.rail);
+                if (edge == null || (!Double.isNaN(a) ? a < edgeAway : n.dist > edge.dist)) { edge = n; edgeAway = a; }
+            }
             for (TileRail t : next) {
                 if (Disruptions.blocked(t)) continue;           // blocked by a wreck / failed train (only when routing around it)
                 open.add(new Node(t, n.rail.getPos(), n, n.dist + pieceLength(t)));
             }
         }
+        if (edge != null) { TrackPath p = edge.build(); p.targetIndex = -1; p.partial = true; lastFail = "route runs into unloaded chunks at " + edge.rail.getPos(); return p; }
+        lastFail = far == null ? "nothing searched" : String.format(java.util.Locale.ROOT, "got %.0f m to the piece at %s (%d expanded), no way on from there",
+                far.dist, far.rail.getPos(), expanded);
         return null;
     }
 
@@ -176,24 +194,49 @@ public final class TrackPath {
         return from;
     }
 
+    /** R4: is the track beyond the far end of this piece (leaving {@code from} behind) in a chunk that isn't loaded? */
+    static boolean endUnloaded(World world, TileRail rail, Vec3i from) {
+        double[] p = TrackFollower.worldPath(rail);
+        if (p == null || p.length < 6) return false;
+        int n = p.length / 3;
+        boolean fromStart = from == null || sq(p[0] - from.x - 0.5, p[2] - from.z - 0.5) <= sq(p[(n - 1) * 3] - from.x - 0.5, p[(n - 1) * 3 + 2] - from.z - 0.5);
+        int e = fromStart ? n - 1 : 0, in = fromStart ? n - 2 : 1;
+        double dx = p[e * 3] - p[in * 3], dz = p[e * 3 + 2] - p[in * 3 + 2], l = Math.sqrt(dx * dx + dz * dz);
+        if (l < 1e-6) return false;
+        for (double d : new double[]{1, 2.5, 8}) {
+            Vec3i q = new Vec3i(Math.floor(p[e * 3] + dx / l * d), Math.floor(p[e * 3 + 1]), Math.floor(p[e * 3 + 2] + dz / l * d));
+            if (!world.isBlockLoaded(q)) return true;
+            for (int dy = -1; dy <= 1; dy++) {                              // a long piece's gag is loaded but its parent (the piece's
+                TileRailBase b = world.getBlockEntity(new Vec3i(q.x, q.y + dy, q.z), TileRailBase.class);   // own tile) sits in an unloaded chunk
+                if (b != null && !(b instanceof TileRail) && b.getParent() != null && !world.isBlockLoaded(b.getParent())) return true;
+            }
+        }
+        return false;
+    }
+
     /** What a route is looking for. */
     public interface Goal {
         boolean reached(TileRail rail);
+        /** R4: straight-line distance from a piece to the target (ranks partial routes; NaN = unknown) */
+        default double away(TileRail rail) { return Double.NaN; }
     }
 
     /** Goal: a piece that passes within {@code radius} blocks of a point. */
     public static Goal near(double x, double y, double z, double radius) {
         double r2 = radius * radius;
-        return rail -> {
-            double[] p = TrackFollower.worldPath(rail);
-            if (p == null) {
-                Vec3i v = rail.getPos();
-                return sq(v.x + 0.5 - x, v.z + 0.5 - z) <= r2 && Math.abs(v.y - y) <= 4;
+        return new Goal() {
+            @Override public boolean reached(TileRail rail) {
+                double[] p = TrackFollower.worldPath(rail);
+                if (p == null) {
+                    Vec3i v = rail.getPos();
+                    return sq(v.x + 0.5 - x, v.z + 0.5 - z) <= r2 && Math.abs(v.y - y) <= 4;
+                }
+                for (int i = 0; i < p.length; i += 3) {
+                    if (Math.abs(p[i + 1] - y) <= 4 && sq(p[i] - x, p[i + 2] - z) <= r2) return true;
+                }
+                return false;
             }
-            for (int i = 0; i < p.length; i += 3) {
-                if (Math.abs(p[i + 1] - y) <= 4 && sq(p[i] - x, p[i + 2] - z) <= r2) return true;
-            }
-            return false;
+            @Override public double away(TileRail rail) { Vec3i v = rail.getPos(); return Math.sqrt(sq(v.x + 0.5 - x, v.z + 0.5 - z)); }
         };
     }
 

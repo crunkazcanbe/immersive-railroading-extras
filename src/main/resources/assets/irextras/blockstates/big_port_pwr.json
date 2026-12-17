@@ -1,0 +1,70 @@
+{
+ "forge_marker": 1,
+ "defaults": {
+  "model": "irextras:big_port_pwr"
+ },
+ "variants": {
+  "facing": {
+   "north": {},
+   "east": {
+    "y": 90
+   },
+   "south": {
+    "y": 180
+   },
+   "west": {
+    "y": 270
+   }
+  },
+  "live": {
+   "true": {
+    "textures": {
+     "lamp": "irextras:blocks/bigport/lamp_on_r"
+    }
+   },
+   "false": {}
+  },
+  "level": {
+   "lv12": {
+    "textures": {
+     "plate": "irextras:blocks/bigport/plate_lv12"
+    }
+   },
+   "ac120": {
+    "textures": {
+     "plate": "irextras:blocks/bigport/plate_ac120"
+    }
+   },
+   "ac240": {
+    "textures": {
+     "plate": "irextras:blocks/bigport/plate_ac240"
+    }
+   },
+   "ac480": {
+    "textures": {
+     "plate": "irextras:blocks/bigport/plate_ac480"
+    }
+   },
+   "mv4160": {
+    "textures": {
+     "plate": "irextras:blocks/bigport/plate_mv4160"
+    }
+   },
+   "mv13800": {
+    "textures": {
+     "plate": "irextras:blocks/bigport/plate_mv13800"
+    }
+   },
+   "dc750": {
+    "textures": {
+     "plate": "irextras:blocks/bigport/plate_dc750"
+    }
+   },
+   "hvdc60k": {
+    "textures": {
+     "plate": "irextras:blocks/bigport/plate_hvdc60k"
+    }
+   }
+  }
+ }
+}

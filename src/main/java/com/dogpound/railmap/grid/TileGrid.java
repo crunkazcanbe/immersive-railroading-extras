@@ -24,7 +24,9 @@ import java.util.Locale;
  * runs with this chunk unloaded; the tile is the face of it: energy input from other mods, the settings console,
  * the hum, the lamps.
  */
-public class TileGrid extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, PanelHost, com.dogpound.railmap.wire.IWiredMachine, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileGrid extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, PanelHost, com.dogpound.railmap.wire.IWiredMachine, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     private final SettingsStore cfg = new SettingsStore(this);
     private GridKind kind = GridKind.TRANSFORMER;
     private int lastState = -1;
@@ -393,7 +395,7 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
     private double peakW;           // smart meter: peak demand, W
     // generator shaft + synchronising (requested feature)
     private float speed, speedSet = 1f, phase;
-    private int ufCount, olCount;
+    private int ufCount, olCount, ofCount;
     // motor + starter
     private int motorState;         // 0 stopped, 1 starting, 2 running, 3 overload-tripped
     private int startLeft, startTotal, stallCount, lowV;
@@ -914,7 +916,7 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
         GridData.Net net = d.netOf(pos);
         put("loto", !loto.isEmpty());
         text("lotoBy", loto);
-        long load = net == null ? 0 : net.lastSecond / 20;
+        long load = net == null ? 0 : ownLoad(n, net) / 20;
         boolean flash = false;
         switch (kind) {
             case TRANSFORMER: case TRACTION: {
@@ -1172,9 +1174,12 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
         if (net.utility) return 1;
         for (long p : net.nodes) {
             GridData.Node o = d.nodes().get(p);
-            if (o != null && o != self && (o.kind == GridKind.DIESEL || o.kind == GridKind.TURBINE) && o.feeding()) return o.speed;
+            if (o != null && o != self && o.kind.rotating() && o.feeding()) return o.hz > 0 ? o.hz : o.speed;
         }
-        for (long c : net.ins) { GridData.Node cv = d.nodes().get(c); if (cv != null && cv.passes()) return 1; }   // fed through a converter / inverter
+        for (long c : net.ins) {                                                // fed through a converter / inverter - only if what is behind it is live (R3: a dead transformer is a dead bus)
+            GridData.Node cv = d.nodes().get(c);
+            if (cv != null && cv.passes() && (cv.kind == GridKind.UPS || cv.upNet >= 0 && cv.upNet < d.nets().size() && d.nets().get(cv.upNet).problem.isEmpty())) return 1;
+        }
         return -1;
     }
 
@@ -1184,6 +1189,8 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
         double bus = busSpeed(d, net, n);
         float target = running ? (float) (speedSet - 0.04 * Math.min(1, load) - (load > 1 ? 0.3 * (load - 1) : 0)) : 0f;
         if (n.gcb && bus == 1 && running) target = 1f;                       // locked to the utility: it can only push power
+        if (n.gcb && running && bus != 1 && n.hz > 0) target = (float) n.hz;   // R3: on an island every set turns at the island's frequency (Frequency)
+        n.gMax = running && (fault == null || fault.isEmpty()) ? 1.1 : 0;      // R3: what its governor may give (no fuel / running up = nothing)
         speed += (target - speed) * (target > speed ? 0.12f : 0.2f);         // ~5 s run-up, quicker run-down
         if (Math.abs(target - speed) < 0.0005f) speed = target;
         n.speed = speed;
@@ -1192,12 +1199,15 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
         String tripped = null;
         if (n.gcb && running && target < 0.94f && speed < 0.94f) { if (++ufCount >= 3) tripped = String.format(Locale.ROOT, "UNDER-FREQUENCY %.1f Hz (overloaded on its own)", speed * 60); }
         else ufCount = 0;
+        if (n.gcb && running && speed > 1.04f) { if (++ofCount >= 3) tripped = String.format(Locale.ROOT, "81O OVER-FREQUENCY / OVERSPEED %.1f Hz", speed * 60); }   // R4
+        else ofCount = 0;
         if (n.gcb && load > 1.1) { if (++olCount >= 10) tripped = String.format(Locale.ROOT, "OVERLOAD %.0f%% of its %d kVA", load * 100, n.kva); }
         else olCount = 0;
         if (n.gcb && !running && speed < 0.9f && bus >= 0) tripped = "REVERSE POWER (stopped while on the grid)";
         if (tripped != null) {
-            n.gcb = false; ufCount = olCount = 0; d.touch(); clunk(0.7f);
+            n.gcb = false; ufCount = olCount = ofCount = 0; d.touch(); clunk(0.7f);
             fault = tripped;
+            Protection.event(world, kind.label + " " + pos.getX() + "," + pos.getZ() + " GCB TRIP: " + tripped);   // R4: genset trips in the protection log
             GridTicker.alarm(world, pos.toLong(), "§c⚡ " + kind.label + " at " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " GCB TRIPPED: " + tripped);
         }
         // AUTO: the auto-synchroniser trims the speed a hair above the bus and closes as the phases line up
@@ -1323,7 +1333,7 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
     public String loto() { return loto; }
     public void setLoto(String who) { loto = who; panelDirty = true; markDirty(); panelTick(); sync(); }
 
-    static final String[] METER_PAGES = {"real power", "energy", "peak demand", "power factor", "voltage", "current"};
+    static final String[] METER_PAGES = {"real power", "energy", "peak demand", "power factor", "voltage", "current", "regen export"};
 
     /** the smart meter's display, in real units */
     private String meterPage(GridData.Net net, GridData.Node n) {
@@ -1332,7 +1342,8 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
         double kwh = net.total * 100.0 / 3.6e6;                                   // 1 FE = 100 J (1 FE/t = 2 kW)
         double v = net.level == null ? 0 : net.level.volts * (n.pu > 0 ? n.pu : net.puSource);
         switch (page) {
-            case 0: return "P " + Elec.si(net.pW, "W");
+            case 0: return net.regenLast > 0 ? "EXP " + Elec.si(net.regenLast * Elec.W_PER_FE_T / 20.0, "W") : "P " + Elec.si(net.pW, "W");   // R2: regen flowing back = export
+            case 6: return String.format(Locale.ROOT, "EXP %.1f kWh", net.regenTotal * 100.0 / 3.6e6);
             case 1: return String.format(Locale.ROOT, "%.1f kWh", kwh);
             case 2: return "PK " + Elec.si(peakW, "W");
             case 3: return String.format(Locale.ROOT, "PF %.2f", net.pf);
@@ -1365,13 +1376,20 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
 
     private String last = "";
 
+    /** FE per second a breaker's relay sees: on a real network what flows through it to its own feeder (the solver's
+     *  load flow); on a legacy one (no levels, no load flow) the whole network's draw as before */
+    public static long ownLoad(GridData.Node n, GridData.Net net) {
+        return net.level != null ? Math.round(n.throughW / Elec.W_PER_FE_T * 20) : net.lastSecond;
+    }
+
     /** overload protection, called once a second by GridTicker */
     void checkOverload(GridData.Net net) {
         GridData.Node n = node();
         int lim = relayRating(GridData.get(world), pos, cfg.num("rating"));
-        if (n.breaker == 0 && net.lastSecond > (long) lim * 20) {
+        long seen = ownLoad(n, net);                                         // its own downstream load, not the whole network's
+        if (n.breaker == 0 && seen > (long) lim * 20) {
             trips++;
-            setBreaker((byte) 2, "TRIPPED: overload " + net.lastSecond / 20 + " FE/t > " + lim);
+            setBreaker((byte) 2, "TRIPPED: overload " + seen / 20 + " FE/t > " + lim);
         }
     }
 
@@ -1401,8 +1419,9 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
                 markDirty();
                 if (opening && load > 0) {
                     // breaking load current with an off-load switch: arc flash
-                    world.createExplosion(null, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 1.2f, false);
-                    p.setFire(4);
+                    if (net != null && net.level != null && n.amps > 0)                // R3: a real arc flash - energy by the current it broke
+                        ArcFlash.fault(world, pos.toLong(), net.level, Math.max(n.amps, 50), 1.0, "disconnector opened on load by " + p.getName());
+                    else { world.createExplosion(null, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 1.2f, false); p.setFire(4); }
                     world.playSound(null, pos, ModSounds.BREAKER, SoundCategory.BLOCKS, 1.5f, 0.5f);
                     last = "ARC FLASH: opened on load (" + load + " FE/t) by " + p.getName();
                     n.ops++; History.log(world, pos, "FAULT", last);
@@ -1448,6 +1467,7 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
     @Override public String denySettings(EntityPlayer p) {
         if (kind == GridKind.IED) return node().st("test") == 1 ? null : "§cIED settings are locked IN SERVICE - turn its key to TEST first";
         if (kind.control() || p.capabilities.isCreativeMode) return null;
+        if (kind == GridKind.INTAKE && !node().mainOn) return null;             // incomer OFF: the service is open at the utility side - picking its voltage is a utility order, not HV work
         String why = Permits.mayWork(p, pos);
         return why.isEmpty() ? null : why;
     }
@@ -1511,8 +1531,8 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
         String el = "Electrical";
         switch (kind) {
             case INTAKE:
-                l.add(Setting.choice(el, "outLv", "Supply voltage", "The voltage the utility supplies at this connection",
-                        Elec.Level.MV13800.label, labels(Elec.Level.HV69000, Elec.Level.MV13800, Elec.Level.MV4160, Elec.Level.AC480)));
+                l.add(Setting.choice(el, "outLv", "Supply voltage", "The voltage the utility supplies at this connection (240 / 120 V single-phase = a small service drop, e.g. to feed a 12 V UPS)",
+                        Elec.Level.MV13800.label, labels(Elec.Level.HV69000, Elec.Level.MV13800, Elec.Level.MV4160, Elec.Level.AC480, Elec.Level.AC208, Elec.Level.AC240, Elec.Level.AC120)));
                 break;
             case DIESEL: case TURBINE: case SOLAR: case WIND:
                 l.add(Setting.choice(el, "outLv", "Output voltage", "What the generator / inverter puts out - step it up with a Power Transformer for long runs",
@@ -1930,7 +1950,7 @@ public class TileGrid extends TileEntity implements ITickable, com.dogpound.rail
     /** room to pick load back up: no generator above 80 %, no island below 59.8 Hz, no transformer above 70 °C rise */
     private static boolean headroom(GridData d) {
         for (GridData.Node n : d.nodes().values()) {
-            if ((n.kind == GridKind.DIESEL || n.kind == GridKind.TURBINE) && n.feeding() && (n.genLoad > 0.8 || n.speed < 0.997)) return false;
+            if (n.kind.rotating() && n.feeding() && (n.genLoad > 0.8 || n.speed < 0.997)) return false;
             if ((n.kind == GridKind.TRANSFORMER || n.kind == GridKind.TRACTION) && n.heat > 70) return false;
         }
         return true;

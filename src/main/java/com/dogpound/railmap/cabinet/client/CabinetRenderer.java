@@ -89,7 +89,7 @@ public final class CabinetRenderer {
             double x = p.getX() - cx, y = p.getY() - cy, z = p.getZ() - cz;
             if (x * x + y * y + z * z > 96 * 96) continue;
             Cabinet.Spec s = Cabinet.of(t);
-            if (s == null) continue;
+            if (s == null || com.dogpound.railmap.big.BlockBigMachine.formed(mc.world.getBlockState(p))) continue;   // full size: no doors, its model has the cabinet
             EnumFacing f = m.controlFacing();
             int turns = f.getHorizontalIndex() == 2 ? 0 : f.getHorizontalIndex() == 3 ? 1 : f.getHorizontalIndex() == 0 ? 2 : 3;
             int light = mc.world.getCombinedLight(p.offset(f), 0);

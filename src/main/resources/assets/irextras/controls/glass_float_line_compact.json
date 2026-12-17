@@ -1,0 +1,1132 @@
+{
+ "title": "glass_float_line",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 0.23,
+   "title": "FLOAT LINE CONTROL - FURNACE BATH LEHR CUT",
+   "controls": [
+    {
+     "id": "ft",
+     "t": "digits",
+     "u": 22.413,
+     "v": 10.4,
+     "w": 3.4,
+     "h": 0.56,
+     "col": "ff5030",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "tt",
+     "t": "digits",
+     "u": 18.238,
+     "v": 10.4,
+     "w": 3.4,
+     "h": 0.56,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "spd",
+     "t": "digits",
+     "u": 14.062,
+     "v": 10.4,
+     "w": 3.4,
+     "h": 0.56,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "tpd",
+     "t": "digits",
+     "u": 9.888,
+     "v": 10.4,
+     "w": 3.4,
+     "h": 0.56,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "yld",
+     "t": "digits",
+     "u": 5.713,
+     "v": 10.4,
+     "w": 3.4,
+     "h": 0.56,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "lvl",
+     "t": "digits",
+     "u": 1.538,
+     "v": 10.4,
+     "w": 3.4,
+     "h": 0.56,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "st",
+     "t": "digits",
+     "u": -2.637,
+     "v": 10.4,
+     "w": 3.4,
+     "h": 0.56,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "cnt",
+     "t": "digits",
+     "u": -6.812,
+     "v": 10.4,
+     "w": 3.4,
+     "h": 0.56,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_ft",
+     "t": "gauge",
+     "u": 23.307,
+     "v": 8.75,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "f2f0e6",
+     "label": "FURN C",
+     "max": 1700
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 23.307,
+     "v": 7.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FURN C"
+    },
+    {
+     "id": "g_lvl",
+     "t": "gauge",
+     "u": 20.921,
+     "v": 8.75,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "f2f0e6",
+     "label": "MELT %",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 20.921,
+     "v": 7.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MELT %"
+    },
+    {
+     "id": "g_tin",
+     "t": "gauge",
+     "u": 18.536,
+     "v": 8.75,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "f2f0e6",
+     "label": "EXIT C",
+     "max": 800
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 18.536,
+     "v": 7.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "EXIT C"
+    },
+    {
+     "id": "g_h2",
+     "t": "gauge",
+     "u": 16.15,
+     "v": 8.75,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "f2f0e6",
+     "label": "H2 %",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 16.15,
+     "v": 7.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "H2 %"
+    },
+    {
+     "id": "g_spd",
+     "t": "gauge",
+     "u": 13.764,
+     "v": 8.75,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "f2f0e6",
+     "label": "M/MIN",
+     "max": 25
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.764,
+     "v": 7.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "M/MIN"
+    },
+    {
+     "id": "g_str",
+     "t": "gauge",
+     "u": 11.379,
+     "v": 8.75,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "f2f0e6",
+     "label": "STRESS",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.379,
+     "v": 7.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "STRESS"
+    },
+    {
+     "id": "g_kw",
+     "t": "gauge",
+     "u": 8.993,
+     "v": 8.75,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "f2f0e6",
+     "label": "LOAD %",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.993,
+     "v": 7.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOAD %"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 23.774,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 23.774,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 22.322,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 22.322,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAINS"
+    },
+    {
+     "id": "runl",
+     "t": "lamp",
+     "u": 20.87,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "RUN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 20.87,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUN"
+    },
+    {
+     "id": "trpl",
+     "t": "lamp",
+     "u": 19.417,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff2020",
+     "label": "TRIP",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.417,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TRIP"
+    },
+    {
+     "id": "esl",
+     "t": "lamp",
+     "u": 17.965,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff2020",
+     "label": "ESTOP",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 17.965,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ESTOP"
+    },
+    {
+     "id": "disl",
+     "t": "lamp",
+     "u": 16.513,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "8ad4ff",
+     "label": "DISCH"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 16.513,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DISCH"
+    },
+    {
+     "id": "fulll",
+     "t": "lamp",
+     "u": 15.061,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "FULL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 15.061,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FULL"
+    },
+    {
+     "id": "brnl",
+     "t": "lamp",
+     "u": 13.609,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff8020",
+     "label": "FIRE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.609,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FIRE"
+    },
+    {
+     "id": "chgl",
+     "t": "lamp",
+     "u": 12.157,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "CHARGE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.157,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CHARGE"
+    },
+    {
+     "id": "lowl",
+     "t": "lamp",
+     "u": 10.704,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "LOW",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.704,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOW"
+    },
+    {
+     "id": "h2l",
+     "t": "lamp",
+     "u": 9.252,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "H2"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.252,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "H2"
+    },
+    {
+     "id": "oxl",
+     "t": "lamp",
+     "u": 7.8,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff2020",
+     "label": "OXID",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.8,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OXID"
+    },
+    {
+     "id": "strl",
+     "t": "lamp",
+     "u": 6.348,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "STRESS",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.348,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "STRESS"
+    },
+    {
+     "id": "cutl",
+     "t": "lamp",
+     "u": 4.896,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "CUT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.896,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CUT"
+    },
+    {
+     "id": "seedl",
+     "t": "lamp",
+     "u": 3.443,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "SEEDS",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.443,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SEEDS"
+    },
+    {
+     "id": "crownl",
+     "t": "lamp",
+     "u": 1.991,
+     "v": 6.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff2020",
+     "label": "CROWN",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.991,
+     "v": 6.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CROWN"
+    },
+    {
+     "id": "s_ft",
+     "t": "selector",
+     "u": 23.108,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "FURN SP",
+     "pos": [
+      "1450",
+      "1500",
+      "1550",
+      "1600"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 23.108,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FURN SP"
+    },
+    {
+     "id": "s_chg",
+     "t": "selector",
+     "u": 20.325,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "CHARGER",
+     "pos": [
+      "OFF",
+      "25",
+      "50",
+      "75",
+      "100"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 20.325,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CHARGER"
+    },
+    {
+     "id": "s_bath",
+     "t": "selector",
+     "u": 17.542,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "BATH",
+     "pos": [
+      "LOW",
+      "NORM",
+      "HIGH"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 17.542,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BATH"
+    },
+    {
+     "id": "s_spd",
+     "t": "selector",
+     "u": 14.758,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "SPEED",
+     "pos": [
+      "5",
+      "8",
+      "12",
+      "16",
+      "20"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.758,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SPEED"
+    },
+    {
+     "id": "s_thk",
+     "t": "selector",
+     "u": 11.975,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "THICK",
+     "pos": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.975,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "THICK"
+    },
+    {
+     "id": "s_lehr",
+     "t": "selector",
+     "u": 9.192,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "LEHR",
+     "pos": [
+      "SLOW",
+      "NORM",
+      "FAST"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.192,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LEHR"
+    },
+    {
+     "id": "s_cut",
+     "t": "selector",
+     "u": 6.408,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "CUT",
+     "pos": [
+      "SHEET",
+      "PANE",
+      "BLOCK"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.408,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CUT"
+    },
+    {
+     "id": "s_dis",
+     "t": "selector",
+     "u": 3.625,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "DISCH",
+     "pos": [
+      "OFF",
+      "AUTO"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.625,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DISCH"
+    },
+    {
+     "id": "k_burn",
+     "t": "key",
+     "u": 0.842,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "c0a040",
+     "label": "BURNERS",
+     "pos": [
+      "OFF",
+      "FIRE"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 0.842,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BURNERS"
+    },
+    {
+     "id": "k_h2",
+     "t": "key",
+     "u": -1.942,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "c0a040",
+     "label": "H2",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -1.942,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "H2"
+    },
+    {
+     "id": "k_cut",
+     "t": "key",
+     "u": -4.725,
+     "v": 4.15,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "c0a040",
+     "label": "CUTTER",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -4.725,
+     "v": 3.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CUTTER"
+    },
+    {
+     "id": "start",
+     "t": "push",
+     "u": 23.741,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "1fa34a",
+     "label": "START"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 23.741,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "START"
+    },
+    {
+     "id": "stop",
+     "t": "push",
+     "u": 22.223,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "c02020",
+     "label": "STOP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 22.223,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "STOP"
+    },
+    {
+     "id": "reset",
+     "t": "push",
+     "u": 20.705,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050a0",
+     "label": "RESET"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 20.705,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RESET"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 19.186,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "f0d020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.186,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 17.668,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 17.668,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 16.15,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 16.15,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "rcnt",
+     "t": "push",
+     "u": 14.632,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "505860",
+     "label": "R.CNT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.632,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "R.CNT"
+    },
+    {
+     "id": "skim",
+     "t": "push",
+     "u": 13.114,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "c08010",
+     "label": "SKIM"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.114,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SKIM"
+    },
+    {
+     "id": "tin",
+     "t": "push",
+     "u": 11.595,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050a0",
+     "label": "TIN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.595,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TIN"
+    },
+    {
+     "id": "m_estop",
+     "t": "mushroom",
+     "u": 10.077,
+     "v": 2.0,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "d01818",
+     "label": "E-STOP"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 4.2,
+   "title": "STORES",
+   "controls": [
+    {
+     "id": "z_0",
+     "t": "zone",
+     "u": 29.0,
+     "v": 5.9,
+     "w": 5.6,
+     "h": 3.4,
+     "col": "000000",
+     "label": "BATCH HOUSE"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 0.35,
+   "title": "TIN LOCKER",
+   "controls": [
+    {
+     "id": "z_1",
+     "t": "zone",
+     "u": 29.0,
+     "v": 1.9,
+     "w": 5.0,
+     "h": 2.8,
+     "col": "000000",
+     "label": "TIN STORE"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 4.95,
+   "title": "WAREHOUSE",
+   "controls": [
+    {
+     "id": "z_2",
+     "t": "zone",
+     "u": -13.0,
+     "v": 3.6,
+     "w": 4.6,
+     "h": 6.0,
+     "col": "000000",
+     "label": "WAREHOUSE"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 6.3,
+   "title": "LEHR ROLLERS",
+   "controls": [
+    {
+     "id": "r1",
+     "t": "synchro",
+     "u": -11.35,
+     "v": 10.8,
+     "w": 0.66,
+     "h": 0.66,
+     "col": "8a8e94",
+     "label": ""
+    },
+    {
+     "id": "r2",
+     "t": "synchro",
+     "u": -13.25,
+     "v": 10.8,
+     "w": 0.66,
+     "h": 0.66,
+     "col": "8a8e94",
+     "label": ""
+    },
+    {
+     "id": "r3",
+     "t": "synchro",
+     "u": -15.15,
+     "v": 10.8,
+     "w": 0.66,
+     "h": 0.66,
+     "col": "8a8e94",
+     "label": ""
+    }
+   ]
+  }
+ ]
+}

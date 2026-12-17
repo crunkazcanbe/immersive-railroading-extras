@@ -33,7 +33,9 @@ import java.util.Map;
  * join into one wide board; the left-most one (as you look at it) does the work and draws the
  * whole thing. When a train pulls in, the board chimes and flashes "NOW ARRIVING".
  */
-public class TileArrivalsBoard extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileArrivalsBoard extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- working status LED (requested feature): lit on 12 V once the board has found its station (it has no buttons)
     private final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();
     @Override public com.dogpound.railmap.controls.ControlState controls() { return ctl; }
@@ -201,9 +203,13 @@ public class TileArrivalsBoard extends TileEntity implements ITickable, com.dogp
                 // disruption recovery: held behind a wreck / failed train, or running late after one
                 if (com.dogpound.railmap.auto.Disruptions.isHeld(world.provider.getDimension(), a.loco) && !"BOARDING".equals(when)) when = "DELAYED";
                 else {
-                    int late = com.dogpound.railmap.auto.Disruptions.delaySeconds(a.loco) / 60;
-                    if (late >= 2 && !"BOARDING".equals(when)) when = when + " +" + late;
+                    int ls = com.dogpound.railmap.auto.Disruptions.delaySeconds(a.loco);
+                    if ((a.service > 0 ? ls >= 60 : ls >= 120) && !"BOARDING".equals(when)) when = when + " +" + ls / 60;   // R4: a timetabled train shows from 1 min late
+                    else if (a.service > 0 && !"BOARDING".equals(when) && !"LATER".equals(when)) when = when + " OK";
                 }
+                com.dogpound.railmap.economy.PassengerData pdx = com.dogpound.railmap.economy.PassengerData.get(world);   // R4: how full it is
+                int seats = pdx.seats(a.loco);
+                if (seats > 0) name = name + " " + Math.min(199, Math.round(pdx.aboard(a.loco) * 100 / seats)) + "%";
                 found.add(new Object[]{ sortKey, new String[]{ name, dest, when } });
             }
             found.sort((x, y) -> Double.compare((double) x[0], (double) y[0]));

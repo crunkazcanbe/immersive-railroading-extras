@@ -104,6 +104,7 @@ public final class SafetyHolds {
         if (FailSafe.mode(w, FailSafe.RADIO_LOSS) == 1)
             for (SafetyData.TrainRec r : SafetyData.get(w).trains.values())
                 if (!r.gone && r.radio == 2 && now - r.radioLostAt >= 200 && r.berthPos != 0) hold.putIfAbsent(r.berthPos, "radio link lost: " + r.headcode);
+        com.dogpound.railmap.auto.Interlocking.holds(w, hold);                          // R1 flank protection / opposing locking
         SigHooks.holds(w, hold);                                                        // batch-3 #18 signals isolated for maintenance
         HOLD.put(dim, hold);
         ZONES.put(dim, zones);

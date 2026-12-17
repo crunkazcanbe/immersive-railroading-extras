@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "IGI",
+  "RCR",
+  "ILI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "item": "minecraft:comparator"
+  },
+  "L": {
+   "item": "minecraft:redstone_lamp"
+  }
+ },
+ "result": {
+  "item": "irextras:aspect_proving_rack",
+  "count": 1
+ }
+}

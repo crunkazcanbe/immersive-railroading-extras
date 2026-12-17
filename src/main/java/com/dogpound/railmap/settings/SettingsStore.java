@@ -56,6 +56,9 @@ public final class SettingsStore {
 
     public void reset() { values.clear(); }
 
+    /** forget the cached definitions (a block whose option list depends on its own state, e.g. a sign's face) */
+    public void invalidate() { defs = null; }
+
     /** raw write with no validation, for blocks that mirror their own fields into the console */
     public void put(String key, String value) { values.put(key, value); }
 

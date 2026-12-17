@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:braking_curve_calc"
+  },
+  "facing=east": {
+   "model": "irextras:braking_curve_calc",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:braking_curve_calc",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:braking_curve_calc",
+   "y": 270
+  }
+ }
+}

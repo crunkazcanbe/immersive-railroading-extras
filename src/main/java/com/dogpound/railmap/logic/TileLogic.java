@@ -44,7 +44,9 @@ import java.util.*;
  * lines. Runs on 12 V DC: dead (or burnt out) = every output off, the fail-safe state. On the console's WIRED page when
  * its control wire is landed; listed on the API tab's Logic page.
  */
-public class TileLogic extends TileEntity implements ITickable, IControlled, IWiredGear, ISettingsHolder {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileLogic extends TileEntity implements ITickable, IControlled, IWiredGear, ISettingsHolder, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     public enum Kind {
         GATE("logic_gate", "Logic Gate Module", new String[]{"AND", "OR", "XOR", "NAND", "NOR", "XNOR", "NOT A", "BUF A"}),
         TIMER("logic_timer", "Timer Relay", new String[]{"ON DELAY", "OFF DELAY", "PULSE", "FLASHER"}),

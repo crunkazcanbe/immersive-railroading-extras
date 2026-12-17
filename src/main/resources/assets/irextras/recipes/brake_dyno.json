@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SCM",
+  "IOI",
+  "FBF"
+ ],
+ "key": {
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 21
+  },
+  "I": {
+   "item": "minecraft:iron_block"
+  },
+  "O": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "B": {
+   "item": "irextras:part",
+   "data": 9
+  }
+ },
+ "result": {
+  "item": "irextras:brake_dyno"
+ }
+}

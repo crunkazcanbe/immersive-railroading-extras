@@ -29,4 +29,20 @@ public interface IWiredMachine {
     void wiredRead(Reading r, BlockInstrument.Inst k);
     /** everything a computer can read about it */
     Map<String, Object> wiredInfo();
+
+    /**
+     * 12-12 compat: what a Create Display Link on this block writes to a Display Board, "TOP|BOTTOM" (Create's
+     * IDisplaySource, attached to every wired IR Extras block with @Optional.Interface so it is gone without Create; each
+     * of those classes answers displayText() with this).
+     * Top line: its name; bottom: what its screen would show.
+     */
+    static String display(IWiredMachine m) {
+        String name = m.wiredName(), state;
+        try {
+            Reading r = new Reading();
+            m.wiredRead(r, BlockInstrument.Inst.SCREEN);
+            state = !r.line2.isEmpty() ? r.line2 : !r.status.isEmpty() ? r.status : r.unit.isEmpty() ? "" : Math.round(r.value) + " " + r.unit;
+        } catch (RuntimeException e) { state = ""; }
+        return (name == null ? "" : name).toUpperCase(java.util.Locale.ROOT) + "|" + state;
+    }
 }

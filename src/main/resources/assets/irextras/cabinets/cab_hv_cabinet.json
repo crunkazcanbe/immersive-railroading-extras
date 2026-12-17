@@ -1,0 +1,65 @@
+{
+ "block": "cab_hv_cabinet",
+ "title": "HV TRACTION LINE + TM1-4",
+ "hv": false,
+ "doors": [
+  {
+   "id": "m_cab_door1",
+   "model": "cab_hv_cabinet_door1",
+   "hinge": [
+    1.35,
+    1.78
+   ],
+   "angle": 105
+  },
+  {
+   "id": "m_cab_door2",
+   "model": "cab_hv_cabinet_door2",
+   "hinge": [
+    14.65,
+    1.78
+   ],
+   "angle": -105
+  }
+ ],
+ "fns": [
+  {
+   "id": "ctl",
+   "label": "12V CTL"
+  },
+  {
+   "id": "scr",
+   "label": "DISPLAY"
+  },
+  {
+   "id": "main",
+   "label": "AUX 480V"
+  },
+  {
+   "id": "lc",
+   "label": "LINE CONT"
+  },
+  {
+   "id": "tm1",
+   "label": "TM1 INV"
+  },
+  {
+   "id": "tm2",
+   "label": "TM2 INV"
+  },
+  {
+   "id": "tm3",
+   "label": "TM3 INV"
+  },
+  {
+   "id": "tm4",
+   "label": "TM4 INV"
+  }
+ ],
+ "relays": [
+  "K1 12V",
+  "K2 MAINS",
+  "K3 FAULT",
+  "K4 DOOR"
+ ]
+}

@@ -162,7 +162,7 @@ public final class TrainSim {
                 SimData data = SimData.get(world);
                 SimData.Car c = data.of(l.getUUID());
                 if (args.length > 2 && args[1].equalsIgnoreCase("damage")) { c.body = Math.max(0, Math.min(100, Float.parseFloat(args[2]))); data.markDirty(); }
-                if (args.length > 1 && args[1].equalsIgnoreCase("livery")) { c.livery = 1 - c.livery; data.markDirty(); }
+                if (args.length > 1 && args[1].equalsIgnoreCase("livery")) { c.livery = c.livery == 1 ? 0 : 1; data.markDirty(); }
                 say(sender, "§b" + EngineSim.label(l) + "§7: " + Appearance.line(world, l));
                 say(sender, "§8/irextras look damage <0-100> | livery   (test helpers; real repairs + repaints at a Formation & Livery Desk)");
                 return true;

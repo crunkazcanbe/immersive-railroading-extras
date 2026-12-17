@@ -1,1 +1,3 @@
-{"parent": "irextras:block/ohle_portal"}
+{"parent": "irextras:block/ohle_portal",
+  "display": {"gui": {"rotation": [0, 0, 0], "translation": [0, -4, 0], "scale": [1, 1, 1]}}
+}

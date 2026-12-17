@@ -1,1 +1,3 @@
-{"parent": "irextras:block/control_desk"}
+{"parent": "irextras:block/control_desk",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -1.419, 0], "scale": [0.507, 0.507, 0.507]}}
+}

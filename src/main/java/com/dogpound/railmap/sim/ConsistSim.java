@@ -200,6 +200,10 @@ public final class ConsistSim {
     static void incident(World mc, EntityMoveableRollingStock s, String key, String text) {
         Vec3d p = s.getPosition();
         BlockPos at = new BlockPos(p.x, p.y, p.z);
+        long now = mc.getTotalWorldTime();
+        Long last = WARNED.get("i:" + key);
+        if (last != null && now - last < 20 * 60) return;                    // the same car parting again within a minute: said already
+        WARNED.put("i:" + key, now);
         AlarmManager.get(mc).raise(mc, key, AlarmManager.Cat.INCIDENT, AlarmManager.Sev.CRITICAL, text, at, false);
         Recorder.event(mc, text);
         for (EntityPlayer pl : riders(s)) if (pl instanceof EntityPlayerMP mp) mp.sendMessage(new TextComponentString("§c⛔ " + text));

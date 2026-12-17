@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/vision_station",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-2, -2.25, 0], "scale": [0.4, 0.4, 0.4]}}
+}

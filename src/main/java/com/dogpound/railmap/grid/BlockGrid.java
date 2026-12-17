@@ -101,6 +101,8 @@ public class BlockGrid extends Block {
     private boolean link(IBlockAccess w, BlockPos p, EnumFacing side) {
         BlockPos n = p.offset(side);
         if (w.getBlockState(n).getBlock() instanceof BlockGrid) return true;
+        if (w.getBlockState(n).getBlock() instanceof com.dogpound.railmap.big.BlockBigPort bp && !bp.control) return true;   // a machine's Power Inlet
+        if (chaseHole(w, p, side)) return true;
         TileEntity te = w.getTileEntity(n);
         if (te == null) return false;
         EnumFacing back = side.getOpposite();
@@ -117,11 +119,23 @@ public class BlockGrid extends Block {
 
     /** a cable reaches toward a neighbour unless that neighbour is a machine showing us its control panel
      *  (real cables come in through glands at the back / sides / top / bottom, never through the panel) */
-    private static boolean conn(IBlockAccess w, BlockPos p, EnumFacing d) {
+    static boolean conn(IBlockAccess w, BlockPos p, EnumFacing d) {
         IBlockState s = w.getBlockState(p.offset(d));
-        if (!(s.getBlock() instanceof BlockGrid b)) return false;
+        if (s.getBlock() instanceof com.dogpound.railmap.big.BlockBigPort bp) return !bp.control;   // runs right into a machine's Power Inlet
+        if (chaseHole(w, p, d)) return true;                                                     // into a Wire Chase hole with power pulled through
+        if (w.getTileEntity(p.offset(d)) instanceof com.dogpound.railmap.wire.TileWire tw && tw.breakout()) return true;   // 12-12: into a trunk Breakout Box
+        if (!(s.getBlock() instanceof BlockGrid b))                                              // 12-11: right up to a device's mains inlet (GearInlets)
+            return d != EnumFacing.DOWN && com.dogpound.railmap.infra.MainsGear.takes(w, p.offset(d))   // 12-12: up into a device's bottom port too
+                    && !com.dogpound.railmap.wire.WireNet.intoFront(w, p.offset(d), d.getOpposite());   // 12-12b: never into its front
         return !panelFacing(b.kind, s, d.getOpposite());
     }
+
+    /** a Wire Chase on side d carrying a power cable, with a hole drilled in the face toward us */
+    static boolean chaseHole(IBlockAccess w, BlockPos p, EnumFacing d) {
+        return w.getTileEntity(p.offset(d)) instanceof com.dogpound.railmap.wire.TileWireChase c && c.hasPower() && c.hole(d.getOpposite());
+    }
+
+    public static boolean isPanelFace(BlockGrid b, IBlockState s, EnumFacing side) { return panelFacing(b.kind, s, side); }
 
     /** is `side` the control-panel face of this grid block? */
     static boolean panelFacing(GridKind k, IBlockState s, EnumFacing side) {
@@ -235,7 +249,10 @@ public class BlockGrid extends Block {
     }
 
     /** API: which control of `panel` (on the block at pos, front facing `facing`) the player is pointing at */
-    public static Panel.C panelHit(Panel panel, EnumFacing facing, BlockPos pos, EntityPlayer player) {
+    public static Panel.C panelHit(Panel panel, EnumFacing facing, BlockPos pos, EntityPlayer player) { return panelHit(panel, facing, pos, player, 0, 0); }
+
+    /** the same with the panel moved up by `lift` px and out by `dz` px (model z: a factory plant's desk hood) */
+    public static Panel.C panelHit(Panel panel, EnumFacing facing, BlockPos pos, EntityPlayer player, double lift, double dzPx) {
         if (panel == null) return null;
         net.minecraft.util.math.Vec3d eye = player.getPositionEyes(1f), look = player.getLook(1f);
         double ex = eye.x - pos.getX() - 0.5, ey = eye.y - pos.getY(), ez = eye.z - pos.getZ() - 0.5, dx = look.x, dy = look.y, dz = look.z;
@@ -244,7 +261,8 @@ public class BlockGrid extends Block {
             double nx = ez, nz = -ex; ex = nx; ez = nz;
             nx = dz; nz = -dx; dx = nx; dz = nz;
         }
-        double planeZ = panel.face / 16.0 - 0.5;                              // model z of the control faces, centred
+        ey -= lift / 16.0;
+        double planeZ = (panel.face + dzPx) / 16.0 - 0.5;                     // model z of the control faces, centred
         if (Math.abs(dz) < 1e-6) return null;
         double t = (planeZ - ez) / dz;
         if (t < 0 || t > 6) return null;

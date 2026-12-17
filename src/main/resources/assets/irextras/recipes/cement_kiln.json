@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "BHB",
+  "FGF",
+  "PMP"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:brick_block"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  },
+  "G": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  }
+ },
+ "result": {
+  "item": "irextras:cement_kiln"
+ }
+}

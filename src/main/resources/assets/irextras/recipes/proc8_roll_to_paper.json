@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "irextras:proc8_product",
+   "data": 3
+  }
+ ],
+ "result": {
+  "item": "minecraft:paper",
+  "count": 16
+ }
+}

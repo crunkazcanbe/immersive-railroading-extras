@@ -1,0 +1,628 @@
+{
+ "title": "cab_air_brake_console",
+ "surfaces": [
+  {
+   "side": "up",
+   "face": 3.56,
+   "title": "VALVES",
+   "controls": [
+    {
+     "id": "h_auto",
+     "t": "zone",
+     "u": 11.4,
+     "v": 4.6,
+     "w": 5.6,
+     "h": 5.2,
+     "col": "202020",
+     "label": "AUTO BRAKE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.13,
+     "v": 3.856,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "REL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.61,
+     "v": 2.78,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.4,
+     "v": 2.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LAP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.19,
+     "v": 2.78,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SVC"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.67,
+     "v": 3.856,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "EMER"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.4,
+     "v": 8.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AUTO BRAKE"
+    },
+    {
+     "id": "h_ind",
+     "t": "zone",
+     "u": 4.6,
+     "v": 4.6,
+     "w": 5.6,
+     "h": 5.2,
+     "col": "202020",
+     "label": "IND BRAKE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.33,
+     "v": 3.856,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "REL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.81,
+     "v": 2.78,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "1"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.6,
+     "v": 2.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "2"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.39,
+     "v": 2.78,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "3"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.87,
+     "v": 3.856,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FULL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.6,
+     "v": 8.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "IND BRAKE"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 3.95,
+   "title": "VALVE PLATES",
+   "controls": [
+    {
+     "id": "d_auto",
+     "t": "digits",
+     "u": 11.4,
+     "v": 11.4,
+     "w": 3.8,
+     "h": 0.7,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_ind",
+     "t": "digits",
+     "u": 4.6,
+     "v": 11.4,
+     "w": 3.8,
+     "h": 0.7,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 0.95,
+   "title": "FASCIA",
+   "controls": [
+    {
+     "id": "k_cut",
+     "t": "key",
+     "u": 13.0,
+     "v": 9.1,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "c0a040",
+     "label": "CUT IN",
+     "pos": [
+      "OUT",
+      "IN"
+     ]
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 9.6,
+     "v": 9.2,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "f0c020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.6,
+     "v": 8.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "sel",
+     "t": "push",
+     "u": 7.6,
+     "v": 9.2,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "2050d0",
+     "label": "SELECT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.6,
+     "v": 8.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SELECT"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 5.6,
+     "v": 9.2,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.6,
+     "v": 8.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 3.6,
+     "v": 9.2,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.6,
+     "v": 8.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 12.45,
+   "title": "AIR GAUGES",
+   "controls": [
+    {
+     "id": "g_mr",
+     "t": "gauge",
+     "u": 13.0,
+     "v": 16.9,
+     "w": 2.5,
+     "h": 2.5,
+     "col": "f2f0e6",
+     "label": "MAIN RES",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 15.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAIN RES"
+    },
+    {
+     "id": "g_er",
+     "t": "gauge",
+     "u": 9.65,
+     "v": 16.9,
+     "w": 2.5,
+     "h": 2.5,
+     "col": "f2f0e6",
+     "label": "EQ RES",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.65,
+     "v": 15.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "EQ RES"
+    },
+    {
+     "id": "g_bp",
+     "t": "gauge",
+     "u": 6.3,
+     "v": 16.9,
+     "w": 2.5,
+     "h": 2.5,
+     "col": "f2f0e6",
+     "label": "BRAKE PIPE",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.3,
+     "v": 15.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BRAKE PIPE"
+    },
+    {
+     "id": "g_bc",
+     "t": "gauge",
+     "u": 2.95,
+     "v": 16.9,
+     "w": 2.5,
+     "h": 2.5,
+     "col": "f2f0e6",
+     "label": "BRAKE CYL",
+     "max": 60
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.95,
+     "v": 15.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BRAKE CYL"
+    },
+    {
+     "id": "d1",
+     "t": "digits",
+     "u": 8.0,
+     "v": 14.4,
+     "w": 9.200000000000001,
+     "h": 0.46799999999999975,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d2",
+     "t": "digits",
+     "u": 8.0,
+     "v": 13.8,
+     "w": 9.200000000000001,
+     "h": 0.46799999999999975,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d3",
+     "t": "digits",
+     "u": 8.0,
+     "v": 13.2,
+     "w": 9.200000000000001,
+     "h": 0.46799999999999975,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "emg",
+     "t": "lamp",
+     "u": 13.8,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff2020",
+     "label": "EMERG",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.8,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "EMERG"
+    },
+    {
+     "id": "comp",
+     "t": "lamp",
+     "u": 12.64,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "COMP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.64,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "COMP"
+    },
+    {
+     "id": "lowair",
+     "t": "lamp",
+     "u": 11.48,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff4020",
+     "label": "LOW AIR",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.48,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOW AIR"
+    },
+    {
+     "id": "rel",
+     "t": "lamp",
+     "u": 10.32,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "RELEASED"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.32,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RELEASED"
+    },
+    {
+     "id": "flow",
+     "t": "lamp",
+     "u": 9.16,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "BP FLOW"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.16,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BP FLOW"
+    },
+    {
+     "id": "cutl",
+     "t": "lamp",
+     "u": 8.0,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "CUT IN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CUT IN"
+    },
+    {
+     "id": "dyn",
+     "t": "lamp",
+     "u": 6.84,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "8ad4ff",
+     "label": "DYN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.84,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DYN"
+    },
+    {
+     "id": "ovr",
+     "t": "lamp",
+     "u": 5.68,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "OVERCHG"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.68,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OVERCHG"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 4.52,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.52,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 3.36,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.36,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAINS"
+    },
+    {
+     "id": "link",
+     "t": "lamp",
+     "u": 2.2,
+     "v": 11.85,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "8ad4ff",
+     "label": "LINK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.2,
+     "v": 11.37,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LINK"
+    }
+   ]
+  }
+ ]
+}

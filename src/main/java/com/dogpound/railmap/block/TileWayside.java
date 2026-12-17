@@ -30,7 +30,9 @@ import java.util.Set;
  * covered since the last sample rather than where it happens to be right now — otherwise a fast
  * train steps straight over the sensor without ever being seen.
  */
-public class TileWayside extends TileEntity implements ITickable, com.dogpound.railmap.signal.IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileWayside extends TileEntity implements ITickable, com.dogpound.railmap.signal.IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- the modelled readouts, live (requested feature): the scale's weight display and WEIGH COMPLETE lamp, the AEI
     // reader's display and reading beacon. All on the 12 V instrument supply: dark without it. Also on the WIRED page.
     private final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();

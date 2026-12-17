@@ -35,7 +35,7 @@ import java.util.List;
  */
 public class PacketRailOps implements IMessage {
     public static final byte AUTO_SET = 0, AUTO_OFF = 1, SEND = 2, LINE_SAVE = 3, LINE_DELETE = 4,
-            ROUTE_SET = 5, ROUTE_CANCEL = 6;
+            ROUTE_SET = 5, ROUTE_CANCEL = 6, ARS_ADD = 7, ARS_DEL = 8;
 
     private byte op;
     private BlockPos board;
@@ -97,6 +97,20 @@ public class PacketRailOps implements IMessage {
         PacketRailOps p = new PacketRailOps(ROUTE_SET, board);
         p.a = start.toLong();
         p.b = end.toLong();
+        return p;
+    }
+
+    public static PacketRailOps arsAdd(BlockPos board, BlockPos start, BlockPos end, String pattern) {
+        PacketRailOps p = new PacketRailOps(ARS_ADD, board);
+        p.a = start.toLong();
+        p.b = end.toLong();
+        p.text = pattern;
+        return p;
+    }
+
+    public static PacketRailOps arsDel(BlockPos board, BlockPos start) {
+        PacketRailOps p = new PacketRailOps(ARS_DEL, board);
+        p.a = start.toLong();
         return p;
     }
 
@@ -218,6 +232,8 @@ public class PacketRailOps implements IMessage {
                 }
                 case ROUTE_SET -> reply = Interlocking.setRoute(world, BlockPos.fromLong(msg.a), BlockPos.fromLong(msg.b));
                 case ROUTE_CANCEL -> reply = Interlocking.cancelRoute(world, BlockPos.fromLong(msg.a));
+                case ARS_ADD -> reply = com.dogpound.railmap.auto.Ars.add(world, BlockPos.fromLong(msg.a), BlockPos.fromLong(msg.b), msg.text.isEmpty() ? "*" : msg.text);
+                case ARS_DEL -> reply = com.dogpound.railmap.auto.Ars.remove(world, BlockPos.fromLong(msg.a));
                 default -> reply = "";
             }
             if (!reply.isEmpty()) player.sendStatusMessage(new TextComponentString(reply), true);

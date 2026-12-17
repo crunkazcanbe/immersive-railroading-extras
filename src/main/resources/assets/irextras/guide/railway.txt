@@ -1,0 +1,586 @@
+@chapter railway | Railway & Trains | irextras:rail_map | 80
+IR Extras turns Immersive Railroading track into a working railroad. Trains are seen on a live map, signals read the track by themselves, dispatchers line routes, computers check every driver, trains run with nobody at the controls, and stations sell tickets and announce arrivals.
+
+This chapter goes in the order you will need things. First you see your trains. Then you signal them. Then you automate them. Last come the big networks: freight, depots, electric traction and keeping it all safe.
+
+Almost every powered block here runs on the **12 V control supply**. If a screen is dark or a signal stays red, check its 12 V first. See [[pw_wiring_tutorial]].
+
+# ---------------------------------------------------------------- first trains
+@entry rw_overview | Getting Started | irextras:signal_wrench
+IR Extras does not replace Immersive Railroading. You still lay IR track and drive IR locomotives. This mod adds everything around them.
+
+You need three things to start:
+
+**1. A Rail Map.** It shows your track, switches, stations and every train, live. See [[rw_rail_map]].
+
+**2. A Signal Wrench.** It links signals to relay cases, levers, panels and ticket machines. Sneak-right-click with it on most IR Extras blocks to open their **Settings Console**, where every option of that block lives. On signals, crossings and lineside signs, sneak-right-click opens a size slider so the piece matches your train size.
+
+**3. 12 V power.** Signals, crossings, boards and desks need the 12 V control supply. Without it they fail safe: signals go dark (trains treat a dark signal as Stop), crossings go down, track circuits read occupied.
+@item irextras:rail_map irextras:signal_wrench irextras:instrument_wire
+@recipe irextras:signal_wrench
+@tip The wrench glints while it is holding a picked block. Right-click the air to drop the selection.
+@warn Gear placed in an old world keeps working without 12 V until the first time it gets power. After that it needs power like everything else.
+
+@entry rw_rail_map | The Rail Map | irextras:rail_map
+The Rail Map is a pocket map of the railroad. Right-click it and the server scans the track around you. When the scan arrives the map screen opens.
+
+It shows:
+- track, coloured by kind, with every switch;
+- signals with their current aspect;
+- stations, loaders and unloaders;
+- every train, moving live.
+
+The same map screen opens from a **Control Center Console** or a wall of **Rail Display Panels**. Those stay put, rescan by themselves while someone is near, and keep the train feed live. See [[rw_control_center]].
+@recipe irextras:rail_map
+@tip Use **Rescan** after you lay new track. **Center** jumps back to where the map was opened.
+
+@entry rw_map_screen | Using the Map Screen | irextras:rail_map
+**Drag** to pan. **Scroll** to zoom around the cursor. Hover anything for a readout.
+
+**Click a switch** to throw it. The interlocking may refuse if a route is locked over it ([[rw_ctc]]).
+
+**Click a stop or a piece of track** to name a station there. Type the name and press **Save**. **Remove station** deletes it. For an IR loader or unloader the panel also offers **Load / unload now**.
+
+**Click a train** to open its card. The card has throttle and brake up and down, reverser forward / neutral / reverse, horn, bell and **emergency stop**. These are the normal IR controls, so physics, brakes and signals all still apply. **Follow** keeps the map on that train.
+
+The bottom row holds **Timetable** (the arrivals and departures log), **Lines** ([[rw_driverless]]), **Set route** ([[rw_ctc]]) and **Program** ([[rw_programs]]).
+@warn Emergency stop puts throttle to zero, reverser to neutral and the train brake to full. A long heavy train still needs room to stop.
+
+@entry rw_stations | Naming and Running Stations | irextras:station_master
+A station is just a named spot on the track. Name it on the map ([[rw_map_screen]]) or with a **Station Master's Desk**.
+
+The desk is the brain of one station. It registers the station name so boards, tickets and driverless trains know it. It finds the platforms from the **Platform Number Signs** near it, watches trains arrive and leave, announces them and keeps the day's numbers. Sneak-right-click it with the Signal Wrench to set it up: the kind of station (the passenger model sizes its catchment by it), the dwell time for driverless trains, and request-stop behaviour (a driverless train runs through when nobody is waiting and nobody is aboard).
+
+Station blocks such as ticket machines and arrivals boards belong to the nearest named station within reach (`48` blocks by default).
+@item irextras:station_master irextras:station_modern_platform_sign irextras:station_modern_name_sign
+@tip Four styles of platform kit exist: Victorian, Modern, Metro and Rural Halt. They are decoration plus the platform number sign the desk reads.
+
+# ---------------------------------------------------------------- signals
+@entry rw_signal_basics | How Automatic Signals Work | irextras:signal_color_light
+IR Extras uses real American Automatic Block Signalling. Once a second each mast follows the track it faces to the end of its **block**. A block ends at an **Insulated Joint** or at the next signal facing the same way.
+
+- A train in the first block: **Stop**.
+- The next block occupied: **Approach** (yellow).
+- The block after that occupied: **Advance Approach** (flashing yellow).
+- Otherwise: **Clear** (green).
+
+If a switch inside the first block is set to the diverging route, a two-head mast shows the medium-speed version of the aspect.
+@page
+@table Aspect | Lamps | Means
+@table Clear | Green | 3+ blocks clear
+@table Adv. Approach | Flash yellow | 2 blocks clear
+@table Approach | Yellow | Stop at next
+@table Diverging | Red / green | Medium speed
+@table Restricting | Red / lunar | Creep, see ahead
+@table Stop | Red | Do not pass
+@table Dark | none | Treat as Stop
+A **permissive** red (number plate) lets a train stop, then go on at restricted speed. An **absolute** red never lets it pass.
+@tip Driverless trains and train protection both read these aspects and brake on a proper curve for them.
+
+@entry rw_signal_masts | Signal Masts | irextras:signal_searchlight
+Six families of signal. They all run the same block logic and only show the aspect differently.
+@item irextras:signal_color_light irextras:signal_searchlight irextras:signal_position_light
+@item irextras:signal_color_position irextras:signal_dwarf irextras:signal_semaphore
+**Color Light**: three hooded lamps per head. **Searchlight**: one lamp that changes colour. **Position Light (PRR)**: rows of amber lamps, the row's angle is the aspect. **Color Position (B&O)**: coloured lamp pairs at angles. **Dwarf**: ground level, for yards and sidings. **Semaphore**: a blade at an angle with a coloured lens.
+
+Place a mast beside the track, facing the oncoming train. It governs the nearest track in front of its lamps.
+
+**Sneak-right-click** adds heads (up to the style's maximum). **Right-click** cycles the mode:
+@table Mode | What sets it
+@table Automatic | the track
+@table Redstone | input strength
+@table Fixed aspect | you, by click
+@table CTC | dispatcher route
+@page
+**Redstone out**: the mast powers the block it stands on. `15` Clear, `7` Approach, `3` Restricting, `0` Stop.
+
+**Redstone in**: powering a mast holds it at Stop whatever the track says.
+
+In **Redstone** mode the input strength picks the aspect: `0` Stop, `1-5` Restricting, `6-10` Approach, `11+` Clear.
+@recipe irextras:signal_color_light
+@warn A signal with no 12 V is dark, and the railway treats it as Stop. With a Signal Battery Cabinet nearby it shows a red lamp on battery instead.
+
+@entry rw_track_circuits | Insulated Joints and Track Circuits | irextras:insulated_joint
+Two blocks go on the ground beside the track. They are silent and hidden once the train is over them.
+
+**Insulated Joint**: marks a block boundary. Place it 2-3 blocks from the track centre, outside the train. Signals look ahead as far as the next joint. Use joints to cut a long line into many short blocks so trains can follow closer.
+
+**Track Circuit**: a detector. It outputs full redstone while a train is within its range. Right-click steps the range: `2`, `4`, `8`, `16`, `32`, `64` blocks. Use it for crossings, yard lights or your own interlocking without touching the automatic signals.
+@item irextras:insulated_joint irextras:track_circuit
+@recipe irextras:track_circuit
+@tip A track circuit with no 12 V reads occupied. That is the safe failure.
+
+@entry rw_signal_bridge | Signal Bridges and Gantries | irextras:signal_bridge
+A signal bridge is the gantry trains ride under. Place one post on each side of the track, both facing the oncoming train. The two posts find each other and build the span on their own, up to a wide reach. No middle pieces to place.
+
+The span then hangs a working head over every track below it. Each head is its own signal: it walks its own track and shows its own aspect. The bridge outputs redstone for the best aspect on it.
+
+The gantry builds real walkway blocks, so you can stand on it. Size it with the wrench so it clears your tallest stock.
+@item irextras:signal_bridge irextras:gantry_frame irextras:gantry_deck irextras:gantry_rail irextras:gantry_antenna
+@recipe irextras:signal_bridge
+
+@entry rw_relay_case | Relay Cases and Linking | irextras:relay_case
+The **Relay Case** is the grey box beside the track where redstone meets the signalling. One box can control a whole junction of signals.
+
+**Linking:** right-click a signal with the Signal Wrench, then right-click the relay case. Do the same pair again to unlink. Signals must be within `64` blocks of the box.
+
+Right-click the box bare-handed to cycle its mode:
+- **Hold**: power the box and every linked signal goes to Stop. Cut the power and they read the track again. A dispatcher's lever.
+- **Drive**: linked signals show what the input says: `0` Stop, `1-5` Restricting, `6-10` Approach, `11+` Clear.
+- **Report**: the box ignores input and emits `15` when every linked signal is clear, `0` when any is at Stop.
+
+In every mode a comparator reads the worst aspect on the box.
+@recipe irextras:relay_case
+@tip Breaking a relay case releases everything it held, so no signal is left stuck at red.
+
+@entry rw_crossings | Grade Crossings | irextras:crossing_gate
+A crossing wakes when a train comes within its **wake distance**, holds while the train is on it, and clears when it has passed. Right-click to step the distance: `16`, `32`, `48`, `64`, `96`, `128` blocks (the Settings Console allows any value).
+
+Three parts: the **Crossing Signal** (crossbuck with flashing lights and bell), the **Crossing Gate** (arm that drops across the road and blocks it while down), and the **Crossing Cantilever** (lights on an arm over the road).
+
+Redstone works both ways. Power it to force the lights and gates down. It emits `15` while active.
+@item irextras:crossing_signal irextras:crossing_gate irextras:crossing_cantilever irextras:crossbuck
+@recipe irextras:crossing_gate
+@tip For constant warning time and road queues, add a **Level Crossing Predictor** and wrench the crossings onto it.
+@warn With no 12 V a crossing goes down and stays down.
+
+@entry rw_lineside | Speed Signs and Lineside Kit | irextras:speed_sign
+The **Speed Limit Sign** is posted in mph. Right-click steps it: 10 to 60 in fives, then 70, 79, 90. It governs the track from where it stands onward, for trains it faces. Driverless trains and train protection obey it.
+
+The **Railway Sign** can show any railroad sign face. Right-click it with the Signal Wrench to cycle the face. The custom face lets you type your own text.
+
+The rest is scenery that makes a line look real: whistle post, milepost, switch stand, derail, bumper post, crossbuck, cabinets, stop boards and more. All of it can be resized with the wrench.
+@item irextras:speed_sign irextras:rail_sign irextras:whistle_post irextras:milepost irextras:switch_stand irextras:bumper
+@recipe irextras:speed_sign
+
+@entry rw_us_signs | US Railroad Signs | irextras:us_sign_crossing
+Every standard US railroad sign is in five sign posts, one per family. Place a post facing the oncoming train or the road. **Right-click** it with an empty hand to pick the face from a list, or **sneak + mouse wheel** while looking at it to flip through them. Signs with numbers (mileposts, speeds, crossing ID, phone) have text boxes in the same screen.
+@item irextras:us_sign_crossing irextras:us_sign_authority irextras:us_sign_speed irextras:us_sign_lineside irextras:us_sign_station
+@table Post | Faces | Rules
+@table Grade Crossing | 24 | MUTCD
+@table Operating Limit | 17 | GCOR
+@table Speed + Slow Order | 14 | GCOR
+@table Lineside Marker | 18 | GCOR
+@table Station Board | 7 | road styles
+@page
+Every sign is drawn to its real shape: crossbuck blades, the round yellow **RXR** advance warning, diamonds, the octagon, the yield triangle, flags on staffs. The back is galvanized grey like the real thing (turn on **Face on both sides** for a two-faced sign). Signs are reflective at night. Resize them with the Signal Wrench like the rest of the lineside kit.
+@tip The older [[rw_lineside|Railway Sign]] is still there for quick text boards. These posts are the accurate ones.
+@recipe irextras:us_sign_crossing
+
+@entry rw_us_crossing_signs | Grade Crossing Signs (MUTCD) | irextras:us_sign_crossing
+A public crossing needs a **Crossbuck** (R15-1) on each side of the tracks. In the screen add the **number-of-tracks** plate (R15-2P, two tracks or more) and the **EXEMPT** plate (R15-3P). Passive crossings get the crossbuck with a **Stop** or **Yield** sign on the same post.
+
+Down the road, `100` to `500` blocks before the tracks, put the round yellow **Advance Warning** (W10-1). Add the **No Train Horn** plate in a quiet zone. **Side Road** and **Skewed Crossing** diamonds warn of tracks around a corner or at an angle.
+@page
+Every crossing gets a blue **Emergency Notification Sign** (I-13): the railroad's 24-hour number, the crossing's DOT ID and the railroad name. Type them in the screen.
+
+Also in this post: LOOK (R15-8), Do Not Stop on Tracks (R8-8), Tracks Out of Service (R8-9), Stop Here When Flashing (R8-10), Quiet Zone crew boards, Watch for Trains, pedestrian Stop Here, No Trespassing and Private Crossing.
+@tip Lights and gates are the [[rw_crossings|Crossing Signal and Gate]]; a [[rw_crossings|Level Crossing Predictor]] gives them constant warning time.
+
+@entry rw_us_operating_signs | Operating Limits and Speed Signs | irextras:us_sign_speed
+The **Operating Limit** post marks where the rules change: Yard Limit, Begin / End CTC, ABS, PTC and Restricted Limits, DTC block names, control point names, main track numbers, siding name and length, and "Call Dispatcher".
+
+The **Speed** post holds trains to speeds. Train protection and driverless trains obey these:
+@table Sign | PTC does
+@table Speed board | hold to mph
+@table Curve / slow order | hold to mph
+@table Red / blue flag | stop short
+@table Green flag / R | resume speed
+@table Yellow flag | warning only
+@page
+A two-number speed board is passenger over freight: trains are held to the **lower** number. A limit lasts until the next speed sign or a **Resume** (green flag or "R" board). The yellow and yellow-red flags are the advance warning two miles before a slow order. The "D" board and the qualifier plates are information only.
+
+The **Lineside** post has the W and X whistle posts, mileposts and kilometre boards, the defect detector board, approach signal marker, clearance point and fouling markers, derail sign, flanger boards for the snowplow, close clearance, bridge and tunnel clearance, weight limits, and the High Voltage and Third Rail warnings.
+@warn Speed signs only count for trains they face. Place them facing the oncoming train, beside the track.
+
+@entry rw_derail | Hand-Thrown Derail | irextras:derail_device
+A **derail** guards the main line from cars rolling out of a siding. Place it beside the siding track. **Right-click** throws the lever: **ON** (on the rail) any Immersive Railroading car or loco that rolls past goes on the ground through the wreck system. Slow ones just drop their wheels; faster than the set speed (`25 km/h`) they tip over. **OFF** (swung clear) trains pass.
+
+Redstone: power lifts it clear, no power puts it back on. A switch machine or the dispatcher can work it that way.
+@item irextras:derail_device irextras:us_sign_lineside
+@recipe irextras:derail_device
+@page
+Train protection knows a derail that is ON. A locomotive on PTC stops short of it, so the derail catches what PTC can't: cars rolling away on their own. Turn **Reported to PTC** off in its screen for a derail that isn't wired into the signal system.
+
+Rerail what it catches with the rerailer, see [[rw_wrecks]]. Mark it with the yellow **Derail sign** from the Lineside post.
+
+@entry rw_signal_radio | Signal Call Radio | irextras:signal_radio
+US crews call every signal on the radio. The **Signal Call Radio** does it for them. Place it beside the track near a signal. Each locomotive that passes is called once: "PRIDE 4512 east, approach, milepost 52.3". It is shown in chat and spoken in every listener's radio in an American voice.
+
+Right-click it to set the railroad's call sign, the milepost, the radio range and how close a train must pass. Redstone out is `15` while the last call was **Stop**, so a dispatcher's alarm can listen to it.
+@recipe irextras:signal_radio
+@tip The interlocking lever frame is in the [[rw_desks|Signal Box]], PTC is [[rw_protection]], constant warning time is the [[rw_crossings|Level Crossing Predictor]].
+
+# ---------------------------------------------------------------- dispatching
+@entry rw_ctc | CTC Routes and the Interlocking | irextras:dispatcher_board
+On a real railroad a dispatcher sets **routes**: click the signal you start at, then the signal you want to reach. IR Extras works the same way.
+
+On the map press **Set route**, click the entrance signal, then the exit signal. The interlocking finds the way, throws and **locks** every switch on it, and clears the entrance signal. Click a signal that already starts a route to cancel it.
+
+The interlocking makes conflicting routes impossible. A locked switch cannot be thrown the other way until its lock is released. Two trains following each other through the same switch may share a lock. Locks release once the train has gone by, and time out after `90` seconds if it never comes.
+
+**Diamond crossings** are locked too. A route on one road is refused while the other road holds the diamond.
+@page
+Set a signal to **CTC** mode to make it an absolute signal at a control point. It shows Stop until a dispatcher route is set through it.
+
+Other ways to set routes: the **NX Desk** ([[rw_desks]]), signal box programs ([[rw_programs]]), the **Route Macro Panel** (16 stored route sets, one button each) and the Data Link ([[rw_computers]]).
+@item irextras:route_macro_panel irextras:route_release_cabinet
+@tip The **Route Release Timer Cabinet** adds approach locking and timed release of cancelled routes for routes near it.
+
+@entry rw_control_center | The Control Center | irextras:dispatcher_board
+The **Control Center Console** is a 3 wide, 2 tall desk with a big screen and real working controls. Right-click a control on the desk to work it. Right-click the screen to open the full Control Center.
+
+The Control Center is the map screen with tabs across the top. Some of them:
+@table Tab | Shows
+@table Trains | every train, live
+@table Signals | every aspect
+@table Wired | the 12 V bus
+@table Alarms | ack, shelve, reset
+@table Safety | holds, radio
+@table OLE/Wx | wire, weather
+@table Track | TSRs, assets
+@table Rewind | last 15 min
+@table Depot | fleet, jobs
+@page
+The console needs mains (`120`, `208` or `240 V AC`) for the screens and computer, and 12 V DC for the desk buttons and lamps. Over `264 V` burns it out; an Electrician's Screwdriver repairs it.
+
+The desk has an **ALL STOP** latch and a **CBTC** key. Trains it holds keep their brakes on.
+
+**Rail Display Panels** placed in a solid rectangle merge into one wall screen that shows the map. Keep the wall rectangular.
+@item irextras:dispatcher_board irextras:display_panel irextras:annunciator irextras:event_recorder
+@recipe irextras:dispatcher_board
+@tip Place an **Event Recorder** with 12 V to make the Rewind tab work. The **Alarm Annunciator** shows every IR Extras alarm with horn and strobe.
+
+@entry rw_desks | NX Desk, Control Desk and Lever Frame | irextras:nx_desk
+**NX Route-Setting Desk**: a desk top that maps the track and signals around it. Look at the desk top and press the entrance signal button, then the exit. Fascia buttons: ALL SIG ON (cancel every route), EMERG REPL (cancel and bar new routes), CANCEL, LAMP TEST, DAY NIGHT, ALARM ACK.
+
+**Signalling Control Desk**: 12 push buttons you program (sneak + wrench). Each can toggle or pulse a channel, set or cancel a route, throw a switch, or hold or release a signal. It has lamps, two small screens, an alarm buzzer and a LOCK key.
+
+**Signal Box lever frame**: twelve levers in the real colours, interlocked like a tappet frame. Pick a signal or switch track with the wrench, then right-click a lever. Points cannot move while their lock lever is in; a home signal cannot clear until its points are locked. The levers are mechanical; the block instruments and bells need 12 V.
+@item irextras:nx_desk irextras:control_desk irextras:signal_box
+@warn With no 12 V the NX function buttons and the control desk are dead.
+
+@entry rw_programs | Signal Box Programs | irextras:signal_box
+The **Signal Box Computer** opens the map straight into the program editor. The **Program** button on any map does the same.
+
+A program is a list of plain rules: **WHEN** condition **THEN** action **ELSE** action. No code. Pick places by clicking them on the map.
+
+Conditions include: track circuit occupied or clear, a train near or stopped near, a signal at Stop, a switch position, a channel on or off, redstone, day or night, a route set, an expression, an event, a timer.
+
+Actions include: hold a signal, give it an aspect, throw a switch, set or cancel a route, turn a channel on or off, announce, raise an alarm, set a variable, start a timer, run a routine, send an event, press a machine control.
+
+The program runs twice a second. A rule that keeps failing is switched off with an alarm.
+@page
+The world has **64 wireless channels**. Desks, programs and logic modules all share them.
+
+The **Redstone Interface** joins redstone to channels. Plain redstone drives one channel or is driven by one. A Project Red bundled cable drives a run of 16 channels.
+@item irextras:signal_box irextras:channel_io
+@tip Events look like `arrive:Harbor`, `channel:5:on` or `alarm`. A pattern like `arrive:*` hears every arrival.
+
+@entry rw_logic | Logic Modules | irextras:logic_timer
+Seven DIN-rail modules run a station, yard or loading process without a computer: **Gate**, **Timer**, **Counter**, **Comparator**, **Latch + Edge**, **Arithmetic** and **Sequencer** (a state machine).
+
+Each has inputs A, B, C and one output Q. An input can read a channel, an instrument wire colour, redstone (A left side, B right side, C underneath as you face it), a program variable or an expression. Q drives a channel, redstone out of the back and a variable.
+
+The front panel works: FUNCTION selector, preset arrows with step x1 / x10 / x100, RESET, and a FORCE key (AUTO / ON / OFF). A forced module raises a standing alarm until it goes back to AUTO.
+@item irextras:logic_gate irextras:logic_timer irextras:logic_counter irextras:logic_compare irextras:logic_latch irextras:logic_sequencer
+@recipe irextras:logic_timer
+@warn A module with no 12 V turns every output off. Design so that "off" is the safe state.
+
+# ---------------------------------------------------------------- protection
+@entry rw_protection | Train Protection | irextras:balise
+Every locomotive a person drives is watched by **train protection** (like American PTC). Twice a second it follows the track the way the switches lie, reads the signals and signs ahead, and compares your speed with a braking curve.
+
+More than `8 km/h` over the curve: **penalty brake**, throttle off and brakes full until you are back under it. Reaching a Stop signal at speed: **emergency brake**. The action bar tells you why.
+
+**Driver aids** ride along too:
+- **Vigilance**: no driver action for `60` s while moving and the cab buzzes. No acknowledge within `7` s: penalty brake.
+- **AWS**: a bell before a clear signal, a horn before a restrictive one. Acknowledge the horn or the brakes go on.
+- **SPAD**: passing a signal at danger means emergency brake and a critical alarm.
+- **Driver advisory**: POWER, CRUISE, COAST or BRAKE, and the speed to aim for.
+@page
+The acknowledge key is `\` by default (Options, Controls, "Driver acknowledge"). It answers vigilance and AWS, and resets a penalty or SPAD once the train has stopped.
+
+Lineside gear that talks to protection:
+@item irextras:balise irextras:train_stop irextras:safety_supervisor irextras:braking_curve_calc
+**Balise Group**: sends a speed limit, end of authority or route data to every train that passes. **Train-Stop Trip Cock**: its arm rises when its signal is at danger and trips the brakes of a train that passes. **Independent Safety Supervisor**: checks driverless trains against their authority; ENFORCE brakes and holds them.
+@warn A balise with no 12 V is silent. A trip cock with no 12 V keeps its arm up.
+
+@entry rw_dmi | The Cab Display and DMI | irextras:cab_driver_display
+While you ride a protected or driverless train, a cab display appears on screen: the mode, a big speed readout, a speed bar with the permitted-speed hook, and a distance-to-go column that drains as you close on your limit.
+
+Press `]` (Options, Controls, "Driver display") for the full **DMI**, laid out like an ETCS screen. Left: distance-to-target bar, speedometer with the permitted speed, target speed. Middle: the planning area with the speed profile, signals at danger, the next stop and the gradient. Bottom: brake and air gauges, notch and reverser. Right: soft keys you click.
+
+Pages: **MAIN**, **AUX** (auxiliary switches), **MU** (lead, multiple unit, distributed power) and **FAULT**. The game keeps running while the DMI is open.
+@tip The cab desk blocks (Master Traction Controller, Air-Brake Console, Driver Display and more) are full driving desks you can also place by the track for training.
+
+@entry rw_safety_gear | Axle Counters, Radio and Possessions | irextras:axle_evaluator
+**Axle counters** replace track circuits on long sections. Each **Axle Counter Head** counts wheelsets in and out. Wrench-pick a head, then click a section on the **Axle Counter Evaluator**. A section reads CLEAR, OCCUPIED or DISTURBED; a disturbed one needs a reset.
+
+**Train radio**: a **Train Radio Mast** is a GSM-R cell. Trains in it register and report. Losing the link inside a cell triggers the fail-safe. The **Radio Dispatch Desk** calls trains, broadcasts, and can stop everything at once. **Radio Repeaters** fill dead zones.
+
+**Emergency Stop Plunger**: all signals into its zone go to danger and radio trains stop. Resets with its key.
+
+**Track Blocking Switch**: key it to BLOCK and you hold a possession. Signals into the zone go red and routes through it are refused. Track work is safe inside one.
+@item irextras:axle_counter_head irextras:axle_evaluator irextras:radio_mast irextras:radio_desk irextras:emergency_plunger irextras:possession_switch
+@recipe irextras:axle_counter_head
+
+# ---------------------------------------------------------------- automation
+@entry rw_driverless | Driverless Trains | irextras:dispatcher_board
+Any locomotive can drive itself. Click it on the map, open **Driverless**, pick a mode and press **Start driverless**:
+- **Line**: round and round a line, last stop back to the first.
+- **Shuttle**: end to end and back.
+- **On call**: waits at home until a ticket calls it.
+- **Send to a station**: one trip, then it waits there.
+
+Set its max speed (default `60 km/h`) and dwell time with the + and - buttons.
+
+A driverless train finds its way over the real track, even reversing out of a terminus. It locks and throws switches ahead, never under another train. It brakes for reds, slows for yellows, obeys speed signs, then stops at the platform, rings the bell, runs the station's loaders, waits and whistles off. It uses the normal throttle and brakes. Nothing teleports.
+@page
+**Lines** are named, coloured lists of stations. On the map press **Lines**, then **New line**, and click named stations in the order the train visits them. **Undo stop** removes the last one. **Save line**.
+
+Each stop has an order, shared by every train on the line:
+@table Order | Does
+@table Stop | load, unload, go
+@table Full load | wait till full
+@table Unload all | only unload
+@table Load only | only load
+@table Go via | pass through
+@table Wait 60s | long stop
+@tip Full load gives up after `10` minutes so a train never waits forever. Trains earn money for cargo delivered, paid by distance.
+
+@entry rw_cbtc | Moving Block (CBTC) | irextras:dispatcher_board
+Fixed blocks keep one train per block. **Moving block** works out every train's safe stopping point live: the tail of whatever is in front, minus a `20 m` margin. That point is the train's limit of authority, and its braking curve to that point is the speed it may do. Trains follow each other at braking distance, not a whole block apart.
+
+Switch a line to CBTC with the **Signalling** button when editing it in **Lines**. Its driverless trains then ignore lineside block signals and run on their authority. Speed signs, switch locks and stations still count.
+
+Trains a person drives get rear-end protection from it too, with a slow shunting allowance (`12 km/h`) so you can still creep up and couple.
+
+The map draws every train's authority envelope.
+@tip CBTC trains also ignore the fog speed limits for lineside signals, because their authority is in the cab.
+
+# ---------------------------------------------------------------- stations
+@entry rw_tickets | Tickets and Fare Gates | irextras:ticket_machine
+**Ticket Machine**: right-click for the touch screen. Pick a destination, one way or round trip, pay the fare, and it prints a ticket. The default fare is one iron nugget per `200` blocks between stations.
+
+Right-click the machine holding a ticket from this station to **ride**. The dispatcher sends a train: one already running a line through both stations, or the nearest on-call train.
+
+Link platform signals to the machine with the Signal Wrench (pick the signal, click the machine). They are held at Stop while a train is boarding.
+
+Redstone: a short pulse when a ticket is accepted, a steady signal while a train boards.
+@page
+**Fare Gate**: right-click holding a ticket valid here (going out from or arriving at this station). It opens for `3` seconds, chirps and passes redstone while open. A spent ticket is refused.
+@item irextras:ticket_machine irextras:ticket_gate irextras:ticket
+@recipe irextras:ticket_machine
+@tip A fare gate with no 12 V stands open so people can always get out.
+
+@entry rw_station_info | Arrivals Boards, PA and PIS | irextras:arrivals_board
+**Arrivals Board**: shows the driverless trains due at the nearest station, where they go and when. Boards side by side facing the same way join into one wide board. When a train pulls in it chimes and flashes NOW ARRIVING.
+
+**Station PA Speaker**: plays the chime and reads the announcement when a train calls. Right-click repeats the last one.
+
+**PIS** (passenger information): place a **PIS Server Rack** and every board, sign, ticket machine and PA reads one shared feed. In AUTO it writes delays, cancellations, connection risks and evacuations itself. Operators can publish messages, alter platforms and EVACUATE. **PIS Platform Signs** hang over the platform. A sign that cannot reach a working server shows a fallback message, never old information.
+@item irextras:arrivals_board irextras:pa_speaker irextras:pis_server irextras:pis_board irextras:announce_unit irextras:master_clock
+@recipe irextras:arrivals_board
+@tip The **Master Clock** keeps every station clock, board and PIS sign in range on the same time.
+
+@entry rw_platforms | Doors and Platforms | irextras:door_controller
+**Station Door Controller**: put it on the platform edge. When a train stops beside it: arrival chime, doors open on the platform side, dwell, warning beeps, doors close. The train is held until every door is shut, and **Platform Screen Doors** nearby follow it. Redstone out: `15` doors open, `7` closing, `0` otherwise. Sneak + wrench programs it.
+
+**Platform Door Safety Controller**: wrench the two platform-end rails onto END A and END B. No door opens until the train stops. Coaches off the end stay locked. A train standing too far past an end has OVERRUN and stays locked until set back.
+
+**Platform Allocation Panel**: link up to six platform roads. In AUTO each arriving driverless train is given the best free platform: long enough, right direction, no conflicting move, step-free preferred.
+@item irextras:station_doors irextras:psd_door irextras:psd_panel irextras:door_controller irextras:platform_panel irextras:crowd_monitor
+@recipe irextras:door_controller
+@warn A door safety controller with no 12 V releases nothing: doors fail locked.
+
+@entry rw_detectors | Defect Detectors and Wayside Readers | irextras:defect_detector
+The **Defect Detector** watches the track beside it and talks on the radio after every train, like the real ones: "detector, milepost 12.4, track 1. No defects. Train speed 42. Total axles 36. Detector out." Everyone within `160` blocks hears it.
+
+It only reports what it can measure: **hot box** (a car rolling by with its hand brake on has hot wheels), **dragging equipment** (a derailed car still being hauled), **excessive speed** (over the posted limit nearby) and **stopped on detector**. The defect comes with its axle number, the way real ones say it. The report is also spoken in each listener's radio in an American voice. Rename it in an anvil to name it. Sneak-right-click steps the track number. Redstone: `15` on a defect, `8` on a clean train.
+
+**Track Scale**: weighs whole trains as they pass. **AEI Reader**: identifies every vehicle and keeps the consist list. **Axle-Load Weighbridge**: weighs axle by axle and checks balance.
+@item irextras:defect_detector irextras:track_scale irextras:aei_reader irextras:axle_weighbridge
+@recipe irextras:defect_detector
+
+# ---------------------------------------------------------------- freight
+@entry rw_loading | Loading and Unloading Freight | irextras:loading_silo
+**Loading Silo**: an overhead loadout. Place it one block above the rail; it straddles the track with gantry legs. Put a chest or hopper against a leg. It fills the car underneath from that stockpile.
+
+**Unloading Pit**: place it under the rail with a chest or hopper against it. It empties the car standing over it.
+
+Both work on a creeping train, like real flood loaders. A car crawling under the slow-speed setting keeps loading; a car going fast does not. A filter limits what moves (`minecraft:coal`, `modid:*`, `ore:ingotIron`).
+
+They work with Immersive Railroading freight, Traincraft cars, chest minecarts and any wagon with an inventory. A comparator reads the served car's fill level, `0-15`.
+@item irextras:loading_silo irextras:unloading_pit irextras:gantry_leg
+@recipe irextras:loading_silo
+@tip "Stop the train when the hopper is full" is just a comparator and a redstone line to a relay case in Hold mode.
+
+@entry rw_freight_contracts | Freight Contracts and Waybills | irextras:freight_office
+Industries that need goods post **contracts** to fetch them from industries that make them. Factories, depot stores and fuel points that run short order automatically.
+
+At the **Freight Office**, browse the board with PREV / NEXT and press ACCEPT. The printer gives you a **Waybill**: what goes where, how much, by when and what it pays.
+
+Load the goods at the origin. Only cars loaded there with the contract's goods are billed to it. Unload them at the destination and the load counts. COLLECT PAY at the office. On time pays in full; late pay drops 10 % each in-game hour, never below a quarter.
+
+Fluid contracts work the same way with tank cars.
+@item irextras:freight_office irextras:waybill
+@recipe irextras:freight_office
+@tip The Freight tab of the Control Center shows every contract, who is hauling it and the deadline.
+
+@entry rw_containers | Containers | irextras:container_terminal
+**Shipping Containers** carry goods as one box. The **Container Terminal** is a gantry crane over a yard: a truck apron, a rail lane 4-5 blocks behind the desk, and two stack rows three high. The crane really moves; the spreader must be down to LOCK its twistlocks. MOVE BOX runs a whole lift by itself. Boxes pay handling and storage, and demurrage after two days.
+
+The **Yard Gantry Crane** is a bigger rail-mounted crane with joysticks, a job list and AUTO.
+
+**Container Tracking Terminal**: scan a box for its ISO number, seal, condition and trace. **Reefer Plug Post**: powers refrigerated boxes and reefer wagons. **Washout Plant**: cleans wagons and boxes after hazardous loads.
+@item irextras:shipping_container irextras:container_terminal irextras:yard_gantry irextras:container_tracker irextras:reefer_plug irextras:washout_plant
+@recipe irextras:container_terminal
+
+@entry rw_yards | Hump Yards and Retarders | irextras:yard_panel
+The **Hump Yard Control Panel** sorts a freight train into up to 8 class tracks.
+
+Set up with the wrench: pick a rail, then click the panel's CREST lamp, RETARDER lamp or a route button 1-8 (the first rail past that track's last switch). In the Settings Console give each track a rule: a destination, `item:coal`, `owner:Name`, `empty`, `loaded`, `bad` (bad-order cars) or `*`.
+
+**SCAN** reads the train behind the crest (waybills, loads, condition) and makes the cut list. **START** pushes it over at hump speed (or kicks it, in FLAT mode). As each cut reaches the crest its route is set and it rolls by gravity to its track, where it is tied down.
+@page
+**Yard Retarder**: a real pneumatic rail brake beside a hump or class track. It measures each car's speed and weight and brakes it to a target exit speed, fixed or CALCULATED to arrive at coupling speed. It needs air (a 400 V compressor) and its shoes wear (replace with iron ingots).
+@item irextras:yard_panel irextras:yard_retarder
+@recipe irextras:yard_panel
+@warn A retarder with no 12 V springs closed so nothing runs away.
+
+# ---------------------------------------------------------------- depots
+@entry rw_wear | Wear and the Maintenance Depot | irextras:maintenance_depot
+Rolling stock wears with use: wheels (faster above `120 km/h`), bearings (faster loaded), brakes, engine and electrics. Wheels last about `200 km` at the default rate.
+
+Each part goes through stages:
+@table Wear | State | Effect
+@table under 50% | Healthy | normal
+@table 50-80% | Degraded | a bit weaker
+@table 80-100% | Critical | warning, limits
+@table 100%+ | Failed | 30 km/h or less
+At 80 % the crew is told MAINTENANCE REQUIRED. A driverless train with a failed key part fails in service.
+
+Stop a train beside a **Maintenance Depot** and wait. It repairs stopped stock within reach. Right-click for a condition report. Its compressor needs 12 V; no repairs under `5` bar of air. A unit on the raised jack repairs twice as fast.
+@recipe irextras:maintenance_depot
+@tip `/irextras wear` shows the wear of stock near you.
+
+@entry rw_depot | The Full Depot | irextras:depot_office
+A big fleet needs a real depot:
+- **Depot Control Office**: job board, fleet pages, exam plans, routing to depot or service, night stabling.
+- **Depot Stores** and **Tool Crib**: spares bins with reorder lamps, and a locked tool cage.
+- **Crew Booking-On Desk**: driver roster and qualifications.
+- **Underfloor Wheel Lathe**: reprofiles wheels where the vehicle stands.
+- **Bogie Drop**: swaps a bad bogie for a good one.
+- **Brake Test Rig**: certifies brakes before return to service.
+- **Fuelling and Sanding Point**, **Train Wash**, **Carriage Servicing Point**.
+
+**Rolling Stock Spares** (brake blocks, wheelsets, bearings, motors, couplers and more) come from the Stores and are used up by job cards.
+@item irextras:depot_office irextras:depot_stores irextras:wheel_lathe irextras:bogie_drop irextras:brake_test irextras:spare
+@recipe irextras:wheel_lathe
+@tip For broken machines and how to fix them, see [[faults_overview]] and [[repair_howto]].
+
+# ---------------------------------------------------------------- electric
+@entry rw_electric | Electric Traction | irextras:substation
+Electric locomotives (IR locos whose name says electric, metro, tram and so on, or set with `/irextras electric`) run from the wire.
+
+Under live **contact wire** or beside a live third rail, the loco's tank is kept topped up and its battery charges. Off the wire it runs on its battery until flat.
+
+A **Railway Substation** energises contact wire and third rail within `512` blocks. It stores Forge Energy, so any generator can feed it. Right-click or redstone opens its breaker: that section goes dead. Storms can trip it; right-click resets.
+
+The **Train Charging Station** charges parked electric and battery trains beside it.
+
+Build the wire from **Catenary Masts** (stack them), **Cantilever Arms** or a **Portal Girder**, and **Contact Wire**, which joins itself end to end.
+@item irextras:substation irextras:charging_station irextras:catenary_mast irextras:catenary_cantilever irextras:catenary_portal irextras:catenary_wire
+@recipe irextras:catenary_mast
+@tip The grid side (transformers, rectifiers, track feeders) is in [[pw_traction]] and the systems chapter, [[sys_overview]].
+
+@entry rw_ohle | Overhead Line Sections | irextras:ohle_diagram
+Contact wire joined end to end is one **section**. A **Section Insulator** or **Neutral Section** splits it. A **Motorised OHLE Isolator** beside an insulator bridges it while closed. A Track Feeder within 4 blocks of the wire feeds the section through its own breaker.
+
+A fault (wire torn down, flashover) trips only the breakers feeding that section. After `3` s the breaker recloses once, first opening AUTO isolators around the fault, so healthy sections come back. If the fault is still there it locks out until reset.
+
+Pantographs rise under wire, drop at a LOWER PAN **track magnet**, and coast through neutral sections. Poor contact costs power and arcs. A **Balance-Weight Tensioner** keeps the wire tight in hot weather.
+
+The **OHLE Feeding Diagram** is a live mimic: close and open feeder breakers and remote isolators there.
+@item irextras:catenary_section_insulator irextras:catenary_neutral_section irextras:ohle_isolator irextras:ohle_tensioner irextras:ohle_magnet irextras:ohle_diagram
+@recipe irextras:ohle_isolator
+@warn Isolators are off-load only. Never open one with current flowing.
+
+@entry rw_battery_h2 | Battery and Hydrogen Trains | irextras:charge_post
+**Battery trains** (BEMU) have a real traction battery. Under live wire they run from the line and charge. Off the wire they run on the battery. Braking puts energy back into it.
+
+**Hydrogen trains** have no pantograph. A fuel cell turns hydrogen into power, with a buffer battery for peaks.
+
+Charging: stand the train at a **Train Charging Post**, PLUG, pick ECO, NORMAL or RAPID, START.
+
+Hydrogen: pipe hydrogen from an Electrolysis Plant into the **Hydrogen Compressor**. It fills the **Storage Tubes** within 8 blocks. At the **Hydrogen Dispenser**, CONNECT the nozzle, PRE-COOL, START.
+@item irextras:charge_post irextras:h2_compressor irextras:h2_storage irextras:h2_dispenser
+@recipe irextras:charge_post
+@warn The dispenser's E-STOP trips the whole hydrogen station.
+
+# ---------------------------------------------------------------- track
+@entry rw_track | Track Condition and Track Tools | irextras:track_trolley
+Every train wears the track under it. Heavy axles do far more damage (damage grows with the cube of axle load). Each piece keeps geometry, gauge, rail wear, sleepers and ballast. Past the limit it gets a **temporary speed restriction** that driverless trains brake for and drivers are held to.
+
+- **Track Geometry Trolley**: walk the line holding it. It measures every piece. Right-click the air to print a report.
+- **Track Maintenance Kit**: sneak-right-click to pick the job, right-click a rail to do it. Spot tamp (free), resleeper (4 logs), re-rail (3 iron ingots), ballast (4 gravel), regauge (2 iron nuggets).
+- **Surveyor's Total Station**: plan a route before you build: distance, gradient, curve radius. Sneak-right-click the ground to set out survey pegs.
+- **Point Machine**: drives a set of points, proves and heats them.
+@item irextras:track_trolley irextras:track_kit irextras:surveyor irextras:survey_peg irextras:point_machine
+@recipe irextras:track_kit
+@warn The kit refuses work while a train moves within 64 blocks, unless a Track Blocking Switch possession covers you.
+
+@entry rw_special_track | Special Railways and Track Machines | irextras:rack_rail
+**Rack Rail**: lay it under the track. A cog loco gets full grip on steep grades. Start every rack with a **Rack Entry Section** and run on slowly. The **Rack Section Panel** supervises speed.
+
+**Train Ferry Dock**: two docks on the same route pair up. **Motorail Loading Ramp**: loads road cars onto trains. **Avalanche Gallery**: track under its roof is safe from avalanches; the **Avalanche Detector** holds signals when armed.
+
+Big track machines you set on the rails: **Ballast Regulator**, **Rail Renewal Train Console**, **Rail Grinding Machine** and **Rail Welder**. Lineside: **Flange Lubricator** (cuts wear and squeal on curves), **Intelligent Buffer Stop**, **Turntable / Traverser Control**, **Movable Bridge Control**.
+@item irextras:rack_rail irextras:rack_entry irextras:ferry_dock irextras:avalanche_gallery irextras:ballast_regulator irextras:flange_lubricator
+@recipe irextras:rack_rail
+
+@entry rw_weather | Weather on the Railway | irextras:weather_station
+Weather is worked out per 64 x 64 block cell where trains run. It uses Weather2 when installed.
+@table Weather | Limit
+@table Snow 150 mm | 60 km/h
+@table Snow 300 mm | 30 km/h
+@table Snow 500 mm | closed
+@table Water at rail | 30 km/h
+@table 150 mm over | closed
+@table View < 200 m | 60 km/h
+@table View < 80 m | 40 km/h
+**Heat**: hot rail brings 90 then 50 km/h limits. A patrol at a **Rail Temperature Monitor** relaxes it. **Frozen points** will not move unless a **Points Heater Cabinet** nearby is heating. Freezing rain ices the contact wire and pantographs arc.
+
+**Culverts** and **Drainage Pump Stations** clear water. **Weather Stations** send conditions to the Control Center. A **Weather Train Depot** desk plans snowplough, sandite and de-icing runs and calls the trains. Fit a **Snowplough Attachment** to a loco to clear snow.
+@item irextras:weather_station irextras:points_heater irextras:rail_temp_monitor irextras:pump_station irextras:wx_depot_desk irextras:snow_plough
+@recipe irextras:points_heater
+
+# ---------------------------------------------------------------- incidents
+@entry rw_wrecks | Derailments, Wrecks and Incidents | irextras:incident_desk
+Trains can derail: too fast, a bad switch, or heavy buff forces in a long train. When a car is derailed, on its side or wrecked, its stretch of line is **blocked**.
+
+Driverless trains route round the block if they can. Trains that cannot stop at the last signal before it. A recovery crew comes out, rerails or clears the cars, and once the line is clear the held trains set off one at a time, nearest first. Every step goes to the alarms.
+
+A **Breakdown Crew Depot** sends its crew from the nearest depot. Full kit in its lockers makes them faster: 2 pistons (jacks), 16 planks or logs (packing), 2 leads (slings). The **250 t Breakdown Crane** lifts wrecked cars for real.
+@page
+The **Incident Command Desk** gives every major incident a record: level, the closed stretch, what the response needs, a timeline and a final report. Lines reopen in stages.
+
+Every loco carries a black box that logs speed, controls and warnings; its last two minutes go into the incident record. The **Event Recorder** keeps the whole railway for replay.
+@item irextras:incident_desk irextras:breakdown_depot irextras:rail_crane_250 irextras:event_recorder irextras:fire_panel irextras:assembly_point
+@recipe irextras:breakdown_depot
+@tip A disabled train can ask for a rescue engine. The plan checks the engine can start and stop the combined train on that gradient.
+
+# ---------------------------------------------------------------- computers
+@entry rw_computers | OpenComputers and Dynmap | irextras:data_link
+The **Railroad Data Link** is an OpenComputers component, `component.railroad`. Place it next to a computer case or an OC adapter. It needs 12 V.
+
+Main calls: `getTrains`, `getStations`, `getLines`, `getSignals`, `getMap`, `setSwitch`, `holdSignal`, `setRoute`, `cancelRoute`, `trainCommand`, `sendTrain`, `setAutopilot`, `ticket`, `isProtected`, `getAlarms`. Grid calls: `getGrid`, `getDevices`, `control`.
+
+Every call goes through the same code the map uses. The interlocking still refuses a conflicting route, and protection still brakes a speeding train. Every change a computer makes is logged.
+
+The **Pride Control** loot disk: put it in a disk drive, run `install`, then `pridectl` for a ready-made dashboard.
+@page
+**Dynmap**: when Dynmap is installed, every map display's network is mirrored onto the web map as three layers you can toggle: track (coloured by kind), signals (flags by aspect) and live trains (refreshed every 2 s).
+@recipe irextras:data_link
+@tip Without OpenComputers the Data Link is still safe to place. It just does nothing.

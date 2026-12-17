@@ -70,8 +70,10 @@ public final class SimData extends WorldSavedData {
         // ---- appearance (item 110, sim.Appearance)
         /** body damage 0..100 (dents, scorching, missing panels; restored at a Formation & Livery Desk) */
         public float body;
-        /** livery: 0 the builder's paint, 1 the operating company's colours */
+        /** livery: 0 the builder's paint, 1 the operating company's colours, 2 a paint-shop colour (liveryRgb, batch 8 #20) */
         public int livery;
+        /** the paint shop's mixed colour for livery 2 (-1 none) */
+        public int liveryRgb = -1;
         /** the depot km reading at the last repaint (weathering grows from here) */
         public double paintKm = -1;
 
@@ -123,7 +125,7 @@ public final class SimData extends WorldSavedData {
             t.setInteger("hl", headlight); t.setBoolean("cabl", cabLights); t.setBoolean("hvac", hvac); t.setBoolean("wip", wipers);
             t.setBoolean("batOn", batteryOn); t.setBoolean("lay", layoverHeater); t.setBoolean("fuh", fuelHeater);
             t.setInteger("comp", compressor); t.setInteger("cset", cabSet);
-            t.setFloat("body", body); t.setInteger("liv", livery); t.setDouble("pkm", paintKm);
+            t.setFloat("body", body); t.setInteger("liv", livery); if (liveryRgb >= 0) t.setInteger("livRgb", liveryRgb); t.setDouble("pkm", paintKm);
             NBTTagList f = new NBTTagList();
             for (String s : faults) f.appendTag(new NBTTagString(s));
             t.setTag("faults", f);
@@ -155,7 +157,7 @@ public final class SimData extends WorldSavedData {
                 c.batteryOn = t.getBoolean("batOn"); c.layoverHeater = t.getBoolean("lay"); c.fuelHeater = t.getBoolean("fuh");
                 c.compressor = t.getInteger("comp"); c.cabSet = t.getInteger("cset");
             }
-            c.body = t.getFloat("body"); c.livery = t.getInteger("liv"); c.paintKm = t.hasKey("pkm") ? t.getDouble("pkm") : -1;
+            c.body = t.getFloat("body"); c.livery = t.getInteger("liv"); c.liveryRgb = t.hasKey("livRgb") ? t.getInteger("livRgb") : -1; c.paintKm = t.hasKey("pkm") ? t.getDouble("pkm") : -1;
             NBTTagList f = t.getTagList("faults", Constants.NBT.TAG_STRING);
             for (int i = 0; i < f.tagCount(); i++) c.faults.add(f.getStringTagAt(i));
             NBTTagList l = t.getTagList("log", Constants.NBT.TAG_STRING);

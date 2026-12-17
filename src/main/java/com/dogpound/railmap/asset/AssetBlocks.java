@@ -22,10 +22,10 @@ public final class AssetBlocks {
                 new DepotBlock("commissioning_set", TileCommissioning::new, new double[]{1, 0, 2, 15, 16, 14},
                         "Commissioning Test Set: scans the gear round it, proposes acceptance tests, runs them, signs assets off; secondary injection bench",
                         "SCAN, PLAN, RUN, SIGN OFF (AUTHORISED key), PRINT. Wrench an IED onto TARGET, INJECT. 12 V"),
-                new DepotBlock("reman_bench", TileReman::new, new double[]{0, 0, 1, 16, 16, 15},
+                new com.dogpound.railmap.big.BlockBigUnit("reman_bench", net.minecraft.block.material.Material.IRON, TileReman::new, new double[]{0, 0, 1, 16, 16, 15}, false,
                         "Remanufacturing Bench: wash, strip and grade used parts (cores) into remanufactured spares, parts, metals and scrap",
                         "Cores come back from depot repairs. START / AUTO, WASH temperature, KITS. Mains + 12 V"),
-                new DepotDesk("loco_workshop", Material.IRON, TileLocoWorkshop::new,
+                new com.dogpound.railmap.big.BlockBigUnit("loco_workshop", net.minecraft.block.material.Material.IRON, TileLocoWorkshop::new, null, true,
                         "Locomotive Design + Rebuild Workshop: traction, gearing, cooling, storage, bogies and brakes, with weight, power and cost",
                         "SELECT a loco within 16 blocks, set the six selectors, REBUILD, then ACCEPT for its test run. 12 V"));
     }

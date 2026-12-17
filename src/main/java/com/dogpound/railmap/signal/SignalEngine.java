@@ -81,7 +81,7 @@ public final class SignalEngine {
         public final int clear;
         public final double length;
 
-        Result(Aspect aspect, int clear, double length) {
+        public Result(Aspect aspect, int clear, double length) {
             this.aspect = aspect;
             this.clear = clear;
             this.length = length;
@@ -111,7 +111,7 @@ public final class SignalEngine {
 
         TrackFollower follower = new TrackFollower(umc, RailMapConfig.maxBlockLength);
         TrackFollower.Span first = follower.follow(start, behind);
-        if (occupied(first, trains)) return new Result(Aspect.STOP, 0, first.length);
+        if (occupied(first, self == null ? trains : ahead(trains, self, facing, start))) return new Result(Aspect.STOP, 0, first.length);
         String held = com.dogpound.railmap.safety.SafetyHolds.spanReason(world, first);
         if (self != null) com.dogpound.railmap.safety.SafetyHolds.spanHold(world, self, held);
         if (held != null) return new Result(Aspect.STOP, 0, first.length);
@@ -143,6 +143,8 @@ public final class SignalEngine {
     private void update(World world, TileSignalMast mast, List<TrainNode> trains) {
         Vec3i governed = mast.governedRail();
         if (governed == null) {
+            Result f = ForeignBlocks.compute(world, mast, trains);           // 12-12: beside Traincraft / Create / other track
+            if (f != null) { mast.setComputed(f.aspect, f.clear, f.length); return; }
             mast.setComputed(Aspect.DARK, 0, 0);
             return;
         }
@@ -150,6 +152,25 @@ public final class SignalEngine {
                 mast.facing(), trains, mast.heads(), mast.getPos());
         if (r.aspect == Aspect.DARK) mast.forgetGovernedRail();
         mast.setComputed(r.aspect, r.clear, r.length);
+    }
+
+    /**
+     * The trains on the signal's own side of travel: its first block starts with the whole piece it governs, and IR
+     * pieces are long, so a train standing at the signal (behind it, on the same piece) "occupied" the block it was
+     * waiting to enter - the signal held it at Stop for ever (12-09 showcase: a freight stood at the yard throat all day).
+     */
+    static List<TrainNode> ahead(List<TrainNode> trains, BlockPos mast, EnumFacing facing, TileRail governed) {
+        TrackFollower.Span own = new TrackFollower.Span();
+        double[] gp = TrackFollower.worldPath(governed);
+        if (gp == null) return trains;
+        own.points.add(gp);
+        List<TrainNode> out = new java.util.ArrayList<>(trains.size());
+        double fx = facing.getXOffset(), fz = facing.getZOffset();
+        for (TrainNode t : trains) {
+            boolean behind = (t.x - mast.getX() - 0.5) * fx + (t.z - mast.getZ() - 0.5) * fz < -1.5;
+            if (!behind || own.distSqTo(t.x, t.z) > 3 * 3) out.add(t);       // only drop a train behind the mast on its own piece
+        }
+        return out;
     }
 
     /** Any train standing on, or straddling, this span. */

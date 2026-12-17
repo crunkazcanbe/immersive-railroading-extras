@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:reliability_dashboard"
+  },
+  "facing=east": {
+   "model": "irextras:reliability_dashboard",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:reliability_dashboard",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:reliability_dashboard",
+   "y": 270
+  }
+ }
+}

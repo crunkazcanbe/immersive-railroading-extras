@@ -30,7 +30,9 @@ import net.minecraft.world.World;
  *       aspect from the input strength: 0 Stop, 1-5 Restricting, 6-10 Approach, 11+ Clear.</li>
  * </ul>
  */
-public class TileSignalMast extends TileEntity implements ITickable, IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileSignalMast extends TileEntity implements ITickable, IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- 12 V terminal: no power = lamps dark, which the railway treats as STOP
     private final com.dogpound.railmap.wire.Terminal term = new com.dogpound.railmap.wire.Terminal();
     @Override public com.dogpound.railmap.wire.Terminal term() { return term; }
@@ -345,7 +347,7 @@ public class TileSignalMast extends TileEntity implements ITickable, IScalable, 
             case APPROACH:
             case MEDIUM_APPROACH: return 7;
             case RESTRICTING: return 3;
-            default: return 0;
+            default: return aspect.isStop() || aspect == Aspect.DARK ? 0 : aspect.band() == 2 ? 10 : 5;   // 12-10 aspects
         }
     }
 
@@ -384,8 +386,8 @@ public class TileSignalMast extends TileEntity implements ITickable, IScalable, 
         t.setByte("heads", (byte) heads);
         t.setByte("mode", (byte) mode.ordinal());
         t.setBoolean("perm", permissive);
-        t.setByte("aspect", (byte) aspect.ordinal());
-        t.setByte("manual", (byte) manualAspect.ordinal());
+        t.setByte("aspect", (byte) aspect.code);
+        t.setByte("manual", (byte) manualAspect.code);
         t.setInteger("clear", clearBlocks);
         t.setBoolean("route", routeSet);
         t.setInteger("changes", changes);
@@ -409,9 +411,9 @@ public class TileSignalMast extends TileEntity implements ITickable, IScalable, 
         permissive = t.getBoolean("perm");
         Aspect[] all = Aspect.values();
         int a = t.getByte("aspect");
-        aspect = a >= 0 && a < all.length ? all[a] : Aspect.DARK;
+        aspect = Aspect.byCode(a);
         int ma = t.getByte("manual");
-        manualAspect = ma >= 0 && ma < all.length ? all[ma] : Aspect.STOP;
+        manualAspect = ma >= 0 && ma < all.length ? Aspect.byCode(ma) : Aspect.STOP;
         clearBlocks = t.getInteger("clear");
         routeSet = t.getBoolean("route");
         changes = t.getInteger("changes");

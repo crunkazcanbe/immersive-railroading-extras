@@ -184,6 +184,7 @@ public final class FleetData extends WorldSavedData {
         if (k == Kind.WHEELS) c.diameter = DepotConfig.wheelNewMm;
         u.comps[k.ordinal()] = c;
         u.note(w, String.format(Locale.ROOT, "%s %s off (%.1f km, %d repairs), %s on", k.label, old.serial, old.life(u.km), old.repairs, c.serial));
+        com.dogpound.railmap.shop7.Reliability.removed(w, u, k, old);   // batch 7 F #80: component life at removal
         markDirty();
         return old;
     }

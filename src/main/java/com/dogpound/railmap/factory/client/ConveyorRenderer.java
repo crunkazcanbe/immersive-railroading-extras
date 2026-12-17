@@ -25,6 +25,12 @@ public class ConveyorRenderer extends TileEntitySpecialRenderer<TileConveyor> {
         GlStateManager.translate(x, y, z);
         BufferBuilder bb = BeltDraw.begin(te.getWorld().getCombinedLight(te.getPos(), 0));
         belt(bb, sh, f, run);
+        if (sh == Shape.STRAIGHT) {                               // status lamp on the left frame: running / stopped / E-STOP
+            EnumFacing l = f.rotateYCCW();
+            double cx = 0.5 + l.getXOffset() * 7 / 16.0, cz = 0.5 + l.getZOffset() * 7 / 16.0, h = 0.7 / 16;
+            int[] c = te.estop ? new int[]{255, 50, 40} : te.moving ? new int[]{60, 240, 90} : new int[]{255, 180, 30};
+            BeltDraw.box(bb, BeltDraw.sprite(), cx - h, 6.3 / 16, cz - h, cx + h, 7.2 / 16, cz + h, c[0], c[1], c[2]);
+        }
         BeltDraw.end();
 
         if (!te.loads.isEmpty()) {

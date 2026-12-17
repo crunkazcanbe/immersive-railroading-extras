@@ -26,7 +26,9 @@ import java.util.List;
  * one. Each head is its own signal: it walks its own track, sees its own block, and shows its
  * own aspect, exactly like a mast standing beside that rail would.
  */
-public class TileSignalBridge extends TileEntity implements ITickable, IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileSignalBridge extends TileEntity implements ITickable, IScalable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- 12 V terminal (on the controller post): no power = every head dark, which the railway treats as STOP
     private final com.dogpound.railmap.wire.Terminal term = new com.dogpound.railmap.wire.Terminal();
     @Override public com.dogpound.railmap.wire.Terminal term() { return term; }
@@ -304,7 +306,7 @@ public class TileSignalBridge extends TileEntity implements ITickable, IScalable
         byte[] asp = new byte[heads.size()];
         for (int i = 0; i < heads.size(); i++) {
             along[i] = (int) Math.round(heads.get(i).along);
-            asp[i] = (byte) heads.get(i).aspect.ordinal();
+            asp[i] = (byte) heads.get(i).aspect.code;
         }
         t.setIntArray("h_at", along);
         t.setByteArray("h_as", asp);
@@ -330,7 +332,7 @@ public class TileSignalBridge extends TileEntity implements ITickable, IScalable
             Head h = new Head(along[i], pos);
             if (i < asp.length) {
                 int a = asp[i] & 0xff;
-                h.aspect = a < all.length ? all[a] : Aspect.DARK;
+                h.aspect = Aspect.byCode(a);
             }
             heads.add(h);
         }
@@ -423,6 +425,7 @@ public class TileSignalBridge extends TileEntity implements ITickable, IScalable
         }
         if (!controller) return "Signal bridge — far post, span " + span + " blocks";
         return "Signal bridge — span " + span + " blocks · " + heads.size()
-                + (heads.size() == 1 ? " track" : " tracks") + " underneath · showing " + bestAspect().label;
+                + (heads.size() == 1 ? " track" : " tracks") + " underneath · showing " + bestAspect().label
+                + " · " + term.status() + "§r";
     }
 }

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PPP",
+  "MCM",
+  "HSH"
+ ],
+ "key": {
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "H": {
+   "item": "minecraft:tripwire_hook"
+  },
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  }
+ },
+ "result": {
+  "item": "irextras:ladle_crane"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "BCB",
+  "BDB",
+  "PFP"
+ ],
+ "key": {
+  "B": {
+   "item": "irextras:part",
+   "data": 22
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "D": {
+   "item": "irextras:part",
+   "data": 17
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 7
+  }
+ },
+ "result": {
+  "item": "irextras:formation_rack"
+ }
+}

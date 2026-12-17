@@ -67,8 +67,27 @@ public class BlockCrossing extends Block {
     @Override
     public void addInformation(ItemStack stack, World world, List<String> tip, net.minecraft.client.util.ITooltipFlag flag) {
         tip.add("§7Wakes on an approaching train, holds, then clears.");
+        if (kind == TileCrossing.Kind.GATE)
+            tip.add("§ePlace it 4 blocks from the track centre: real gates stand 3.7 m or more out (the arm reaches 4.6 m).");
         tip.add("§8Right-click to set the approach distance.");
         tip.add("§8Power it to force it down · outputs 15 while active");
+    }
+
+    /** real crossing gates stand 3.7 m or more from the track centre (clear of the widest car + the arm's counterweight) */
+    static final double GATE_MIN = 3.7;
+
+    @Override
+    public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
+        super.onBlockPlacedBy(world, pos, state, placer, stack);
+        if (world.isRemote || kind != TileCrossing.Kind.GATE || !(placer instanceof EntityPlayer p)) return;
+        List<Double> ds = new java.util.ArrayList<>();
+        TrackFollower.railsUnder(cam72cam.mod.world.World.get(world), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, ds);
+        if (ds.isEmpty()) return;
+        double d = Math.sqrt(ds.get(0));
+        if (d < GATE_MIN - 0.05)
+            p.sendMessage(new TextComponentString(String.format(java.util.Locale.ROOT,
+                    "§eThis gate stands %.1f m from the track centre - a real crossing gate stands 3.7 m or more out. Move it %d block(s) further from the track (4 from the centre).",
+                    d, (int) Math.ceil(4 - d))));
     }
 
     // ---- tile ---------------------------------------------------------------------------

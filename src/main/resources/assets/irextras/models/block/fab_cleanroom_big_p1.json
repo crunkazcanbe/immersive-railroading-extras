@@ -1,0 +1,379 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/fab_cleanroom_big_p1006.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_fab_cleanroom_big_p1",
+"particle": "irextras:blocks/bb_fab_cleanroom_big_p1"
+},
+"elements": [
+{
+"__comment": "furnace heater shell",
+"from": [
+9.412,
+6.604,
+7.804
+],
+"to": [
+17.988,
+10.996,
+12.196
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+0.5,
+8.0,
+2.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+0.5,
+8.0,
+2.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "furnace heater shell",
+"from": [
+9.402,
+6.594,
+7.794
+],
+"to": [
+17.998,
+11.006,
+12.206
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+0.5,
+8.0,
+2.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+0.5,
+8.0,
+2.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+13.7,
+8.8,
+10.0
+],
+"axis": "x",
+"angle": 45
+}
+},
+{
+"__comment": "quartz process tube",
+"from": [
+8.392,
+7.504,
+8.704
+],
+"to": [
+19.008,
+10.096,
+11.296
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+0.5,
+14.5,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+0.5,
+14.5,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0.5,
+3.5,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0.5,
+3.5,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+9.0,
+0.5,
+14.5,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+9.0,
+0.5,
+14.5,
+2.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "quartz process tube",
+"from": [
+8.382,
+7.494,
+8.694
+],
+"to": [
+19.018,
+10.106,
+11.306
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+0.5,
+14.5,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+0.5,
+14.5,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0.5,
+3.5,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0.5,
+3.5,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+9.0,
+0.5,
+14.5,
+2.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+9.0,
+0.5,
+14.5,
+2.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+13.7,
+8.8,
+10.0
+],
+"axis": "x",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

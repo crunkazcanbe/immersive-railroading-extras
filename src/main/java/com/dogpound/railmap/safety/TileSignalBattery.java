@@ -48,6 +48,12 @@ public class TileSignalBattery extends SafetyTile {
     /** what one discharge costs the battery: deeper = worse; flat = a lot */
     static double wear(double minSoc, boolean flat) { return flat ? 0.03 : minSoc < 0.5 ? 0.005 + (0.5 - minSoc) * 0.02 : 0.001; }
 
+    /** batch 7 K #118 blackout scenario generator: the string found flat (low-voltage disconnect), as after a long outage */
+    public void scenarioFlat() { energy = 0; lvd = true; markDirty(); }
+    /** batch 7 K #118: undo a scenario's flat battery (drill aborted) */
+    public void scenarioRestore() { energy = cap(); lvd = false; markDirty(); }
+    public boolean flat() { return lvd; }
+
     int ah() { return AH[Math.min(3, Math.max(0, ctl.get("s_ah")))]; }
     double cap() { return capacity(ah(), health); }
     double soc() { return Math.max(0, Math.min(1, energy / Math.max(1, cap()))); }

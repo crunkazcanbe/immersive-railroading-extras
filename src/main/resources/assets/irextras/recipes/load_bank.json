@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "FHF",
+  "HCH",
+  "PKP"
+ ],
+ "key": {
+  "F": {
+   "item": "irextras:part",
+   "data": 7
+  },
+  "H": {
+   "item": "irextras:part",
+   "data": 6
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "K": {
+   "item": "irextras:part",
+   "data": 18
+  }
+ },
+ "result": {
+  "item": "irextras:load_bank"
+ }
+}

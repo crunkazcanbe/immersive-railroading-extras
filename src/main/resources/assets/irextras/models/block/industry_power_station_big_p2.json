@@ -1,0 +1,232 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/industry_power_station_big_p2.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_industry_power_station_big_p2",
+"particle": "irextras:blocks/bb_industry_power_station_big_p2"
+},
+"elements": [
+{
+"__comment": "induced draught fan",
+"from": [
+-0.488,
+-1.828,
+-1.828
+],
+"to": [
+0.488,
+1.828,
+1.828
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+1.0,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+1.0,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+4.0,
+1.0,
+8.0,
+5.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+4.0,
+1.0,
+8.0,
+5.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+2.0,
+5.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "induced draught fan",
+"from": [
+-0.518,
+-1.858,
+-1.858
+],
+"to": [
+0.518,
+1.858,
+1.858
+],
+"faces": {
+"north": {
+"uv": [
+1.0,
+1.0,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+1.0,
+1.0,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+4.0,
+1.0,
+8.0,
+5.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+4.0,
+1.0,
+8.0,
+5.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+2.0,
+5.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+2.0,
+5.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+0.0,
+0.0
+],
+"axis": "x",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

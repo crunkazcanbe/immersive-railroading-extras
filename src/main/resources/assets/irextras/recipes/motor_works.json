@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WCW",
+  "MFM",
+  "PHP"
+ ],
+ "key": {
+  "W": {
+   "item": "irextras:part",
+   "data": 13
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "H": {
+   "item": "minecraft:cauldron"
+  }
+ },
+ "result": {
+  "item": "irextras:motor_works"
+ }
+}

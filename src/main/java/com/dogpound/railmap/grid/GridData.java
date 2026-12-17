@@ -63,6 +63,7 @@ public class GridData extends WorldSavedData {
         public String primary = "";   // converter rated PRIMARY level
         public int kva = 5000;        // converter rating, kVA
         public String spec = "";      // cable: Elec.Spec key ("" = legacy 95 mm² Cu MV)
+        public int sides = 63;        // faces power may pass (bit per EnumFacing index): a cable pulled through a Wire Chase only joins at its holes
         public float temp = 20;       // cable conductor temperature °C
         public long drawThis, drawLast;   // feeder: FE drawn through it this / last second
         public int upNet = -1;        // converter: the network on its primary side
@@ -86,6 +87,9 @@ public class GridData extends WorldSavedData {
         public String deadTestBy = "";
         public transient long par = Long.MIN_VALUE;   // last solve: the node it is fed from (MIN = not fed)
         public transient double ambient = 25, derate = 1;   // °C round it, thermal capacity factor
+        /** real networks: W flowing through this node to what is downstream of it (the solver), what its breaker's relay sees */
+        public transient double throughW;
+        public transient double extW;  // power7 load banks / test benches: real watts drawn at this node this second (the solve sees it, then zeroes it)
         public int get(String k, int d) { Integer v = set.get(k); return v == null ? d : v; }
         public int st(String k) { Integer v = st.get(k); return v == null ? 0 : v; }
         /** a converter whose back face is its primary side */
@@ -98,7 +102,13 @@ public class GridData extends WorldSavedData {
         public Elec.Level lvl(Elec.Level dflt) { return Elec.Level.byName(level, dflt); }
         public Elec.Spec cable() { return spec.isEmpty() ? Elec.Spec.LEGACY : Elec.Spec.parse(spec); }
         /** does this node put energy into its network right now? (a main switch / generator breaker can cut it off) */
-        public boolean feeding() { return kind == GridKind.INTAKE ? mainOn : kind.generator() ? gcb : false; }
+        public boolean feeding() { return kind == GridKind.INTAKE ? mainOn : kind.generator() ? gcb : kind == GridKind.HVDC ? gcb && get("dc", 0) == 0 && st("inv") == 1 : false; }
+        /** R3 frequency + governor (Frequency): the island's frequency this machine last saw (pu, 0 = not on an island),
+         *  its mechanical output and governor setpoint (pu of its rating), and what its owner allows (set each second) */
+        public transient double hz, pm, pset;
+        public transient double gRamp = -1, gMax = -1, gMin, gH = -1;
+        /** HVDC inverter terminal: watts it put into its AC network last second */
+        public transient double hvdcW;
     }
 
     public static final class Net {
@@ -122,16 +132,20 @@ public class GridData extends WorldSavedData {
         // power quality (PowerQuality, once a second)
         public double vuf, thdV, thdI, ripple;   // voltage unbalance %, voltage / current THD %, DC ripple %
         public String resonance = "";            // harmonic resonance warning
+        public double rocof;          // R3: rate of change of frequency, pu per second (islands)
+        public double genW, hvdcW;    // R3: rotating generation and HVDC import on this network last second, W
         public double hzPu = 1;       // frequency per unit: 1 on the utility, the generators' speed on an island   // prospective short-circuit power (VA) and current (A) at this network's bus
         public long energy, capacity;
         /** FE fed back up the line by regenerative braking this second (AC traction) */
         public long regenOut;
+        /** R2: regen fed back last second (FE) and since the network was built (FE) - the meter's EXPORT figures */
+        public long regenLast, regenTotal;
         public long drawThisSecond, lastSecond, total;
         public String problem = "";
     }
 
     private final Map<Long, Node> nodes = new HashMap<>();
-    private final List<Net> nets = new ArrayList<>();
+    private List<Net> nets = new ArrayList<>();   // replaced (not cleared) on a rebuild: a loop over nets() that trips a breaker keeps its list (12-15 CME crash in Insulation.tick)
     private boolean dirty = true;
 
     public GridData() { super(NAME); }
@@ -181,7 +195,7 @@ public class GridData extends WorldSavedData {
         dirty = false;
         Map<Integer, long[]> keep = new HashMap<>();
         for (Net n : nets) for (long p : n.nodes) keep.putIfAbsent(n.id, new long[]{n.total});
-        nets.clear();
+        nets = new ArrayList<>();
         for (Node n : nodes.values()) n.net = -1;
         List<Map.Entry<Long, Node>> starts = new ArrayList<>(nodes.entrySet());
         starts.sort((a, b) -> Boolean.compare(a.getValue().kind.control(), b.getValue().kind.control()));   // control gear joins the plant it touches
@@ -198,7 +212,7 @@ public class GridData extends WorldSavedData {
                 net.nodes.add(cur);
                 if (cn.burnt) { net.problem = "BURNT OUT - " + cn.burntWhy + " (screwdriver to repair)"; continue; }   // dead on its own
                 switch (cn.kind) {
-                    case INTAKE: case DIESEL: case TURBINE: case SOLAR: case WIND:
+                    case INTAKE: case DIESEL: case TURBINE: case SOLAR: case WIND: case STATION: case HVDC:
                         if (!cn.feeding()) break;                       // main switch / generator breaker open
                         net.intake = true; net.energy += cn.energy; net.capacity += cn.kind.capacity; break;
                     case BATTERY: if (cn.batOn) { net.energy += cn.energy; net.capacity += GridKind.BATTERY.capacity; } break;
@@ -221,6 +235,7 @@ public class GridData extends WorldSavedData {
                     long nb = bp.offset(f).toLong();
                     Node nn = nodes.get(nb);
                     if (nn == null || nn.burnt) continue;                       // a burnt-out machine is an open circuit
+                    if (!joined(cn, f, nn)) continue;                           // a chase wall only lets cable out through a hole
                     if (f.getOpposite() == nn.panelFace()) continue;
                     if (nn.sided() && f.getOpposite() == nn.back()) {            // we touch that converter's PRIMARY side
                         if (!net.outs.contains(nb)) net.outs.add(nb);
@@ -250,7 +265,9 @@ public class GridData extends WorldSavedData {
             Node n = nodes.get(p);
             Elec.Level l = null;
             if (n.kind == GridKind.INTAKE && n.mainOn) l = n.lvl(Elec.Level.MV13800);
-            else if (n.kind.generator() && n.gcb) l = n.lvl(n.kind == GridKind.SOLAR || n.kind == GridKind.WIND ? Elec.Level.AC480 : Elec.Level.AC480);
+            else if (n.kind.generator() && n.gcb) l = n.lvl(n.kind == GridKind.STATION ? Elec.Level.MV13800 : Elec.Level.AC480);
+            else if (n.kind == GridKind.HVDC && n.get("dc", 0) == 1) l = Elec.Level.HVDC60K;     // R3: the DC pole of a converter station
+            else if (n.kind == GridKind.HVDC && n.gcb && n.st("inv") == 1) l = n.lvl(Elec.Level.MV13800);   // VSC inverter forms its AC network
             else if (n.sided() && n.passes()) l = n.lvl(n.kind == GridKind.UPS ? Elec.Level.DC12 : n.kind == GridKind.RECTIFIER ? Elec.Level.DC750 : n.kind == GridKind.DCDC ? Elec.Level.DC48 : n.kind == GridKind.TRACTION ? Elec.Level.AC25000 : Elec.Level.AC480);
             if (l == null) continue;
             if (net.level != null && net.level != l) { net.problem = "VOLTAGE CLASH: " + net.level.label + " tied to " + l.label; return; }
@@ -314,6 +331,7 @@ public class GridData extends WorldSavedData {
             }
             if (!up.problem.isEmpty() && !net.intake && !ups) { net.problem = "Upstream: " + up.problem; return; }
         }
+        if (net.level == Elec.Level.HVDC60K) return;                                 // R3: HVDC pole: earthed at the converters' neutral, no store of its own
         if (!net.earthed && !ups) net.problem = "Not earthed - fit an Earthing Switch (protection can't clear faults)";
         else if (net.hot) net.problem = "Transformer OVERHEATED - tripped until it cools (or fit a bigger one)";
         else if (net.energy <= 0) net.problem = "No energy - nothing upstream has any stored";
@@ -339,6 +357,9 @@ public class GridData extends WorldSavedData {
     }
 
     /** breakers and disconnectors both break the flood-fill when open */
+    /** can power pass from a across its face f into b (cables pulled through a Wire Chase only join at drilled holes) */
+    public static boolean joined(Node a, EnumFacing f, Node b) { return (a.sides >> f.getIndex() & 1) != 0 && (b.sides >> f.getOpposite().getIndex() & 1) != 0; }
+
     static boolean opens(Node n) { return n.kind == GridKind.BREAKER || n.kind == GridKind.ISOLATOR; }
 
     /** FE/t one transformer carries before it starts to heat */
@@ -356,6 +377,30 @@ public class GridData extends WorldSavedData {
         if (ac && !n.traction) return "Overhead wire needs a Traction Transformer";
         if (!ac && !n.rectifier) return "Beam / guideway / third rail needs a Traction Rectifier (DC)";
         return "";
+    }
+
+    /**
+     * 12-12: a generator that is not a grid table machine (the Create Motor-Generator) puts FE into n: the batteries on
+     * it with room first, then the intakes' / generators' buffers. Returns what was taken.
+     * ponytail: an island with no battery, intake or generator has nowhere to hold it (its loads draw from those
+     * buffers); make the Motor-Generator a real grid generator node if islanded running matters.
+     */
+    public long inject(Net n, long fe) {
+        long put = 0;
+        for (int pass = 0; pass < 2 && put < fe; pass++) {
+            for (long p : n.nodes) {
+                if (put >= fe) break;
+                Node nd = nodes.get(p);
+                if (nd == null || (pass == 0 ? nd.kind != GridKind.BATTERY || !nd.batOn : !(nd.kind.source() && nd.feeding()))) continue;
+                long room = nd.kind.capacity - nd.energy;
+                if (room <= 0) continue;
+                long t = Math.min(room, fe - put);
+                nd.energy += t;
+                put += t;
+            }
+        }
+        if (put > 0) { n.energy += put; markDirty(); }
+        return put;
     }
 
     /** take FE from the network: intakes first, then batteries. Returns what was supplied. */
@@ -436,8 +481,14 @@ public class GridData extends WorldSavedData {
         }
     }
 
+    /** R4: the protection event log (Protection.event), newest first, saved so it survives a restart */
+    public final java.util.Deque<String> events = new java.util.ArrayDeque<>();
+
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
+        events.clear();
+        NBTTagList ev = nbt.getTagList("pevents", Constants.NBT.TAG_STRING);
+        for (int i = 0; i < ev.tagCount(); i++) events.addLast(ev.getStringTagAt(i));
         nodes.clear();
         NBTTagList l = nbt.getTagList("nodes", Constants.NBT.TAG_COMPOUND);
         for (int i = 0; i < l.tagCount(); i++) {
@@ -452,6 +503,7 @@ public class GridData extends WorldSavedData {
             n.heat = t.getFloat("heat");
             n.hot = t.getBoolean("hot");
             n.burnt = t.getBoolean("burnt"); n.burntWhy = t.getString("burntWhy");
+            n.sides = t.hasKey("sides") ? t.getInteger("sides") : 63;
             if (t.hasKey("ctl")) {
                 NBTTagCompound c = t.getCompoundTag("ctl");
                 n.tap = c.getInteger("tap"); n.avr = c.getBoolean("avr"); n.cool = c.getInteger("cool"); n.dcv = c.getInteger("dcv"); if (c.hasKey("kA")) n.kA = c.getInteger("kA"); n.octap = c.getInteger("octap"); n.speed = c.getFloat("speed");
@@ -480,6 +532,9 @@ public class GridData extends WorldSavedData {
 
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
+        NBTTagList ev = new NBTTagList();
+        for (String e : events) ev.appendTag(new net.minecraft.nbt.NBTTagString(e));
+        nbt.setTag("pevents", ev);
         NBTTagList l = new NBTTagList();
         for (Map.Entry<Long, Node> e : nodes.entrySet()) {
             NBTTagCompound t = new NBTTagCompound();
@@ -493,6 +548,7 @@ public class GridData extends WorldSavedData {
             if (e.getValue().heat > 0) t.setFloat("heat", e.getValue().heat);
             if (e.getValue().hot) t.setBoolean("hot", true);
             if (e.getValue().burnt) { t.setBoolean("burnt", true); t.setString("burntWhy", e.getValue().burntWhy); }
+            if (e.getValue().sides != 63) t.setInteger("sides", e.getValue().sides);
             Node n = e.getValue();
             NBTTagCompound c = new NBTTagCompound();
             c.setInteger("tap", n.tap); c.setBoolean("avr", n.avr); c.setInteger("cool", n.cool); c.setInteger("dcv", n.dcv); c.setInteger("kA", n.kA); c.setInteger("octap", n.octap); c.setFloat("speed", n.speed);

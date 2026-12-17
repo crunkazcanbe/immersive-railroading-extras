@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/teach_pendant",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, 0.882, 0], "scale": [0.794, 0.794, 0.794]}}
+}

@@ -20,6 +20,7 @@ public final class TraincraftAdapter implements Transport.Adapter {
     @Override public String modId() { return "tc"; }
     @Override public String label() { return "Traincraft"; }
     @Override public List<String> commands() { return Arrays.asList("destination <name>", "stop"); }
+    @Override public boolean wayside() { return true; }
 
     @Override
     public List<Transport.Vehicle> vehicles(World w) {
@@ -46,6 +47,16 @@ public final class TraincraftAdapter implements Transport.Adapter {
                 v.fillPct = cap == 0 ? -1 : used * 100 / cap;
             } else Transport.cargoOf(e, v);
             v.status = v.speedKmh < 0.5 ? "stopped" : "moving";
+            // 12-12 compat: heading, what it is and its wreck state for the wayside (signals, crossings, circuits, incidents)
+            double mx = e.motionX, mz = e.motionZ;
+            if (mx * mx + mz * mz > 1e-5) v.yaw = (float) Math.toDegrees(Math.atan2(mz, mx));
+            else { double r = Math.toRadians(e.rotationYaw); v.yaw = (float) Math.toDegrees(Math.atan2(Math.cos(r), -Math.sin(r))); }
+            v.stock = t instanceof train.common.api.SteamTrain ? "LOCO_STEAM" : t instanceof Locomotive ? "LOCO_DIESEL" : t instanceof train.common.api.Tender ? "TENDER"
+                    : t instanceof train.common.api.LiquidTank ? "TANK" : t instanceof train.common.api.Freight ? "FREIGHT" : t instanceof train.common.api.IPassenger ? "PASSENGER" : "OTHER";
+            if (t instanceof train.common.api.EntityRollingStock rs) {
+                v.wreck = train.common.wreck.Wreck.state(rs);
+                if (v.wreck != 0) v.status = v.wreck >= 3 ? "wrecked" : v.wreck == 2 ? "on its side" : "derailed";
+            }
             out.add(v);
         }
         return out;
@@ -60,5 +71,41 @@ public final class TraincraftAdapter implements Transport.Adapter {
             case "stop": e.motionX = 0; e.motionZ = 0; return "ok: stopped";
             default: return "refused: unknown command " + cmd;
         }
+    }
+
+    /**
+     * 12-12: IR Extras' recovery crew (auto.Disruptions) on a Traincraft wreck, one step at a time like IR's Wrecks.crewStep:
+     * stand it up, rerail it (Traincraft's own rerailer logic), or cut a write-off up for scrap.
+     */
+    @Override
+    public String crewStep(World w, Transport.Vehicle v) {
+        Entity e = w.getEntityByID(v.entityId);
+        if (!(e instanceof train.common.api.EntityRollingStock c)) return "";
+        train.common.wreck.Wreck.State s = c.wreck;
+        try {
+            switch (s.state) {
+                case train.common.wreck.Wreck.TIPPED:
+                    s.state = train.common.wreck.Wreck.DERAILED; s.roll = 0;
+                    call("sync", c);
+                    return "stood back up";
+                case train.common.wreck.Wreck.DERAILED:
+                    if (Boolean.TRUE.equals(call("rerail", c))) return "is back on the rails";
+                    s.state = train.common.wreck.Wreck.TOTALED;                   // nowhere to put it back: a write-off, like IR's crew
+                    call("sync", c);
+                    return "written off - nowhere to rerail it";
+                case train.common.wreck.Wreck.TOTALED:
+                    for (ItemStack st : train.common.wreck.Wreck.scrap(c)) e.entityDropItem(st, 0.5f);
+                    e.setDead();
+                    return "cut up for scrap";
+                default: return "";
+            }
+        } catch (ReflectiveOperationException ex) { return ""; }
+    }
+
+    /** Wreck.sync / Wreck.rerail are package-private in Traincraft: reach them once by reflection */
+    private static Object call(String name, train.common.api.EntityRollingStock c) throws ReflectiveOperationException {
+        java.lang.reflect.Method m = train.common.wreck.Wreck.class.getDeclaredMethod(name, train.common.api.EntityRollingStock.class);
+        m.setAccessible(true);
+        return m.invoke(null, c);
     }
 }

@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "BCB",
+  "FHF",
+  "KMK"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:brick_block"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  },
+  "H": {
+   "item": "minecraft:cauldron"
+  },
+  "K": {
+   "item": "minecraft:clay"
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  }
+ },
+ "result": {
+  "item": "irextras:porcelain_works"
+ }
+}

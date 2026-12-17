@@ -57,6 +57,8 @@ public class ItemScrewdriver extends Item {
     public EnumActionResult onItemUseFirst(EntityPlayer p, World w, BlockPos pos, EnumFacing side, float hx, float hy, float hz, EnumHand hand) {
         if (!(w.getTileEntity(pos) instanceof TileGrid t)) return EnumActionResult.PASS;
         if (t.isBurnt()) {                                                      // burnt out: the screwdriver fixes it
+            String door = com.dogpound.railmap.cabinet.Cabinet.needDoorOpen(t);       // 12-12b: through its door
+            if (!w.isRemote && door != null) { p.sendStatusMessage(new TextComponentString(door), true); return EnumActionResult.SUCCESS; }
             if (!w.isRemote && work(p, w, pos)) p.sendStatusMessage(new TextComponentString(t.repair()), true);
             return EnumActionResult.SUCCESS;
         }

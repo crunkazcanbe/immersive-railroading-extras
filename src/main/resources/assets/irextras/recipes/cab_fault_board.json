@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "LLL",
+  "RCR",
+  "PTP"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lever"
+  },
+  "R": {
+   "item": "minecraft:redstone_torch"
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "T": {
+   "item": "minecraft:tripwire_hook"
+  }
+ },
+ "result": {
+  "item": "irextras:cab_fault_board"
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "title": "desk_controller",
+ "surfaces": [
+  {
+   "side": "up",
+   "face": 4.0,
+   "title": "CONTROLLER",
+   "controls": [
+    {
+     "id": "k_master",
+     "t": "key",
+     "u": 12.0,
+     "v": 3.0,
+     "w": 1.4,
+     "h": 1.4,
+     "col": "c0a040",
+     "label": "MASTER",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.0,
+     "v": 1.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MASTER"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 8.0,
+     "v": 3.0,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "e0e0e0",
+     "label": "LAMP TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 2.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LAMP TEST"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 4.4,
+     "v": 3.0,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.4,
+     "v": 2.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 12.0,
+     "v": 7.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.0,
+     "v": 6.35,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "mst",
+     "t": "lamp",
+     "u": 8.4,
+     "v": 7.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "MASTER"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.4,
+     "v": 6.35,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MASTER"
+    },
+    {
+     "id": "lost",
+     "t": "lamp",
+     "u": 4.8,
+     "v": 7.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ff2020",
+     "label": "LOST",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.8,
+     "v": 6.35,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOST"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 9.9,
+   "title": "DESK",
+   "controls": [
+    {
+     "id": "d_desk",
+     "t": "digits",
+     "u": 8.0,
+     "v": 17.0,
+     "w": 13.0,
+     "h": 1.0,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_load",
+     "t": "gauge",
+     "u": 8.0,
+     "v": 14.4,
+     "w": 3.0,
+     "h": 3.0,
+     "col": "f2f0e6",
+     "label": "LOAD A/10",
+     "max": 60
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 12.5,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOAD A/10"
+    }
+   ]
+  }
+ ]
+}

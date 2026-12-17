@@ -28,7 +28,9 @@ import java.util.Set;
  * platforms (Platform Number Signs nearby), watches trains arrive and leave, announces them and keeps
  * the day's numbers.
  */
-public class TileStationMaster extends TileEntity implements ITickable, ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileStationMaster extends TileEntity implements ITickable, ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- working controls (requested feature): the PC and monitor power LEDs run off the office's 12 V (timetable
     // monitor only once the station is named); the microphone's press-to-talk speaks on every PA speaker of the station.
     private final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();

@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RCR",
+  "TQT",
+  "IPI"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone_torch"
+  },
+  "C": {
+   "item": "minecraft:comparator"
+  },
+  "T": {
+   "item": "minecraft:repeater"
+  },
+  "Q": {
+   "item": "minecraft:quartz"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "irextras:pid_panel"
+ }
+}

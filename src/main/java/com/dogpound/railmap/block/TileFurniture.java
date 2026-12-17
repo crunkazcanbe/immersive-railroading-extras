@@ -26,7 +26,9 @@ import java.util.UUID;
  * open a chest screen), a shelf whose spots "sh1".."shN" hold what you put there (drawn standing on it), a 12 V terminal
  * that powers the screens, lamps and buttons, and whoever placed it.
  */
-public abstract class TileFurniture extends TileEntity implements ITickable, IControlled, IWiredGear, IFurniture {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public abstract class TileFurniture extends TileEntity implements ITickable, IControlled, IWiredGear, IFurniture, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     protected final ControlState ctl = new ControlState();
     protected final Terminal term = new Terminal();
     private final String[] ids, names;
@@ -98,7 +100,7 @@ public abstract class TileFurniture extends TileEntity implements ITickable, ICo
     protected boolean mechanical(String id) { return false; }
 
     @Override public int controlValue(String id) { return mechanical(id) || id.startsWith("m_cab_") || term.powered() ? ctl.get(id) : 0; }   // m_cab_: cabinet doors, MCBs, fuses
-    @Override public String ptext(String key) { return term.powered() && com.dogpound.railmap.cabinet.Cabinet.screenOk(ctl, key) ? ctl.text(key) : ""; }
+    @Override public String ptext(String key) { String f = term.faultScreen(ctl.texts, key); if (f != null) return f; return term.powered() && com.dogpound.railmap.cabinet.Cabinet.screenOk(ctl, key) ? ctl.text(key) : ""; }
 
     @Override
     public final String controlPress(String id, EntityPlayer who) {
@@ -133,6 +135,8 @@ public abstract class TileFurniture extends TileEntity implements ITickable, ICo
     @Override public Terminal term() { return term; }
     @Override public void gearChanged() { controlsChanged(); }
     @Override public Panel wiredPanel() { return layout().all; }
+    /** a full-size machine's compact (unformed) block keeps its old controls */
+    @Override public com.dogpound.railmap.controls.Layout layout() { return com.dogpound.railmap.big.Big.layout(this); }
     @Override public String wiredPress(String id, String who) { return com.dogpound.railmap.cabinet.Cabinet.isCabinetId(id) ? "§7Cabinet MCBs and fuses are worked by hand, at the cabinet" : IControlled.operate(this, id, null); }
     @Override public int wiredState(String id) { return controlValue(id); }
 

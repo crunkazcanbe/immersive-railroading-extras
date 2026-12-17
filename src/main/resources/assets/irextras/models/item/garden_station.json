@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/garden_station"
+ "parent": "irextras:block/garden_station",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-0.227, -1.136, 0], "scale": [0.5, 0.5, 0.5]}}
 }

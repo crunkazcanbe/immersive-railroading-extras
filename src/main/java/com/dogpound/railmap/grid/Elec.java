@@ -31,7 +31,8 @@ public final class Elec {
         DC750("750 V DC (third rail)", 750, false, 1, 0, Insulation.LV),
         DC1500("1.5 kV DC (beam)", 1_500, false, 1, 0, Insulation.MV),
         DC3000("3 kV DC (mainline)", 3_000, false, 1, 0, Insulation.MV),
-        AC25000("25 kV 1φ 50 Hz (overhead)", 25_000, true, 1, 50, Insulation.HV);
+        AC25000("25 kV 1φ 50 Hz (overhead)", 25_000, true, 1, 50, Insulation.HV),
+        HVDC60K("60 kV DC (HVDC link)", 60_000, false, 1, 0, Insulation.HV);
 
         public final String label;
         public final double volts;

@@ -31,7 +31,9 @@ import java.util.*;
  *   a REGISTER display with PREV / NEXT through the live permits, PERMITS LIVE + KEY SAFE LOCKED lamps.
  * The printer, display and lamps run on 12 V; the key safe is mechanical.
  */
-public class TilePermitBoard extends TileEntity implements ITickable, IControlled, IWiredGear {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TilePermitBoard extends TileEntity implements ITickable, IControlled, IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     public static final int HOOKS = 12;
     public final InventoryBasic hooks = new InventoryBasic("Key Safe", true, HOOKS);
     private final ControlState ctl = new ControlState();

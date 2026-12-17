@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GCG",
+  "BEB",
+  "PQP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "C": {
+   "item": "minecraft:clock"
+  },
+  "B": {
+   "item": "minecraft:stone_button"
+  },
+  "E": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "Q": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "item": "irextras:recovery_calculator"
+ }
+}

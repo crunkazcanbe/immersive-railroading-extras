@@ -40,6 +40,9 @@ public final class Wayside {
         }
     }
 
+    /** blocks short of a red flag / derail the PTC target sits: distances are from the loco's middle, its head end is ~half a loco ahead */
+    private static final double STOP_SHORT = 10;
+
     private Wayside() {}
 
     /** Signals and signs along {@code path}, nearest first. */
@@ -53,8 +56,8 @@ public final class Wayside {
             Vec3i g = mast.governedRail();
             if (g == null) continue;
             int i = path.indexOf(g);
-            if (i < 0 || !facesTrain(mast.facing(), path.headingAt(i))) continue;
-            double d = i == 0 ? 0 : path.steps.get(i - 1).distance;
+            if (i < 0 || !governs(mast.facing(), path.headingAt(i))) continue;
+            double d = at(path, i, mast.getPos());
             add(out, d, mast.aspect(), mast.getPos(), mast.style().label);
             double shortM = mast.aspect().isStop() ? com.dogpound.railmap.safety.SignalSighting.deficit(world, mast.getPos()) : 0;   // #24: a red the driver can't see in time -> brake early
             if (shortM > 0) {
@@ -67,8 +70,8 @@ public final class Wayside {
             if (b.isInvalid() || !b.isController()) continue;
             for (TileSignalBridge.Head h : b.heads()) {
                 int i = path.indexOf(new Vec3i(h.rail.getX(), h.rail.getY(), h.rail.getZ()));
-                if (i < 0 || !facesTrain(b.facing(), path.headingAt(i))) continue;
-                double d = i == 0 ? 0 : path.steps.get(i - 1).distance;
+                if (i < 0 || !governs(b.facing(), path.headingAt(i))) continue;
+                double d = at(path, i, b.getPos());
                 add(out, d, h.aspect, b.getPos(), "Signal bridge");
             }
         }
@@ -80,6 +83,27 @@ public final class Wayside {
             int i = nearestStep(path, d);
             if (!facesTrain(sign.facing(), path.headingAt(i))) continue;
             out.add(new Limit(d, sign.kmh(), false, "Speed limit " + sign.mph() + " mph", p));
+        }
+        // US signs (12-06): speed boards / slow-order boards / flags, and derails lying on the rail (PTC knows them)
+        java.util.Set<com.dogpound.railmap.ussigns.TileUsSign> us = com.dogpound.railmap.ussigns.TileUsSign.ALL.get(dim);
+        if (us != null) for (com.dogpound.railmap.ussigns.TileUsSign sign : us) {
+            com.dogpound.railmap.ussigns.UsSign f = sign.face();
+            if (sign.isInvalid() || f.role == com.dogpound.railmap.ussigns.UsSign.Role.NONE || f.role == com.dogpound.railmap.ussigns.UsSign.Role.ADVANCE) continue;
+            BlockPos p = sign.getPos();
+            double d = path.distanceTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 4.5);
+            if (d < 0 || !facesTrain(sign.facing(), path.headingAt(nearestStep(path, d)))) continue;
+            switch (f.role) {
+                case STOP -> out.add(new Limit(Math.max(0, d - STOP_SHORT), 0, true, f.label, p));   // the head end stops short, not the loco's middle
+                case RESUME -> out.add(new Limit(d, 999, false, f.label, p));
+                default -> { double k = sign.limitKmh(); if (k > 0) out.add(new Limit(d, k, false, f.label + " " + Math.round(k / 1.609344) + " mph", p)); }
+            }
+        }
+        java.util.Set<com.dogpound.railmap.ussigns.TileDerail> drs = com.dogpound.railmap.ussigns.TileDerail.ALL.get(dim);
+        if (drs != null) for (com.dogpound.railmap.ussigns.TileDerail dr : drs) {
+            if (dr.isInvalid() || !dr.onRail() || !dr.reportsToPtc()) continue;
+            BlockPos p = dr.getPos();
+            double d = path.distanceTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, 3.5);
+            if (d >= 0) out.add(new Limit(Math.max(0, d - STOP_SHORT), 0, true, "Derail ON the rail", p));
         }
         // disruption: stand at the last signal before a blocked stretch (or short of it where there is none)
         Object[] hit = Disruptions.onPath(dim, path);
@@ -120,7 +144,36 @@ public final class Wayside {
         out.add(sl);
     }
 
-    /** The signal's face points back along the track, towards the train that reads it. */
+    /**
+     * R1 12-13: a signal mast / bridge FACING is the way its block runs (SignalEngine, Interlocking routes, the model's
+     * lamps point back the other way at the train) - so the train that reads it travels along its facing. Wayside used
+     * the sign rule (face toward the train), so trains obeyed the signal pointing the other way, whose aspect was worked
+     * out for the block behind them.
+     */
+    /** R1: where along the path the signal stands (its point abreast on the line), not the start of its IR piece - on a
+     *  67 m piece trains were stopped (and SPAD'd) at the piece's start, tens of metres short of the signal */
+    static double at(TrackPath path, int i, BlockPos p) {
+        double px = p.getX() + 0.5, pz = p.getZ() + 0.5, best = 4.5 * 4.5, bestD = -1, before = i == 0 ? 0 : path.steps.get(i - 1).distance;
+        double[] q = path.steps.get(i).points;
+        if (q != null && q.length >= 6) {                                    // project onto the piece's polyline (a straight is 2 points)
+            double run = 0;
+            for (int k = 0; k + 5 < q.length; k += 3) {
+                double ax = q[k], az = q[k + 2], dx = q[k + 3] - ax, dz = q[k + 5] - az, l2 = dx * dx + dz * dz, len = Math.sqrt(l2);
+                double t = l2 < 1e-9 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / l2));
+                double ex = ax + dx * t - px, ez = az + dz * t - pz;
+                if (ex * ex + ez * ez < best) { best = ex * ex + ez * ez; bestD = run + len * t; }
+                run += len;
+            }
+            if (bestD >= 0) return before + Math.min(bestD, Math.max(0, path.steps.get(i).distance - before));
+        }
+        return before;
+    }
+
+    static boolean governs(EnumFacing facing, double[] heading) {
+        return facing.getXOffset() * heading[0] + facing.getZOffset() * heading[1] > 0.3;
+    }
+
+    /** The sign's face points back along the track, towards the train that reads it. */
     static boolean facesTrain(EnumFacing facing, double[] heading) {
         double dot = facing.getXOffset() * heading[0] + facing.getZOffset() * heading[1];
         return dot < -0.3;

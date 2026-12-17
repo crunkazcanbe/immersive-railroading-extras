@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/access_test_panel",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [1.25, -3.25, 0], "scale": [0.4, 0.4, 0.4]}}
+}

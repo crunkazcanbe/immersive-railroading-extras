@@ -194,7 +194,7 @@ public final class DriverAids {
                 double[] prev = e.getValue();
                 if (prev[1] < 1) continue;                               // it was not at danger
                 double[] nw = nowSigs.get(e.getKey());
-                boolean passed = nw == null ? prev[0] <= moved + 3 && moved > 0.05 : nw[0] < -0.5 && nw[1] > 0;
+                boolean passed = speed > 2 && (nw == null ? prev[0] <= moved + 3 && moved > 0.05 : nw[0] < -0.5 && nw[1] > 0);   // R1: a standing train passes nothing (a reverser flip re-reads the look-ahead)
                 if (!passed) continue;
                 st.spad = true;
                 st.spadWhat = signalName(world, e.getKey());

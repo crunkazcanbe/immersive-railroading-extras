@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:desk_mod_encoder"
+  },
+  "facing=east": {
+   "model": "irextras:desk_mod_encoder",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:desk_mod_encoder",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:desk_mod_encoder",
+   "y": 270
+  }
+ }
+}

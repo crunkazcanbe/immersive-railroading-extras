@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/signal_battery"
+ "parent": "irextras:block/signal_battery",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.242, -1.694, 0], "scale": [0.484, 0.484, 0.484]}}
 }

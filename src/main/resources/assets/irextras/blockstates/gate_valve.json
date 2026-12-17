@@ -68,6 +68,22 @@
     "model": "irextras:pipe_arm",
     "x": 90
    }
+  },
+  {
+   "when": {
+    "stand": "true"
+   },
+   "apply": {
+    "model": "irextras:pipe_stand"
+   }
+  },
+  {
+   "when": {
+    "hanger": "true"
+   },
+   "apply": {
+    "model": "irextras:pipe_hanger"
+   }
   }
  ]
 }

@@ -1,41 +1,493 @@
 {
- "parent": "block/block",
- "textures": {
-  "particle": "irextras:blocks/steel",
-  "all": "irextras:blocks/steel"
- },
- "elements": [
-  {
-   "from": [
-    4,
-    0,
-    4
-   ],
-   "to": [
-    12,
-    16,
-    12
-   ],
-   "faces": {
-    "north": {
-     "texture": "#all"
-    },
-    "south": {
-     "texture": "#all"
-    },
-    "east": {
-     "texture": "#all"
-    },
-    "west": {
-     "texture": "#all"
-    },
-    "up": {
-     "texture": "#all"
-    },
-    "down": {
-     "texture": "#all"
-    }
-   }
-  }
- ]
+"parent": "block/block",
+"credit": "IR Extras - finished in Blockbench: blockbench/models/signal_bridge_leg.bbmodel",
+"textures": {
+"particle": "irextras:blocks/steel",
+"all": "irextras:blocks/steel"
+},
+"elements": [
+{
+"__comment": "",
+"from": [
+4,
+0,
+4
+],
+"to": [
+12,
+16,
+12
+],
+"faces": {
+"north": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"east": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"south": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"west": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"up": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+},
+"down": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+}
+}
+},
+{
+"__comment": "base plate",
+"from": [
+2,
+0,
+2
+],
+"to": [
+14,
+1,
+14
+],
+"faces": {
+"north": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"east": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"south": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"west": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"up": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+},
+"down": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+}
+}
+},
+{
+"__comment": "cap plate",
+"from": [
+3,
+15,
+3
+],
+"to": [
+13,
+16,
+13
+],
+"faces": {
+"north": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"east": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"south": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"west": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"up": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+},
+"down": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+}
+}
+},
+{
+"__comment": "flange",
+"from": [
+2,
+1,
+7
+],
+"to": [
+3,
+15,
+9
+],
+"faces": {
+"north": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"east": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"south": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"west": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"up": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+},
+"down": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+}
+}
+},
+{
+"__comment": "flange",
+"from": [
+13,
+1,
+7
+],
+"to": [
+14,
+15,
+9
+],
+"faces": {
+"north": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"east": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"south": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"west": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"up": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+},
+"down": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+}
+}
+},
+{
+"__comment": "flange",
+"from": [
+7,
+1,
+2
+],
+"to": [
+9,
+15,
+3
+],
+"faces": {
+"north": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"east": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"south": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"west": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"up": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+},
+"down": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+}
+}
+},
+{
+"__comment": "flange",
+"from": [
+7,
+1,
+13
+],
+"to": [
+9,
+15,
+14
+],
+"faces": {
+"north": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"east": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"south": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"west": {
+"uv": [
+4,
+0,
+12,
+16
+],
+"texture": "#all"
+},
+"up": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+},
+"down": {
+"uv": [
+4,
+4,
+12,
+12
+],
+"texture": "#all"
+}
+}
+}
+]
 }

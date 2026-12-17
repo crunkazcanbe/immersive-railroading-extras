@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " R ",
+  "SCS",
+  "PIP"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:iron_bars"
+  },
+  "S": {
+   "item": "irextras:part",
+   "data": 20
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "I": {
+   "item": "minecraft:noteblock"
+  }
+ },
+ "result": {
+  "item": "irextras:noise_station",
+  "count": 1
+ }
+}

@@ -138,20 +138,30 @@ public final class SignalSighting {
         double sx = m.getPos().getX() + 0.5, sz = m.getPos().getZ() + 0.5;
         double[] last = {g.x + 0.5, g.y, g.z + 0.5};
         double dist = 0;
+        boolean firstPiece = true;
         while (span != null && dist < need) {
             for (double[] piece : span.points) {
                 int n = piece.length / 3;
                 if (n == 0) continue;
                 boolean rev = Geo.d2(piece[0], piece[2], last[0], last[2]) > Geo.d2(piece[(n - 1) * 3], piece[(n - 1) * 3 + 2], last[0], last[2]);
+                if (firstPiece) {
+                    // R1: the signal's own piece can be long (IR 60 m+ straights): start abreast of the signal and walk against
+                    // its facing - from the piece centre the walk could set off the wrong way and miss the approach entirely
+                    rev = (piece[(n - 1) * 3] - piece[0]) * f.getXOffset() + (piece[(n - 1) * 3 + 2] - piece[2]) * f.getZOffset() > 0;
+                    last = new double[]{sx, g.y, sz};
+                }
                 for (int k = 0; k < n; k++) {
                     int j = rev ? n - 1 - k : k;
                     double x = piece[j * 3], y = piece[j * 3 + 1], z = piece[j * 3 + 2];
+                    if (firstPiece && ((x - sx) * f.getXOffset() + (z - sz) * f.getZOffset() > 0)) continue;   // past the signal
+                    if (firstPiece && r.approach.isEmpty()) last = new double[]{x, y, z};                       // abreast of it
                     double step = Math.sqrt(Geo.d2(x, z, last[0], last[2]));
                     if (step > 6) continue;                                        // a stray point from the other end of a long piece
                     dist += step;
                     last = new double[]{x, y, z};
                     if (r.approach.isEmpty() || dist - r.approach.get(r.approach.size() - 1)[3] >= 2) r.approach.add(new double[]{x, y, z, dist});
                 }
+                firstPiece = false;
             }
             if (dist >= need) break;
             TrackFollower.Span next = tf.continueFrom(span);

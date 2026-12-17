@@ -1,0 +1,1238 @@
+{
+ "title": "energy_desk",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 0.8,
+   "title": "DESK DRAWERS",
+   "controls": [
+    {
+     "id": "dr1",
+     "t": "zone",
+     "u": 25.7,
+     "v": 9.0,
+     "w": 10.6,
+     "h": 3.1999999999999993,
+     "col": "000000",
+     "label": ""
+    },
+    {
+     "id": "dr2",
+     "t": "zone",
+     "u": 25.7,
+     "v": 4.1,
+     "w": 10.6,
+     "h": 5.8,
+     "col": "000000",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "side": "up",
+   "face": 4.18,
+   "title": "STATION ENERGY MANAGEMENT",
+   "controls": [
+    {
+     "id": "s_light",
+     "t": "selector",
+     "u": 28.0,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "LIGHTING",
+     "pos": [
+      "ON",
+      "AUTO",
+      "OFF"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 28.0,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIGHTING"
+    },
+    {
+     "id": "s_hvac",
+     "t": "selector",
+     "u": 25.5,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "HVAC",
+     "pos": [
+      "ON",
+      "AUTO",
+      "OFF"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 25.5,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HVAC"
+    },
+    {
+     "id": "s_lift",
+     "t": "selector",
+     "u": 23.0,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "LIFTS",
+     "pos": [
+      "ON",
+      "AUTO",
+      "OFF"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 23.0,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIFTS"
+    },
+    {
+     "id": "s_shop",
+     "t": "selector",
+     "u": 20.5,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "SHOPS",
+     "pos": [
+      "ON",
+      "AUTO",
+      "OFF"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 20.5,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHOPS"
+    },
+    {
+     "id": "s_chg",
+     "t": "selector",
+     "u": 18.0,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "CHARGING",
+     "pos": [
+      "ON",
+      "AUTO",
+      "OFF"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 18.0,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CHARGING"
+    },
+    {
+     "id": "s_open",
+     "t": "selector",
+     "u": 14.6,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "OPEN",
+     "pos": [
+      "05",
+      "06",
+      "07",
+      "04"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.6,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OPEN"
+    },
+    {
+     "id": "s_close",
+     "t": "selector",
+     "u": 12.2,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "CLOSE",
+     "pos": [
+      "24",
+      "23",
+      "22",
+      "24H"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.2,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CLOSE"
+    },
+    {
+     "id": "s_limit",
+     "t": "selector",
+     "u": 9.8,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "LIMIT KW",
+     "pos": [
+      "OFF",
+      "20",
+      "40",
+      "80",
+      "160"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.8,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIMIT KW"
+    },
+    {
+     "id": "k_auth",
+     "t": "key",
+     "u": 7.2,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "c0a040",
+     "label": "AUTHORITY",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.2,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AUTHORITY"
+    },
+    {
+     "id": "eco",
+     "t": "push",
+     "u": 2.0,
+     "v": 2.0,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "1fa34a",
+     "label": "ECO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.0,
+     "v": 1.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ECO"
+    },
+    {
+     "id": "allon",
+     "t": "push",
+     "u": 0.0,
+     "v": 2.0,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "e0a020",
+     "label": "ALL ON"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 0.0,
+     "v": 1.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ALL ON"
+    },
+    {
+     "id": "reset",
+     "t": "push",
+     "u": -2.0,
+     "v": 2.0,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "303a48",
+     "label": "RESET"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -2.0,
+     "v": 1.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RESET"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 2.0,
+     "v": 4.0,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "c08010",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.0,
+     "v": 3.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 0.0,
+     "v": 4.0,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 0.0,
+     "v": 3.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": -2.0,
+     "v": 4.0,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -2.0,
+     "v": 3.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 5.94,
+   "title": "ENERGY",
+   "controls": [
+    {
+     "id": "",
+     "t": "label",
+     "u": 27.0,
+     "v": 18.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIGHTING"
+    },
+    {
+     "id": "on_light",
+     "t": "lamp",
+     "u": 28.6,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "ON"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 28.6,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON"
+    },
+    {
+     "id": "off_light",
+     "t": "lamp",
+     "u": 27.0,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "808890",
+     "label": "OFF"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 27.0,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OFF"
+    },
+    {
+     "id": "shed_light",
+     "t": "lamp",
+     "u": 25.4,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "SHED",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 25.4,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHED"
+    },
+    {
+     "id": "kw_light",
+     "t": "digits",
+     "u": 28.2,
+     "v": 20.6,
+     "w": 2.6,
+     "h": 0.65,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 28.2,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KW"
+    },
+    {
+     "id": "n_light",
+     "t": "digits",
+     "u": 25.2,
+     "v": 20.6,
+     "w": 2.2,
+     "h": 0.65,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 25.2,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON/ALL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.4,
+     "v": 18.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HVAC"
+    },
+    {
+     "id": "on_hvac",
+     "t": "lamp",
+     "u": 21.0,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "ON"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 21.0,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON"
+    },
+    {
+     "id": "off_hvac",
+     "t": "lamp",
+     "u": 19.4,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "808890",
+     "label": "OFF"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 19.4,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OFF"
+    },
+    {
+     "id": "shed_hvac",
+     "t": "lamp",
+     "u": 17.8,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "SHED",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 17.8,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHED"
+    },
+    {
+     "id": "kw_hvac",
+     "t": "digits",
+     "u": 20.6,
+     "v": 20.6,
+     "w": 2.6,
+     "h": 0.65,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 20.6,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KW"
+    },
+    {
+     "id": "n_hvac",
+     "t": "digits",
+     "u": 17.6,
+     "v": 20.6,
+     "w": 2.2,
+     "h": 0.65,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 17.6,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON/ALL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.8,
+     "v": 18.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIFTS"
+    },
+    {
+     "id": "on_lift",
+     "t": "lamp",
+     "u": 13.4,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "ON"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.4,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON"
+    },
+    {
+     "id": "off_lift",
+     "t": "lamp",
+     "u": 11.8,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "808890",
+     "label": "OFF"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.8,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OFF"
+    },
+    {
+     "id": "shed_lift",
+     "t": "lamp",
+     "u": 10.2,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "SHED",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.2,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHED"
+    },
+    {
+     "id": "kw_lift",
+     "t": "digits",
+     "u": 13.0,
+     "v": 20.6,
+     "w": 2.6,
+     "h": 0.65,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KW"
+    },
+    {
+     "id": "n_lift",
+     "t": "digits",
+     "u": 10.0,
+     "v": 20.6,
+     "w": 2.2,
+     "h": 0.65,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.0,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON/ALL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.2,
+     "v": 18.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHOPS"
+    },
+    {
+     "id": "on_shop",
+     "t": "lamp",
+     "u": 5.8,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "ON"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.8,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON"
+    },
+    {
+     "id": "off_shop",
+     "t": "lamp",
+     "u": 4.2,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "808890",
+     "label": "OFF"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.2,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OFF"
+    },
+    {
+     "id": "shed_shop",
+     "t": "lamp",
+     "u": 2.6,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "SHED",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.6,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHED"
+    },
+    {
+     "id": "kw_shop",
+     "t": "digits",
+     "u": 5.4,
+     "v": 20.6,
+     "w": 2.6,
+     "h": 0.65,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.4,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KW"
+    },
+    {
+     "id": "n_shop",
+     "t": "digits",
+     "u": 2.4,
+     "v": 20.6,
+     "w": 2.2,
+     "h": 0.65,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.4,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON/ALL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -3.4,
+     "v": 18.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CHARGING"
+    },
+    {
+     "id": "on_chg",
+     "t": "lamp",
+     "u": -1.8,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "ON"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -1.8,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON"
+    },
+    {
+     "id": "off_chg",
+     "t": "lamp",
+     "u": -3.4,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "808890",
+     "label": "OFF"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -3.4,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OFF"
+    },
+    {
+     "id": "shed_chg",
+     "t": "lamp",
+     "u": -5.0,
+     "v": 23.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "SHED",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -5.0,
+     "v": 22.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHED"
+    },
+    {
+     "id": "kw_chg",
+     "t": "digits",
+     "u": -2.2,
+     "v": 20.6,
+     "w": 2.6,
+     "h": 0.65,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -2.2,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KW"
+    },
+    {
+     "id": "n_chg",
+     "t": "digits",
+     "u": -5.2,
+     "v": 20.6,
+     "w": 2.2,
+     "h": 0.65,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -5.2,
+     "v": 19.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON/ALL"
+    },
+    {
+     "id": "g_kw",
+     "t": "gauge",
+     "u": 26.0,
+     "v": 15.4,
+     "w": 2.2,
+     "h": 2.2,
+     "col": "f2f0e6",
+     "label": "SITE KW",
+     "max": 200
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 26.0,
+     "v": 13.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SITE KW"
+    },
+    {
+     "id": "g_lim",
+     "t": "gauge",
+     "u": 22.8,
+     "v": 15.4,
+     "w": 2.2,
+     "h": 2.2,
+     "col": "f2f0e6",
+     "label": "LIMIT KW",
+     "max": 200
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 22.8,
+     "v": 13.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LIMIT KW"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 1.8,
+     "v": 16.4,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.8,
+     "v": 15.775,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 0.0,
+     "v": 16.4,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 0.0,
+     "v": 15.775,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAINS"
+    },
+    {
+     "id": "peak",
+     "t": "lamp",
+     "u": -1.8,
+     "v": 16.4,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ff8020",
+     "label": "PEAK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -1.8,
+     "v": 15.775,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PEAK"
+    },
+    {
+     "id": "night",
+     "t": "lamp",
+     "u": -3.6,
+     "v": 16.4,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "4090ff",
+     "label": "NIGHT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -3.6,
+     "v": 15.775,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "NIGHT"
+    },
+    {
+     "id": "limit",
+     "t": "lamp",
+     "u": 1.8,
+     "v": 14.7,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ff2020",
+     "label": "SHEDDING",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.8,
+     "v": 14.075,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SHEDDING"
+    },
+    {
+     "id": "ovr",
+     "t": "lamp",
+     "u": 0.0,
+     "v": 14.7,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "ALL ON",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 0.0,
+     "v": 14.075,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ALL ON"
+    },
+    {
+     "id": "eco",
+     "t": "lamp",
+     "u": -1.8,
+     "v": 14.7,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "ECO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -1.8,
+     "v": 14.075,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ECO"
+    },
+    {
+     "id": "kwt",
+     "t": "digits",
+     "u": -11.8,
+     "v": 23.6,
+     "w": 4.8,
+     "h": 0.75,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -11.8,
+     "v": 22.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KW NOW"
+    },
+    {
+     "id": "kwh",
+     "t": "digits",
+     "u": -11.8,
+     "v": 21.6,
+     "w": 4.8,
+     "h": 0.75,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -11.8,
+     "v": 20.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KWH TODAY"
+    },
+    {
+     "id": "cost",
+     "t": "digits",
+     "u": -11.8,
+     "v": 19.6,
+     "w": 4.8,
+     "h": 0.75,
+     "col": "ff8040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -11.8,
+     "v": 18.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "COST TODAY"
+    },
+    {
+     "id": "clock",
+     "t": "digits",
+     "u": -11.8,
+     "v": 17.6,
+     "w": 4.8,
+     "h": 0.75,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -11.8,
+     "v": 16.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TIME"
+    },
+    {
+     "id": "line",
+     "t": "digits",
+     "u": -11.8,
+     "v": 14.4,
+     "w": 5.6,
+     "h": 0.55,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  }
+ ]
+}

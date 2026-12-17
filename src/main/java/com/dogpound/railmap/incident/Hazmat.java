@@ -81,6 +81,9 @@ public final class Hazmat {
         else if (has(id, "lava", "molten", "pyrotheum")) set(p, 6, "3257", "9", "ELEVATED TEMP");
     }
 
+    /** batch 7 #58: the placard of one item (by registry path) */
+    public static Placard ofItem(String id) { Placard p = new Placard(); item(p, id == null ? "" : id.toLowerCase(Locale.ROOT)); return p; }
+
     static void item(Placard p, String id) {
         if (has(id, "tnt", "gunpowder", "dynamite", "explosive", "nitro", "c4")) set(p, 5, "0081", "1.1D", "EXPLOSIVE");
         else if (has(id, "uranium", "plutonium", "radioactive", "yellowcake", "thorium")) set(p, 4, "2912", "7", "RADIOACTIVE");

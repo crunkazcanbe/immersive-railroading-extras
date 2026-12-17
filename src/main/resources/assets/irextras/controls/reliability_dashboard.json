@@ -1,0 +1,645 @@
+{
+ "title": "reliability_dashboard",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 9.8,
+   "title": "VIDEO WALL",
+   "controls": [
+    {
+     "id": "mdbf",
+     "t": "digits",
+     "u": 11.85,
+     "v": 18.4,
+     "w": 6.4,
+     "h": 2.4,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "mdbd",
+     "t": "digits",
+     "u": 11.85,
+     "v": 16.2,
+     "w": 6.4,
+     "h": 0.8,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "MDBD %s KM"
+    },
+    {
+     "id": "target",
+     "t": "digits",
+     "u": 11.85,
+     "v": 15.2,
+     "w": 6.4,
+     "h": 0.7,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "TARGET %s"
+    },
+    {
+     "id": "avail",
+     "t": "digits",
+     "u": 5.6,
+     "v": 18.4,
+     "w": 4.0,
+     "h": 2.4,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s%%"
+    },
+    {
+     "id": "units",
+     "t": "digits",
+     "u": 5.6,
+     "v": 16.0,
+     "w": 4.0,
+     "h": 0.8,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s IN SVC"
+    },
+    {
+     "id": "g_avail",
+     "t": "gauge",
+     "u": 1.8,
+     "v": 17.6,
+     "w": 2.0,
+     "h": 2.0,
+     "col": "f2f0e6",
+     "label": "AVAIL",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.8,
+     "v": 16.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AVAIL"
+    },
+    {
+     "id": "nfail",
+     "t": "digits",
+     "u": 13.6,
+     "v": 11.2,
+     "w": 3.0,
+     "h": 1.6,
+     "col": "ff5050",
+     "label": "",
+     "fmt": "%s FAIL"
+    },
+    {
+     "id": "ndef",
+     "t": "digits",
+     "u": 10.2,
+     "v": 11.2,
+     "w": 3.0,
+     "h": 1.2,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s DEF"
+    },
+    {
+     "id": "rate",
+     "t": "digits",
+     "u": 12.6,
+     "v": 9.2,
+     "w": 4.6,
+     "h": 0.7,
+     "col": "ff8a40",
+     "label": "",
+     "fmt": "%s /1000KM"
+    },
+    {
+     "id": "g_rate",
+     "t": "gauge",
+     "u": 9.1,
+     "v": 9.6,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "f2f0e6",
+     "label": "RATE",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.1,
+     "v": 8.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RATE"
+    },
+    {
+     "id": "tat",
+     "t": "digits",
+     "u": 5.8,
+     "v": 11.6,
+     "w": 3.6,
+     "h": 0.9,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "TAT %s H"
+    },
+    {
+     "id": "mttr",
+     "t": "digits",
+     "u": 5.8,
+     "v": 10.4,
+     "w": 3.6,
+     "h": 0.8,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "MTTR %s H"
+    },
+    {
+     "id": "nopen",
+     "t": "digits",
+     "u": 5.8,
+     "v": 9.3,
+     "w": 3.6,
+     "h": 0.8,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s OPEN"
+    },
+    {
+     "id": "g_open",
+     "t": "gauge",
+     "u": 1.7,
+     "v": 10.6,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "f2f0e6",
+     "label": "OPEN",
+     "max": 50
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.7,
+     "v": 9.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OPEN"
+    },
+    {
+     "id": "kmrun",
+     "t": "digits",
+     "u": 5.8,
+     "v": 8.2,
+     "w": 3.6,
+     "h": 0.6,
+     "col": "e8e8e8",
+     "label": "",
+     "fmt": "%s KM"
+    },
+    {
+     "id": "p0",
+     "t": "tile",
+     "u": 14.4,
+     "v": 7.3,
+     "w": 1.6,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "WHEELS"
+    },
+    {
+     "id": "p1",
+     "t": "tile",
+     "u": 12.65,
+     "v": 7.3,
+     "w": 1.6,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "BRAKES"
+    },
+    {
+     "id": "p2",
+     "t": "tile",
+     "u": 10.9,
+     "v": 7.3,
+     "w": 1.6,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "ENGINE"
+    },
+    {
+     "id": "p3",
+     "t": "tile",
+     "u": 9.15,
+     "v": 7.3,
+     "w": 1.6,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "BEARINGS"
+    },
+    {
+     "id": "p4",
+     "t": "tile",
+     "u": 7.4,
+     "v": 7.3,
+     "w": 1.6,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "ELECTRICS"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 3.9,
+   "title": "KPI CONTROL",
+   "controls": [
+    {
+     "id": "fleet",
+     "t": "digits",
+     "u": 8.0,
+     "v": 4.0,
+     "w": 5.0,
+     "h": 0.4,
+     "col": "ffd040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "period",
+     "t": "digits",
+     "u": 9.8,
+     "v": 3.45,
+     "w": 1.4,
+     "h": 0.35,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "worst",
+     "t": "digits",
+     "u": 7.0,
+     "v": 3.45,
+     "w": 3.4,
+     "h": 0.35,
+     "col": "ff8a40",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "toppart",
+     "t": "digits",
+     "u": 8.0,
+     "v": 2.95,
+     "w": 5.0,
+     "h": 0.35,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 10.3,
+     "v": 2.25,
+     "w": 0.3,
+     "h": 0.3,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.3,
+     "v": 1.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "upd",
+     "t": "lamp",
+     "u": 9.38,
+     "v": 2.25,
+     "w": 0.3,
+     "h": 0.3,
+     "col": "8ad4ff",
+     "label": "DATA"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.38,
+     "v": 1.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DATA"
+    },
+    {
+     "id": "tgtok",
+     "t": "lamp",
+     "u": 8.46,
+     "v": 2.25,
+     "w": 0.3,
+     "h": 0.3,
+     "col": "30e060",
+     "label": "ON TGT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.46,
+     "v": 1.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ON TGT"
+    },
+    {
+     "id": "tgtbad",
+     "t": "lamp",
+     "u": 7.54,
+     "v": 2.25,
+     "w": 0.3,
+     "h": 0.3,
+     "col": "ff2020",
+     "label": "MISSED",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.54,
+     "v": 1.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MISSED"
+    },
+    {
+     "id": "availbad",
+     "t": "lamp",
+     "u": 6.62,
+     "v": 2.25,
+     "w": 0.3,
+     "h": 0.3,
+     "col": "ffb020",
+     "label": "AVAIL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.62,
+     "v": 1.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AVAIL"
+    },
+    {
+     "id": "openhi",
+     "t": "lamp",
+     "u": 5.7,
+     "v": 2.25,
+     "w": 0.3,
+     "h": 0.3,
+     "col": "ffb020",
+     "label": "BACKLOG"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.7,
+     "v": 1.75,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BACKLOG"
+    },
+    {
+     "id": "s_period",
+     "t": "selector",
+     "u": 10.1,
+     "v": 1.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "202020",
+     "label": "PERIOD",
+     "pos": [
+      "1D",
+      "7D",
+      "30D",
+      "ALL"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.1,
+     "v": 0.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PERIOD"
+    },
+    {
+     "id": "s_target",
+     "t": "selector",
+     "u": 9.0,
+     "v": 1.2,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "202020",
+     "label": "TARGET",
+     "pos": [
+      "500",
+      "1K",
+      "2K",
+      "5K",
+      "10K",
+      "CFG"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.0,
+     "v": 0.525,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TARGET"
+    },
+    {
+     "id": "g_mdbf",
+     "t": "gauge",
+     "u": 5.8,
+     "v": 1.2,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "f2f0e6",
+     "label": "MDBF %TGT",
+     "max": 200
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.8,
+     "v": 0.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MDBF %TGT"
+    },
+    {
+     "id": "fleetm",
+     "t": "push",
+     "u": 14.4,
+     "v": 3.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "505860",
+     "label": "<FLT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.4,
+     "v": 2.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "<FLT"
+    },
+    {
+     "id": "fleetp",
+     "t": "push",
+     "u": 12.8,
+     "v": 3.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "505860",
+     "label": "FLT>"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.8,
+     "v": 2.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FLT>"
+    },
+    {
+     "id": "refresh",
+     "t": "push",
+     "u": 14.4,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "1fa34a",
+     "label": "REFR"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.4,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "REFR"
+    },
+    {
+     "id": "print",
+     "t": "push",
+     "u": 12.8,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050d0",
+     "label": "PRINT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.8,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PRINT"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 3.8,
+     "v": 3.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "f0d020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.8,
+     "v": 2.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 2.2,
+     "v": 3.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.2,
+     "v": 2.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 3.8,
+     "v": 2.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.8,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    }
+   ]
+  }
+ ]
+}

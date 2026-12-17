@@ -1,0 +1,18 @@
+{
+ "type": "forge:ore_shaped",
+ "conditions": [{"type": "forge:mod_loaded", "modid": "create"}],
+ "pattern": [
+  "ICI",
+  "SMU",
+  "IAI"
+ ],
+ "key": {
+  "I": {"item": "minecraft:iron_ingot"},
+  "C": {"item": "irextras:part", "data": 18},
+  "S": {"item": "create:shaft"},
+  "M": {"item": "irextras:grid_motor"},
+  "U": {"item": "irextras:part", "data": 15},
+  "A": {"item": "create:casing", "data": 0}
+ },
+ "result": {"item": "irextras:motor_generator"}
+}

@@ -28,7 +28,7 @@ public abstract class BlockWideDesk extends BlockStationDevice {
     public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
         super.onBlockPlacedBy(world, pos, state, placer, stack);
         if (world.isRemote) return;
-        for (BlockPos p : BlockOfficePart.parts(pos, state.getValue(FACING)))
+        if (sideParts(state)) for (BlockPos p : BlockOfficePart.parts(pos, state.getValue(FACING)))
             if (world.getBlockState(p).getBlock().isReplaceable(world, p)) world.setBlockState(p, com.dogpound.railmap.proxy.CommonProxy.officePart.getDefaultState(), 3);
         if (world.getTileEntity(pos) instanceof TileFurniture f && placer instanceof net.minecraft.entity.player.EntityPlayer p) f.placedBy(p);
     }
@@ -37,9 +37,12 @@ public abstract class BlockWideDesk extends BlockStationDevice {
     public void breakBlock(World world, BlockPos pos, IBlockState state) {
         if (world.getTileEntity(pos) instanceof IFurniture o) o.dropAll();
         super.breakBlock(world, pos, state);
-        for (BlockPos p : BlockOfficePart.parts(pos, state.getValue(FACING)))
+        if (sideParts(state)) for (BlockPos p : BlockOfficePart.parts(pos, state.getValue(FACING)))
             if (world.getBlockState(p).getBlock() instanceof BlockOfficePart) world.setBlockToAir(p);
     }
+
+    /** a desk reaches a block to each side (a full-size machine whose compact form is one block: only when formed) */
+    protected boolean sideParts(IBlockState s) { return true; }
 
     @Override public boolean hasTileEntity(IBlockState state) { return tile != null; }
     @Override public TileEntity createTileEntity(World world, IBlockState state) { return tile == null ? null : tile.get(); }

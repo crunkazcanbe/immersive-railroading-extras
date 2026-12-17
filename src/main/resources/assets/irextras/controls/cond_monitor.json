@@ -1,0 +1,473 @@
+{
+ "title": "cond_monitor",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 5.98,
+   "title": "COND MONITOR",
+   "controls": [
+    {
+     "id": "d_mach",
+     "t": "digits",
+     "u": 10.0,
+     "v": 13.0,
+     "w": 7.2,
+     "h": 0.6,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_worst",
+     "t": "digits",
+     "u": 10.0,
+     "v": 12.2,
+     "w": 7.2,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_sel",
+     "t": "digits",
+     "u": 10.0,
+     "v": 11.4,
+     "w": 7.2,
+     "h": 0.6,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_worst",
+     "t": "gauge",
+     "u": 3.8,
+     "v": 12.4,
+     "w": 1.5,
+     "h": 1.5,
+     "col": "f2f0e6",
+     "label": "WORST",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.8,
+     "v": 11.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WORST"
+    },
+    {
+     "id": "g_grease",
+     "t": "gauge",
+     "u": 2.0,
+     "v": 12.4,
+     "w": 1.2,
+     "h": 1.2,
+     "col": "f2f0e6",
+     "label": "GREASE",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.0,
+     "v": 11.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "GREASE"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 13.8,
+     "v": 10.0,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.8,
+     "v": 9.44,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 12.3,
+     "v": 10.0,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.3,
+     "v": 9.44,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAINS"
+    },
+    {
+     "id": "alertL",
+     "t": "lamp",
+     "u": 10.8,
+     "v": 10.0,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "VIB C"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.8,
+     "v": 9.44,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "VIB C"
+    },
+    {
+     "id": "dangerL",
+     "t": "lamp",
+     "u": 9.3,
+     "v": 10.0,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff2020",
+     "label": "VIB D",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.3,
+     "v": 9.44,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "VIB D"
+    },
+    {
+     "id": "hotL",
+     "t": "lamp",
+     "u": 7.8,
+     "v": 10.0,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff6020",
+     "label": "HOT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.8,
+     "v": 9.44,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOT"
+    },
+    {
+     "id": "lubeL",
+     "t": "lamp",
+     "u": 13.8,
+     "v": 8.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ffb020",
+     "label": "DRY"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.8,
+     "v": 8.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DRY"
+    },
+    {
+     "id": "svcL",
+     "t": "lamp",
+     "u": 12.3,
+     "v": 8.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "5bcefa",
+     "label": "SERVICE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.3,
+     "v": 8.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SERVICE"
+    },
+    {
+     "id": "pumpL",
+     "t": "lamp",
+     "u": 10.8,
+     "v": 8.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "PUMP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.8,
+     "v": 8.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PUMP"
+    },
+    {
+     "id": "autoL",
+     "t": "lamp",
+     "u": 9.3,
+     "v": 8.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "30e060",
+     "label": "AUTO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.3,
+     "v": 8.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AUTO"
+    },
+    {
+     "id": "emptyL",
+     "t": "lamp",
+     "u": 7.8,
+     "v": 8.8,
+     "w": 0.42,
+     "h": 0.42,
+     "col": "ff2020",
+     "label": "EMPTY",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.8,
+     "v": 8.24,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "EMPTY"
+    },
+    {
+     "id": "k_lube",
+     "t": "key",
+     "u": 5.4,
+     "v": 9.4,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "c0a040",
+     "label": "LUBE",
+     "pos": [
+      "OFF",
+      "AUTO"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.4,
+     "v": 8.55,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LUBE"
+    },
+    {
+     "id": "lubenow",
+     "t": "push",
+     "u": 14.0,
+     "v": 8.2,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "c8b020",
+     "label": "GREASE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.0,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "GREASE"
+    },
+    {
+     "id": "svc",
+     "t": "push",
+     "u": 12.2,
+     "v": 8.2,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "1fa34a",
+     "label": "PM SVC"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.2,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PM SVC"
+    },
+    {
+     "id": "prev",
+     "t": "push",
+     "u": 10.4,
+     "v": 8.2,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "303a48",
+     "label": "<"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.4,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "<"
+    },
+    {
+     "id": "next",
+     "t": "push",
+     "u": 8.6,
+     "v": 8.2,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "303a48",
+     "label": ">"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.6,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ">"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 4.0,
+     "v": 7.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "2050a0",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.0,
+     "v": 6.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 2.6,
+     "v": 7.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "f0d020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.6,
+     "v": 6.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 1.2,
+     "v": 7.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.2,
+     "v": 6.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "zgrease",
+     "t": "zone",
+     "u": 12.2,
+     "v": 6.2,
+     "w": 4.4,
+     "h": 2.4,
+     "col": "000000",
+     "label": "GREASE"
+    },
+    {
+     "id": "zspares",
+     "t": "zone",
+     "u": 7.8,
+     "v": 6.2,
+     "w": 3.6,
+     "h": 2.4,
+     "col": "000000",
+     "label": "SPARES"
+    }
+   ]
+  }
+ ]
+}

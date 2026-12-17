@@ -27,6 +27,35 @@ public final class WireNet {
     public static String name(int c) { return c == POWER ? "12 V DC" : c >= 0 && c < 16 ? NAMES[c] : "?"; }
     public static int rgb(int c) { return c == POWER ? POWER_RGB : c >= 0 && c < 16 ? RGB[c] : 0x808080; }
 
+    /**
+     * 12-12b her rule: nothing plugs into a device's FRONT (the face with its screen, buttons or door = its FACING).
+     * Cables, wires, trunk and bundled cable land on the back, the sides, the top or from underneath. Null = no front
+     * (wires, cables, chases, ports, formed full-size plants - those take their feeds at their port blocks).
+     */
+    public static EnumFacing front(IBlockAccess w, BlockPos p) {
+        net.minecraft.block.state.IBlockState s = w.getBlockState(p);
+        net.minecraft.util.ResourceLocation rl = s.getBlock().getRegistryName();
+        if (rl == null || !com.dogpound.railmap.RailMap.MODID.equals(rl.getNamespace())) return null;
+        if (s.getBlock() instanceof com.dogpound.railmap.grid.BlockGrid b) {
+            if (b.kind == com.dogpound.railmap.grid.GridKind.CABLE || com.dogpound.railmap.grid.Panel.of(b.kind) == null) return null;
+        } else {
+            if (com.dogpound.railmap.big.BlockBigMachine.formed(s)) return null;
+            TileEntity t = w.getTileEntity(p);
+            if (t instanceof com.dogpound.railmap.factory.machine.TileMachine || t instanceof TileWire || t instanceof TileWireChase) return null;
+            if (!(t instanceof IWiredMachine || t instanceof com.dogpound.railmap.block.TileDataLink || t instanceof TileRadio
+                    || com.dogpound.railmap.infra.MainsGear.takes(w, p))) return null;
+        }
+        for (net.minecraft.block.properties.IProperty<?> pr : s.getPropertyKeys())
+            if ("facing".equals(pr.getName()) && pr.getValueClass() == EnumFacing.class) {
+                EnumFacing f = (EnumFacing) s.getValue(pr);
+                return f.getAxis().isHorizontal() ? f : null;
+            }
+        return null;
+    }
+
+    /** a feed from the block beside `dev` on side `side` would come in through dev's front */
+    public static boolean intoFront(IBlockAccess w, BlockPos dev, EnumFacing side) { return front(w, dev) == side; }
+
     /** what a powered device (meter, screen, button, gauge panel, radio) gets from the 12 V power wire touching it */
     public static final class Supply {
         public final int state;            // 0 none / dead, 1 12 V DC ok, 2 WRONG voltage (burns the electronics)
@@ -48,9 +77,23 @@ public final class WireNet {
         Set<Long> body = new HashSet<>();                                       // the device itself, plus a wide desk's side blocks:
         body.add(dev.toLong());                                                 // a 12 V pair landed on either end feeds the desk
         net.minecraft.block.state.IBlockState ds = w.getBlockState(dev);
-        if (ds.getBlock() instanceof com.dogpound.railmap.block.BlockWideDesk)
+        BlockPos cport = ctlPort(w, dev);
+        if (cport != null) {                                                    // a full-size machine with a 12 V Control Port: only there
+            q.clear(); q.add(cport); seen.add(cport.toLong()); body.add(cport.toLong());
+        } else if (ds.getBlock() instanceof com.dogpound.railmap.block.BlockWideDesk)
             for (BlockPos part : com.dogpound.railmap.block.BlockOfficePart.parts(dev, ds.getValue(com.dogpound.railmap.block.BlockStationDevice.FACING)))
                 if (w.getBlockState(part).getBlock() instanceof com.dogpound.railmap.block.BlockOfficePart) { body.add(part.toLong()); seen.add(part.toLong()); q.add(part); }
+        if (cport == null && w.getTileEntity(dev) instanceof com.dogpound.railmap.factory.machine.TileMachine tm && tm.bigExpanded() && tm.bigSpec() != null) {
+            // a full-size plant boxes its controller in: a 12 V pair landed on any block of its frame (casing, ports,
+            // frame cells) feeds it, so the control wire comes in at the side above ground like a real cabinet feed
+            com.dogpound.railmap.big.BigSpec sp = tm.bigSpec();
+            java.util.List<int[]> at = new java.util.ArrayList<>(sp.members);
+            for (com.dogpound.railmap.big.BigSpec.Cell c : sp.cells) at.add(new int[]{c.dx, c.dy, c.dz});
+            for (int[] m : at) {
+                BlockPos part = com.dogpound.railmap.big.BigSpec.cell(dev, tm.bigFacing(), m[0], m[1], m[2]);
+                if (seen.add(part.toLong())) { body.add(part.toLong()); q.add(part); }
+            }
+        }
         int budget = 3000;
         Supply dead = NONE;
         while (!q.isEmpty() && budget-- > 0) {
@@ -60,10 +103,13 @@ public final class WireNet {
                 BlockPos n = p.offset(f);
                 if (!w.isBlockLoaded(n) || seen.contains(n.toLong())) continue;
                 if (!throughChase(w, p, w.getTileEntity(p), n, f)) continue;     // no hole this way (another way in may have one)
+                if (intoFront(w, p, f) || intoFront(w, n, f.getOpposite())) continue;   // 12-12b: never in through a front
                 seen.add(n.toLong());
                 TileEntity t = w.getTileEntity(n);
                 if (t instanceof TileWire tw && tw.has(POWER) || t instanceof TileWireChase) { q.add(n); continue; }   // the 12 V pair runs in chase walls too
                 if (isDev || !(t instanceof com.dogpound.railmap.grid.TileGrid g)) continue;
+                if (w.getTileEntity(p) instanceof TileWireChase pc && pc.hasPower()) continue;   // mains in that chase: control wire is segregated from it
+                if (w.getTileEntity(p) instanceof TileWire pw && pw.trunk() && g.kind() != com.dogpound.railmap.grid.GridKind.UPS) continue;   // a trunk / breakout takes its 12 V only from a UPS
                 if (g.kind() == com.dogpound.railmap.grid.GridKind.AUTO || g.kind() == com.dogpound.railmap.grid.GridKind.SCADA) continue;   // control gear carries no power
                 Supply s = judge(w, n, f.getOpposite());
                 if (s.state != 0) return s;                                     // a live supply: 12 V (good) or the wrong voltage (burns)
@@ -71,6 +117,15 @@ public final class WireNet {
             }
         }
         return dead;
+    }
+
+    /** the 12 V Control Port of the formed full-size machine at m (null: it has none) */
+    public static BlockPos ctlPort(World w, BlockPos m) {
+        com.dogpound.railmap.big.BigSpec sp = com.dogpound.railmap.big.Big.specAt(w, m);
+        com.dogpound.railmap.big.BigSpec.Port c = sp == null ? null : sp.port("ctl");
+        if (c == null) return null;
+        BlockPos at = com.dogpound.railmap.big.BigSpec.cell(m, com.dogpound.railmap.big.Big.facingAt(w, m), c.dx, c.dy, c.dz);
+        return w.getBlockState(at).getBlock() instanceof com.dogpound.railmap.big.BlockBigPort ? at : null;   // built before ports existed: old rule
     }
 
     /** the wrong voltage just hit a 12 V device: a crack, a fizz and a puff of smoke; it stays dead until repaired */
@@ -102,10 +157,40 @@ public final class WireNet {
     }
 
     /** where colour c lies across a wire run (px from the centre line): lanes side by side, bundled cable = centre */
+    /**
+     * 12-12 Requested ("the 16 colours lie flat, almost a full block wide"): a loom of more than 5 colours runs at a 1 px
+     * pitch, in two layers of 8 past 8 colours (about half a block wide), the 12 V pair alongside on the right.
+     */
     public static double laneOffset(TileWire w, int c) {
         if (w.bundled() || !w.has(c)) return 0;
-        int idx = Integer.bitCount(w.mask() & ((1 << c) - 1)), n = w.count();
-        return (idx - (n - 1) / 2.0) * 1.15;
+        int cols = w.mask() & 0xFFFF, nc = Integer.bitCount(cols), row = Math.min(nc, 8);
+        boolean pair = w.has(POWER);
+        double pitch = nc + (pair ? 1 : 0) > 5 ? 1.0 : 1.15;
+        double colsW = nc == 0 ? 0 : (row - 1) * pitch, pairW = pair ? (nc == 0 ? 0 : pitch + 0.3) : 0;
+        double left = -(colsW + pairW) / 2;
+        if (c == POWER) return left + colsW + pairW;
+        int idx = Integer.bitCount(cols & ((1 << c) - 1));
+        return left + (idx % 8) * pitch;
+    }
+
+    /** the strand's layer height: colours 9..16 ride on top of 1..8 */
+    public static double laneY(TileWire w, int c) {
+        if (w.bundled() || c == POWER || !w.has(c)) return 0;
+        return Integer.bitCount(w.mask() & 0xFFFF & ((1 << c) - 1)) >= 8 ? 0.72 : 0;
+    }
+
+    /** half-width of the run (px) */
+    public static double span(TileWire w) {
+        if (w.bundled()) return 1.6;
+        double s = 0.4;
+        for (int c = 0; c <= POWER; c++) if (w.has(c)) s = Math.max(s, Math.abs(laneOffset(w, c)) + (c == POWER ? 0.6 : 0.4));
+        return s;
+    }
+
+    /** top of the run (px) */
+    public static double top(TileWire w) {
+        if (w.bundled()) return 3.15;
+        return Integer.bitCount(w.mask() & 0xFFFF) > 8 ? 1.46 : 0.74;
     }
 
     /** does the thing at p plug colour c in (a wire carrying it, a tap on it, a panel hole wired to it, a radio) */
@@ -118,16 +203,35 @@ public final class WireNet {
         if (t instanceof IWiredMachine m) return m.ctlWire() == c;
         return t instanceof TileRadio || t instanceof TileWireChase || t instanceof com.dogpound.railmap.block.TileDataLink;   // a chase carries every colour
     }
+    /** 12-12: a trunk lying under a device (floor duct) plugs up into its bottom port */
+    public static boolean joinsUp(IBlockAccess w, TileWire me) {
+        if (!me.trunk() || me.breakout()) return false;
+        BlockPos up = me.getPos().up();
+        TileEntity t = w.getTileEntity(up);
+        return t instanceof IWiredGear || t instanceof IWiredMachine || t instanceof com.dogpound.railmap.block.TileDataLink
+                || com.dogpound.railmap.infra.MainsGear.takes(w, up);
+    }
+
 
     /** for drawing: does the wire block at p run a strand toward f */
     public static boolean joins(IBlockAccess w, BlockPos p, EnumFacing f, TileWire me) {
+        if (intoFront(w, p.offset(f), f.getOpposite())) return false;              // 12-12b: a device's front takes no wire
         TileEntity t = w.getTileEntity(p.offset(f));
         if (t instanceof TileWireChase ch) return me.count() > 0 && ch.hole(f.getOpposite());   // only into a drilled hole
+        // 12-12 trunk: a plain run joins only trunk, devices and chase holes - separate cables need a Breakout Box
+        boolean meTrunk = me.trunk() && !me.breakout();
+        if (t instanceof TileWire o && o.trunk() && !o.breakout() && !me.trunk()) return false;
+        if (meTrunk) {
+            if (t instanceof TileWire o) return o.trunk();
+            if (t instanceof com.dogpound.railmap.grid.TileGrid || t instanceof TileTap || t instanceof TileGaugePanel || t instanceof com.dogpound.railmap.grid.TileInstrument) return false;
+        }
         if (t instanceof TileWire o) return (me.mask() & o.mask()) != 0;
+        if (t instanceof com.dogpound.railmap.big.TileBigPort && w.getBlockState(p.offset(f)).getBlock() instanceof com.dogpound.railmap.big.BlockBigPort bp) return bp.control && me.count() > 0;
         if (t instanceof TileTap tp) return me.has(tp.channel);
         if (t instanceof TileGaugePanel gp) { for (int c = 0; c < 16; c++) if (me.has(c) && gp.uses(c)) return true; return false; }
         if (t instanceof com.dogpound.railmap.grid.TileInstrument ti) return me.has(ti.wire) || me.has(POWER);
         if (t instanceof TileGaugePanel && me.has(POWER)) return true;
+        if (t instanceof TileRadio || t instanceof com.dogpound.railmap.block.TileDataLink) return true;   // 12-11: before the gear test - a Data Link takes any bundle, landed colour or not
         if (t instanceof com.dogpound.railmap.grid.TileGrid && me.has(POWER)) return true;   // the 12 V supply
         if (t instanceof IWiredGear && me.has(POWER)) return true;                            // its 12 V feed
         if (me.has(POWER) && w.getBlockState(p.offset(f)).getBlock() instanceof com.dogpound.railmap.block.BlockOfficePart) {   // a wide desk's end
@@ -228,7 +332,28 @@ public final class WireNet {
             BlockPos n = p.offset(f);
             if (!w.isBlockLoaded(n) || seen.contains(n.toLong())) continue;
             if (!throughChase(w, p, me, n, f)) continue;
-            if (carries(w, n, c)) { seen.add(n.toLong()); q.add(n); }
+            if (intoFront(w, p, f) || intoFront(w, n, f.getOpposite())) continue;   // 12-12b: never through a front
+            boolean ported = ctlPort(w, n) != null;     // a machine with a Control Port takes the bus only there
+            if (!ported && carries(w, n, c)) { seen.add(n.toLong()); q.add(n); continue; }
+            if (!(me instanceof TileWire)) continue;
+            BlockPos m = plantOf(w, n);                                         // a control wire landed on a full-size plant's frame
+            if (m != null && seen.add(m.toLong()) && carries(w, m, c) && busLive(w, m)) q.add(m);
         }
+    }
+
+    /** a full-size machine takes the control bus only with real 12 V wired to its Control Port (her 12-05 option B:
+     *  the port is optional, external screens / buttons / remote control need it live) */
+    private static boolean busLive(World w, BlockPos m) {
+        if (ctlPort(w, m) == null) return true;
+        Terminal t = com.dogpound.railmap.big.Big.termAt(w, m);
+        return t == null || t.wired12 || t.legacy || !com.dogpound.railmap.RailMapConfig.gearNeedsPower;
+    }
+
+    /** the controller of the full-size factory plant whose frame block (casing, port or frame cell) is at p, or null */
+    private static BlockPos plantOf(World w, BlockPos p) {
+        TileEntity t = w.getTileEntity(p);
+        if (t instanceof com.dogpound.railmap.big.TileBigPort tp && w.getBlockState(p).getBlock() instanceof com.dogpound.railmap.big.BlockBigPort b && b.control) return tp.master();
+        BlockPos m = t instanceof com.dogpound.railmap.big.TileBigPart bp ? bp.master() : com.dogpound.railmap.factory.block.BlockCasing.ownerOf(w, p);
+        return m != null && w.getTileEntity(m) instanceof com.dogpound.railmap.factory.machine.TileMachine tm && tm.bigExpanded() ? m : null;
     }
 }

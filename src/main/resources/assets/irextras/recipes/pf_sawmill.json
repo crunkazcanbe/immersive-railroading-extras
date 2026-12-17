@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CMC",
+  "FSF",
+  "PHP"
+ ],
+ "key": {
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "S": {
+   "item": "minecraft:iron_axe"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "H": {
+   "item": "irextras:part",
+   "data": 4
+  }
+ },
+ "result": {
+  "item": "irextras:pf_sawmill"
+ }
+}

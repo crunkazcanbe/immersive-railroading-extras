@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/station_security"
+ "parent": "irextras:block/station_security",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [1.452, -3.629, 0], "scale": [0.435, 0.435, 0.435]}}
 }

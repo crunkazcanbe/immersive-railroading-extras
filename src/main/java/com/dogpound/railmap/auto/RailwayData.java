@@ -109,6 +109,10 @@ public final class RailwayData extends WorldSavedData {
         public int delivered, trips;
         /** Where the cargo now on board was loaded, for paying by distance. */
         public long loadedAt;
+        /** R4 timetable: booked service id (0 = none), tick its current run leaves the origin (0 = not in a run), index of
+         *  the booked call it is at / last left, seconds late at that call; fares taken aboard (cents) */
+        public int service, ttCall, lateS;
+        public long runDep, fares;
 
         AutoTrain(UUID loco) {
             this.loco = loco;
@@ -141,6 +145,8 @@ public final class RailwayData extends WorldSavedData {
     private final List<Call> calls = new ArrayList<>();
     private int nextCallId = 1;
     private int nextTicketSerial = 1000;
+    /** R4: the booked timetable (plan/Timetable) that driverless trains now run to */
+    public final com.dogpound.railmap.plan.Timetable timetable = new com.dogpound.railmap.plan.Timetable();
 
     public RailwayData() {
         super(NAME);
@@ -269,6 +275,7 @@ public final class RailwayData extends WorldSavedData {
             a.delivered = c.getInteger("dl");
             a.trips = c.getInteger("trips");
             a.loadedAt = c.getLong("ldAt");
+            a.service = c.getInteger("tt"); a.ttCall = c.getInteger("ttC"); a.lateS = c.getInteger("ttL"); a.runDep = c.getLong("ttR"); a.fares = c.getLong("fares");
             trains.put(a.loco, a);
         }
         calls.clear();
@@ -284,6 +291,7 @@ public final class RailwayData extends WorldSavedData {
         }
         nextCallId = Math.max(1, t.getInteger("nextCall"));
         nextTicketSerial = Math.max(1000, t.getInteger("nextSerial"));
+        timetable.readFrom(t.getCompoundTag("tt"));
     }
 
     @Override
@@ -320,6 +328,7 @@ public final class RailwayData extends WorldSavedData {
             c.setInteger("dl", a.delivered);
             c.setInteger("trips", a.trips);
             c.setLong("ldAt", a.loadedAt);
+            c.setInteger("tt", a.service); c.setInteger("ttC", a.ttCall); c.setInteger("ttL", a.lateS); c.setLong("ttR", a.runDep); c.setLong("fares", a.fares);
             ts.appendTag(c);
         }
         t.setTag("trains", ts);
@@ -338,6 +347,7 @@ public final class RailwayData extends WorldSavedData {
         t.setTag("calls", cs);
         t.setInteger("nextCall", nextCallId);
         t.setInteger("nextSerial", nextTicketSerial);
+        t.setTag("tt", timetable.writeTo(new NBTTagCompound()));
         return t;
     }
 

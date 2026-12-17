@@ -12,7 +12,10 @@ public class TileWire extends TileEntity {
     private int mask;
 
     public boolean bundled() { return world != null && world.getBlockState(pos).getBlock() instanceof BlockWire b && b.bundled; }
-    public int mask() { return bundled() ? 0xFFFF : mask; }
+    /** 12-12 Trunk Cable (12 V + mains + all 16 signal colours, data rides them) or its Breakout Box */
+    public boolean trunk() { return world != null && world.getBlockState(pos).getBlock() instanceof BlockTrunk; }
+    public boolean breakout() { return world != null && world.getBlockState(pos).getBlock() instanceof BlockTrunk b && b.breakout; }
+    public int mask() { return trunk() ? 0x1FFFF : bundled() ? 0xFFFF : mask; }
     public boolean has(int c) { return c >= 0 && c <= WireNet.POWER && (mask() >> c & 1) != 0; }
     public int count() { return Integer.bitCount(mask()); }
 
@@ -30,7 +33,16 @@ public class TileWire extends TileEntity {
     }
     public int rawMask() { return mask; }
 
-    void sync() {
+    /** a trunk brings its mains conductor's spec up to date when its chunk loads (no neighbour lookups here: the chunk's
+     *  tile map is being walked - touching a neighbour's tile crashed the server with a ConcurrentModificationException) */
+    @Override public void onLoad() {
+        if (world == null || world.isRemote || !trunk()) return;
+        com.dogpound.railmap.grid.GridData d = com.dogpound.railmap.grid.GridData.get(world);
+        com.dogpound.railmap.grid.GridData.Node n = d.node(pos);
+        if (n != null && !BlockTrunk.SPEC.equals(n.spec)) { n.spec = BlockTrunk.SPEC; d.touch(); }
+    }
+
+    public void sync() {
         markDirty();
         if (world != null) { IBlockState s = world.getBlockState(pos); world.notifyBlockUpdate(pos, s, s, 3); world.markBlockRangeForRenderUpdate(pos.add(-1, -1, -1), pos.add(1, 1, 1)); }
     }

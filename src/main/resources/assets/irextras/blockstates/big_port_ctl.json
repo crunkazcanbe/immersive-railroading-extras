@@ -1,0 +1,37 @@
+{
+ "forge_marker": 1,
+ "defaults": {
+  "model": "irextras:big_port_ctl"
+ },
+ "variants": {
+  "facing": {
+   "north": {},
+   "east": {
+    "y": 90
+   },
+   "south": {
+    "y": 180
+   },
+   "west": {
+    "y": 270
+   }
+  },
+  "live": {
+   "true": {
+    "textures": {
+     "lamp": "irextras:blocks/bigport/lamp_on_g"
+    }
+   },
+   "false": {}
+  },
+  "level": {
+   "lv12": {},
+   "ac120": {},
+   "ac240": {},
+   "ac480": {},
+   "mv4160": {},
+   "mv13800": {},
+   "dc750": {}
+  }
+ }
+}

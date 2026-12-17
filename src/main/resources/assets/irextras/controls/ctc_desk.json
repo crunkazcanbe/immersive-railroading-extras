@@ -1,0 +1,258 @@
+{
+ "title": "ctc_desk",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 11.45,
+   "title": "CTC",
+   "controls": [
+    {
+     "id": "d1",
+     "t": "digits",
+     "u": 8.0,
+     "v": 18.8,
+     "w": 6.6,
+     "h": 0.7,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d2",
+     "t": "digits",
+     "u": 8.0,
+     "v": 17.92,
+     "w": 6.6,
+     "h": 0.7,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d3",
+     "t": "digits",
+     "u": 8.0,
+     "v": 17.04,
+     "w": 6.6,
+     "h": 0.7,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d4",
+     "t": "digits",
+     "u": 8.0,
+     "v": 16.16,
+     "w": 6.6,
+     "h": 0.7,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d5",
+     "t": "digits",
+     "u": 8.0,
+     "v": 15.28,
+     "w": 6.6,
+     "h": 0.7,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d6",
+     "t": "digits",
+     "u": 8.0,
+     "v": 14.4,
+     "w": 6.6,
+     "h": 0.7,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  },
+  {
+   "side": "up",
+   "face": 5.95,
+   "title": "CTC DESK",
+   "controls": [
+    {
+     "id": "k_ars",
+     "t": "key",
+     "u": 18.0,
+     "v": 3.0,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "202020",
+     "label": "ARS",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "s_page",
+     "t": "selector",
+     "u": 14.8,
+     "v": 3.0,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "202020",
+     "label": "PAGE",
+     "pos": [
+      "ROUTES",
+      "ARS",
+      "FLANK",
+      "TRAINS",
+      "EVENTS"
+     ]
+    },
+    {
+     "id": "prev",
+     "t": "push",
+     "u": 11.8,
+     "v": 3.0,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "505860",
+     "label": "PREV"
+    },
+    {
+     "id": "next",
+     "t": "push",
+     "u": 10.2,
+     "v": 3.0,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "505860",
+     "label": "NEXT"
+    },
+    {
+     "id": "cancel",
+     "t": "push",
+     "u": 8.2,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "f0d020",
+     "label": "CANCEL"
+    },
+    {
+     "id": "allsig",
+     "t": "push",
+     "u": 6.0,
+     "v": 3.0,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "d02020",
+     "label": "ALL SIG ON"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 3.6,
+     "v": 3.0,
+     "w": 0.9,
+     "h": 0.9,
+     "col": "f0f0f0",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 1.8,
+     "v": 3.0,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "f0f0f0",
+     "label": "LAMP TEST"
+    },
+    {
+     "id": "ctr",
+     "t": "digits",
+     "u": -1.4,
+     "v": 3.0,
+     "w": 2.2,
+     "h": 0.9,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "l_pwr",
+     "t": "lamp",
+     "u": 17.5,
+     "v": 6.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "l_mains",
+     "t": "lamp",
+     "u": 14.9,
+     "v": 6.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "l_ars",
+     "t": "lamp",
+     "u": 12.3,
+     "v": 6.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "40dcff",
+     "label": "ARS"
+    },
+    {
+     "id": "l_set",
+     "t": "lamp",
+     "u": 9.7,
+     "v": 6.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "ROUTES"
+    },
+    {
+     "id": "l_train",
+     "t": "lamp",
+     "u": 7.1,
+     "v": 6.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ffd020",
+     "label": "TRAIN IN"
+    },
+    {
+     "id": "l_flank",
+     "t": "lamp",
+     "u": 4.5,
+     "v": 6.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ff8020",
+     "label": "FLANK"
+    },
+    {
+     "id": "l_conf",
+     "t": "lamp",
+     "u": 1.9,
+     "v": 6.6,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ff2020",
+     "label": "REFUSED",
+     "blink": true
+    }
+   ]
+  }
+ ]
+}

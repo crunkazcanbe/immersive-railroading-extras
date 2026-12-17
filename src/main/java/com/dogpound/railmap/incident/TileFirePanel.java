@@ -225,6 +225,19 @@ public class TileFirePanel extends TileFurniture {
     private boolean put(String id, boolean v) { return StationControls.put(ctl, id, v); }
     private boolean txt(String id, String t) { return StationControls.text(ctl, id, t); }
 
+    // ---- batch 8 F (qm8): a factory fire + gas panel reports a confirmed fire in one of its zones -----------------------
+    public int fireState() { return state; }
+    public String fireStateName() { return term.powered() ? STATE[state] : "FAULT"; }
+    /** raise FIRE from outside (its incident, isolation and auto-discharge follow as for its own detection) */
+    public String externalFire(String what) {
+        if (!term.powered()) return "no 12 V";
+        if (state >= 2 && state != 4) return "already in " + STATE[state];
+        why = what;
+        alarm(new Hazmat.Placard());
+        markDirty();
+        return STATE[state];
+    }
+
     @Override public String wiredName() { return "Fire alarm panel"; }
     @Override public String gearState() { return term.powered() ? STATE[state] + " · zone " + zone() + " m · agent " + agent + " %" + (placard.isEmpty() ? "" : " · " + placard) : "NO 12 V - FAULT, detection out of service"; }
     @Override public int wiredLamp() { return !term.powered() || state >= 2 ? 3 : 1; }

@@ -1,0 +1,283 @@
+{
+"textures": {
+"pipe": "irextras:blocks/pipe_iron",
+"flange": "irextras:blocks/pipe_flange",
+"bolt": "irextras:blocks/pipe_bolt",
+"steel": "irextras:blocks/steel",
+"particle": "irextras:blocks/pipe_iron"
+},
+"elements": [
+{
+"from": [
+6,
+16,
+6
+],
+"to": [
+10,
+17,
+10
+],
+"faces": {
+"north": {
+"uv": [
+6,
+0,
+10,
+0.6
+],
+"texture": "#steel"
+},
+"south": {
+"uv": [
+6,
+0,
+10,
+0.6
+],
+"texture": "#steel"
+},
+"east": {
+"uv": [
+6,
+0,
+10,
+0.6
+],
+"texture": "#steel"
+},
+"west": {
+"uv": [
+6,
+0,
+10,
+0.6
+],
+"texture": "#steel"
+},
+"up": {
+"uv": [
+6,
+6,
+10,
+10
+],
+"texture": "#steel"
+},
+"down": {
+"uv": [
+6,
+6,
+10,
+10
+],
+"texture": "#steel"
+}
+}
+},
+{
+"from": [
+8,
+11,
+8
+],
+"to": [
+9,
+16,
+9
+],
+"faces": {
+"north": {
+"uv": [
+7.6,
+0.6,
+8.4,
+4.6
+],
+"texture": "#bolt"
+},
+"south": {
+"uv": [
+7.6,
+0.6,
+8.4,
+4.6
+],
+"texture": "#bolt"
+},
+"east": {
+"uv": [
+7.6,
+0.6,
+8.4,
+4.6
+],
+"texture": "#bolt"
+},
+"west": {
+"uv": [
+7.6,
+0.6,
+8.4,
+4.6
+],
+"texture": "#bolt"
+},
+"up": {
+"uv": [
+7.6,
+7.6,
+8.4,
+8.4
+],
+"texture": "#bolt"
+},
+"down": {
+"uv": [
+7.6,
+7.6,
+8.4,
+8.4
+],
+"texture": "#bolt"
+}
+}
+},
+{
+"from": [
+4,
+12,
+6
+],
+"to": [
+12,
+13,
+10
+],
+"faces": {
+"north": {
+"uv": [
+4.6,
+4.5,
+11.4,
+5.2
+],
+"texture": "#bolt"
+},
+"south": {
+"uv": [
+4.6,
+4.5,
+11.4,
+5.2
+],
+"texture": "#bolt"
+},
+"east": {
+"uv": [
+6.8,
+4.5,
+9.2,
+5.2
+],
+"texture": "#bolt"
+},
+"west": {
+"uv": [
+6.8,
+4.5,
+9.2,
+5.2
+],
+"texture": "#bolt"
+},
+"up": {
+"uv": [
+4.6,
+6.8,
+11.4,
+9.2
+],
+"texture": "#bolt"
+},
+"down": {
+"uv": [
+4.6,
+6.8,
+11.4,
+9.2
+],
+"texture": "#bolt"
+}
+}
+},
+{
+"from": [
+6,
+12,
+4
+],
+"to": [
+10,
+13,
+12
+],
+"faces": {
+"north": {
+"uv": [
+6.8,
+4.5,
+9.2,
+5.2
+],
+"texture": "#bolt"
+},
+"south": {
+"uv": [
+6.8,
+4.5,
+9.2,
+5.2
+],
+"texture": "#bolt"
+},
+"east": {
+"uv": [
+4.6,
+4.5,
+11.4,
+5.2
+],
+"texture": "#bolt"
+},
+"west": {
+"uv": [
+4.6,
+4.5,
+11.4,
+5.2
+],
+"texture": "#bolt"
+},
+"up": {
+"uv": [
+6.8,
+4.6,
+9.2,
+11.4
+],
+"texture": "#bolt"
+},
+"down": {
+"uv": [
+6.8,
+4.6,
+9.2,
+11.4
+],
+"texture": "#bolt"
+}
+}
+}
+]
+}

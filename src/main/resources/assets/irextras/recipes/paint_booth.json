@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "FPF",
+  "MDM",
+  "PCP"
+ ],
+ "key": {
+  "F": {
+   "item": "irextras:part",
+   "data": 7
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "D": {
+   "item": "minecraft:dye",
+   "data": 1
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  }
+ },
+ "result": {
+  "item": "irextras:paint_booth"
+ }
+}

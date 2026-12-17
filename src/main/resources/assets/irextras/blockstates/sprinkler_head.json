@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "open=false": {
+   "model": "irextras:sprinkler_head"
+  },
+  "open=true": {
+   "model": "irextras:sprinkler_head_open"
+  }
+ }
+}

@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/loco_diag"
+ "parent": "irextras:block/loco_diag",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.227, -2.5, 0], "scale": [0.455, 0.455, 0.455]}}
 }

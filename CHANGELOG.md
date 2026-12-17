@@ -1,5 +1,67 @@
 # Changelog
 
+## 0.8.0-beta - 2026-12-16
+
+**Immersive Railroading Extras 0.8.0-beta (PREVIEW)** — the biggest update since 0.7.0-beta: 100+ new machines, a node-graph Logic Controller and Touch Screens, a rebuilt cable system, an in-game Engineer's Handbook, a much deeper signalling and power system, timetabled driverless trains, and support for Traincraft and Create trains. Back up your world first. Everything below was play-tested in single player unless it is listed under "Not yet verified in game".
+
+### Machines redesign & power
+- Every full-size machine (88 multiblocks, plus the former industry dioramas, now real machine lines) got a Minecraft-style rebuild: plain textures, a dedicated **Power Inlet** and **12 V Control Port**, part breakdowns (burnt winding, PCB, contactor, bearing, belt, heater) with multimeter diagnosis and hand repair (screwdriver / Signal Wrench plus the matching part), and breakdown, assembly and running effects.
+- Machines now run on mains alone with their own screens and buttons; the 12 V port is optional and adds external screens, remote control, redstone and the control bus (config `bigNeeds12V` restores the old "needs 12 V" rule).
+- New factory content, checked with in-game self-tests: ~90 machines in batches 7 to 10 (control-room and signalling test gear, process control, steel / glass / cement / paper / plastics plants, battery, wafer and textile lines, rolling-stock works, a furniture factory). 39 of these expand to full-size multiblocks with real casing, ports and a floor operator station (sneak + empty hand on the controller, or `/irextras big expand`).
+- Every single-block device with a 12 V terminal also takes real mains and faults when over-supplied; screens report NO SUPPLY / WRONG VOLTAGE / TRIPPED.
+- 60 power-grid models, the substation and the microgrid controller re-textured to match the big machines; single-block grid machines (intake, transformer, breaker, motor, ...) rebuilt as simple one-block models with a status lamp.
+- Cabinet doors: part swaps and burnt-out rebuilds need the door open.
+
+### Engineer's Handbook
+- Craftable in-game guide book (key G, or G while looking at an IR Extras block): 226 entries in 8 chapters, search, bookmarks, back / forward, recipe grids, and a **3D layer viewer** plus a **hologram projector** that guides you through building a multiblock layer by layer. A Jaw Crusher was built from the book alone and commissioned.
+
+### Control overhaul (Logic Controller, Touch Screens, panels)
+- **Logic Controller**: a PLC cabinet programmed with a drag-and-connect node editor (37 node types: channels, variables, machine telemetry, track, trains, signals, points, gates, compare, math, latch, counter, timers, script, event inputs; outputs drive any signal aspect, points, machine controls, routes, alarms, announcements, redstone). Live values, glowing wires, undo, copy / paste, code view, program files, fit-to-view, and "pick in world".
+- **Touch Screens** up to 4x3 blocks with your own text, value, dial, lamp, button and toggle widgets.
+- Six new panel parts (lever, selector, key switch, E-stop, knob, readout) with a settings screen binding each to a channel, variable or expression.
+- Ten more American signal aspects. Running vibration is configurable (`bigRunningVibration`).
+
+### Cables
+- Cables are now real 3D models: jacketed power cable by voltage and size, twin 12 V flex, 16-colour looms with clamps, glands, and a single universal port plate drawn only where a cable lands. Cables run into the device and never into its front panel.
+- **Trunk Cable** (12 V pair, three-phase mains and all 16 colours in one run) and **Trunk Breakout Box**; two-layer looms; mains and 12 V can be pulled through Wire Chase walls.
+- `/irextras grid audit` lists cable ends that go nowhere. Fire and repair when small gear gets too much voltage.
+
+### Factory systems
+- Plant SCADA Hub (overview, alarms, historian, faceplates, mimic tiles), Factory Digital Twin Wall (live 3D relief, click a machine for its faceplate), Condition Monitoring with auto-lube and work orders, Production Cell Controller, Optical Sorter (hoppers, belts, belt tunnels), Sprinkler Heads and Fire Doors with fire-and-gas shutdown of full-size machines. A fire was run end to end: sprinklers, door, cell E-stop, SCADA alarms.
+- Belt Tunnel, plus nicer pipes, gate valve and belts.
+
+### Signs & devices
+- Five American sign posts with about 80 MUTCD / GCOR faces (crossing, operating limits, speed and slow orders, lineside, station), a hand-thrown derail, a signal-call radio, a talking hot-box and dragging-equipment detector. Train protection obeys speed boards and red flags and stops short of an active derail.
+
+### Electrification & power system
+- Signalling: overlap locking, flank and opposing-route protection, ARS (automatic route setting by headcode), a CTC desk, and US pulse-code cab signals (180 / 120 / 75 / 0) with ATC overspeed penalty.
+- Electrification: pantograph that visibly rises and lowers, no traction under a dead or neutral section, Traction Substation Kit, regenerative power shown on the Energy Meter, SCADA Traction page (feeder breakers, isolators, MW and regen trends).
+- Power system: island frequency with governors, gas / hydro / coal power stations, HVDC links, 21 distance and 87L line differential protection, arc-flash calculation with arc-rated PPE, SCADA pages for frequency, generation, protection and black start (a full black start was run).
+
+### Operations (timetables, ATO, crews)
+- Timetabled driverless trains: booked departures with early holds, lateness feeding boards and regulation, chained runs, `/irextras tt`. Planner now routes across curves and long or unloaded pieces. Automatic work orders from faults and predictive wear, with visible maintenance crews. Real lightning with surge arresters; 81O over-frequency trips; saved protection log.
+
+### Compatibility (Traincraft / Create trains)
+- Traincraft and Create contraption trains are seen by IR Extras signals, crossings, track circuits, the station log and incidents (Traincraft wrecks raise an incident and a crew). Create **Motor-Generator** (stress units to 480 V and back) and Display Link support for every wired machine.
+
+### Fixes
+- Signals were read facing the wrong way; signal distance and false SPAD at a stand; driverless trains had no seats (nobody boarded); passenger changers looped; interlocking read switch pieces wrongly; derail catches cars by their head end; a server crash from a slab without NBT on a hot strip mill; Wire tile load crash; grid nets list crash; many z-fighting and lighting fixes on 510 models.
+
+### Not yet verified in game
+- Platform screen doors with foreign trains; coal power station as a generator; flame-failure and breakdown trips; arrivals-board delay text; clock ARS hold; cabinet-door part-swap path; Traincraft locomotive driving; bridge signals with no 12 V.
+
+**Requirements:** Minecraft 1.12.2, Forge 14.23.5.2860+ or Cleanroom, Immersive Railroading and UniversalModCore (built against an Immersive Railroading 1.11.0-based fork; a few features switch themselves off on stock IR). Optional: Land of Signals, Dynmap, OpenComputers, Project Red, Traincraft, Create.
+
+PREVIEW — expect bugs, please report them in Issues (attach `logs/latest.log`).
+
+**Credits:** Immersive Railroading and UniversalModCore belong to their authors. Made with AI (Claude Opus 5.5), directed by Josie.
+
+### Screenshots
+![handbook voltage ladder](https://raw.githubusercontent.com/crunkazcanbe/immersive-railroading-extras/main/docs/images/handbook_voltage_ladder.png)
+![logic controller editor](https://raw.githubusercontent.com/crunkazcanbe/immersive-railroading-extras/main/docs/images/logic_controller_editor.png)
+![scada black start page](https://raw.githubusercontent.com/crunkazcanbe/immersive-railroading-extras/main/docs/images/scada_black_start_page.png)
+![touch screen layout editor](https://raw.githubusercontent.com/crunkazcanbe/immersive-railroading-extras/main/docs/images/touch_screen_layout_editor.png)
+
 ## 0.7.0-beta - 2026-10-12
 
 **Beta / development version.** A very big update: everything since 0.6.0-beta. Most of the new machines were tested with in-game self-tests and on test rigs, but not yet in long survival play, and some models and textures are still being polished. **Back up your world first.** Bug reports, crash logs and screenshots are very welcome.

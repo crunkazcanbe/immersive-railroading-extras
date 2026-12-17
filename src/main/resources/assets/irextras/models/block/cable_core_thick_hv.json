@@ -1,7 +1,324 @@
 {
- "parent": "irextras:block/cable_core_thick",
- "textures": {
-  "jacket": "irextras:blocks/cable_hv",
-  "particle": "irextras:blocks/cable_hv"
- }
+"format_version": "1.21.11",
+"credit": "Made with Blockbench",
+"textures": {
+"0": "irextras:blocks/cable_hv",
+"1": "irextras:blocks/cable_fit_galv",
+"2": "irextras:blocks/cable_fit_porcelain",
+"particle": "irextras:blocks/cable_hv"
+},
+"elements": [
+{
+"name": "joint",
+"from": [
+5,
+2,
+5
+],
+"to": [
+11,
+7,
+11
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+5,
+3.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0,
+0,
+5,
+3.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0,
+0,
+5,
+3.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0,
+0,
+5,
+3.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0,
+0,
+5,
+5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0,
+0,
+5,
+5
+],
+"texture": "#0"
+}
+}
+},
+{
+"name": "joint top",
+"from": [
+6,
+1,
+6
+],
+"to": [
+10,
+7,
+10
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+3.5,
+5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0,
+0,
+3.5,
+5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0,
+0,
+3.5,
+5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0,
+0,
+3.5,
+5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0,
+0,
+3.5,
+3.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0,
+0,
+3.5,
+3.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"name": "floor pad",
+"from": [
+5,
+-1,
+5
+],
+"to": [
+11,
+0,
+11
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+5.6,
+0.6
+],
+"texture": "#1"
+},
+"east": {
+"uv": [
+0,
+0,
+5.6,
+0.6
+],
+"texture": "#1"
+},
+"south": {
+"uv": [
+0,
+0,
+5.6,
+0.6
+],
+"texture": "#1"
+},
+"west": {
+"uv": [
+0,
+0,
+5.6,
+0.6
+],
+"texture": "#1"
+},
+"up": {
+"uv": [
+0,
+0,
+5.6,
+5.6
+],
+"texture": "#1"
+},
+"down": {
+"uv": [
+0,
+0,
+5.6,
+5.6
+],
+"texture": "#1"
+}
+}
+},
+{
+"name": "pad post",
+"from": [
+7,
+0,
+7
+],
+"to": [
+9,
+2,
+9
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+1.2,
+1.2
+],
+"texture": "#2"
+},
+"east": {
+"uv": [
+0,
+0,
+1.2,
+1.2
+],
+"texture": "#2"
+},
+"south": {
+"uv": [
+0,
+0,
+1.2,
+1.2
+],
+"texture": "#2"
+},
+"west": {
+"uv": [
+0,
+0,
+1.2,
+1.2
+],
+"texture": "#2"
+},
+"up": {
+"uv": [
+0,
+0,
+1.2,
+1.2
+],
+"texture": "#2"
+},
+"down": {
+"uv": [
+0,
+0,
+1.2,
+1.2
+],
+"texture": "#2"
+}
+}
+}
+]
 }

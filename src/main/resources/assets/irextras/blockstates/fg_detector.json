@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:fg_detector"
+  },
+  "facing=east": {
+   "model": "irextras:fg_detector",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:fg_detector",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:fg_detector",
+   "y": 270
+  }
+ }
+}

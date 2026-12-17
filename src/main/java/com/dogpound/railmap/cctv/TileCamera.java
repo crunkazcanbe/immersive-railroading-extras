@@ -119,6 +119,7 @@ public class TileCamera extends CctvTile {
         if (!term.powered()) { status = CctvData.OFF; what = term.what; }
         else if (!supply) { status = CctvData.NO_SUPPLY; what = "no PoE and " + mains.what; }
         else if (CctvConfig.requireNetwork && net() == 0) { status = CctvData.NO_NET; what = "no NVR on its wire run - land a wire colour and run it to an NVR"; }
+        else if (com.dogpound.railmap.net7.Net7.cut(world, pos) != null) { status = CctvData.NO_NET; what = "network: " + com.dogpound.railmap.net7.Net7.cut(world, pos); }   // batch 7 G
         else { status = tamper ? CctvData.TAMPER : CctvData.ONLINE; what = poe ? "PoE 48 V" : mains.what; }
         // IR: the cut filter drops out in the dark (thermal never needs it)
         boolean dark = Math.max(world.getLightFor(EnumSkyBlock.SKY, pos) - world.getSkylightSubtracted(), world.getLightFor(EnumSkyBlock.BLOCK, pos)) < 7;

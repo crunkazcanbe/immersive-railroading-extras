@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:points_detection_panel"
+  },
+  "facing=east": {
+   "model": "irextras:points_detection_panel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:points_detection_panel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:points_detection_panel",
+   "y": 270
+  }
+ }
+}

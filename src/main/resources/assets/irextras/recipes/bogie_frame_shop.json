@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "RCR",
+  "FBF",
+  "PUP"
+ ],
+ "key": {
+  "R": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "B": {
+   "item": "minecraft:furnace"
+  },
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "U": {
+   "item": "minecraft:iron_bars"
+  }
+ },
+ "result": {
+  "item": "irextras:bogie_frame_shop"
+ }
+}

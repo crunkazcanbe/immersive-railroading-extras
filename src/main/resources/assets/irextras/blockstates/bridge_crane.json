@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:bridge_crane"
+  },
+  "facing=east": {
+   "model": "irextras:bridge_crane",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:bridge_crane",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:bridge_crane",
+   "y": 270
+  }
+ }
+}

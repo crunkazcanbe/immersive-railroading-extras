@@ -48,6 +48,26 @@ public class BlockCasing extends Block {
         super.breakBlock(w, p, s);
     }
 
+    /** a part a full-size expand put there for free gives nothing back when broken (no dupes) */
+    @Override
+    public void getDrops(net.minecraft.util.NonNullList<net.minecraft.item.ItemStack> drops, net.minecraft.world.IBlockAccess w, BlockPos p, IBlockState s, int fortune) {
+        if (BlockCasing.freebie(w, p)) return;
+        super.getDrops(drops, w, p, s, fortune);
+    }
+
+    @Override
+    public void onBlockAdded(World w, BlockPos p, IBlockState s) {
+        if (!w.isRemote) com.dogpound.railmap.factory.machine.IndustryData.get(w).setPlaced(p, false);   // a stale mark never eats a bought part
+        super.onBlockAdded(w, p, s);
+    }
+
+    /** true (and the mark is used up) if a full-size expand put this part here */
+    public static boolean freebie(net.minecraft.world.IBlockAccess w, BlockPos p) {
+        if (!(w instanceof World ww) || ww.isRemote || !IndustryData.get(ww).placed(p)) return false;
+        IndustryData.get(ww).setPlaced(p, false);
+        return true;
+    }
+
     public static void unformOwner(World w, BlockPos p) {
         if (w.isRemote) return;
         BlockPos o = IndustryData.get(w).owner(p);

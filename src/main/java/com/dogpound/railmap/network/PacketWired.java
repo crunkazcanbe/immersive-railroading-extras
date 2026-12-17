@@ -31,6 +31,8 @@ public class PacketWired implements IMessage {
 
     public static PacketWired request(BlockPos board) { PacketWired p = new PacketWired(); p.op = 0; p.board = board; return p; }
     public static PacketWired press(BlockPos board, BlockPos target, String id) { PacketWired p = request(board); p.op = 1; p.target = target; p.id = id; return p; }
+    /** a touch button on the operator screen of the full-size machine at `machine` */
+    public static PacketWired screen(BlockPos machine, String id) { PacketWired p = request(machine); p.op = 3; p.id = id; return p; }
     static PacketWired list(BlockPos board, NBTTagCompound tag) { PacketWired p = request(board); p.op = 2; p.tag = tag; return p; }
 
     @Override
@@ -62,6 +64,14 @@ public class PacketWired implements IMessage {
             EntityPlayerMP pl = ctx.getServerHandler().player;
             pl.getServerWorld().addScheduledTask(() -> {
                 if (pl.getDistanceSq(msg.board) > 16 * 16 || !pl.world.isBlockLoaded(msg.board)) return;
+                if (msg.op == 3) {                                                // a button on a full-size machine's operator screen
+                    if (pl.world.getTileEntity(msg.board) instanceof com.dogpound.railmap.wire.IWiredMachine wm) {
+                        String r = wm.wiredPress(msg.id, pl.getName());
+                        com.dogpound.railmap.api.Audit.log(pl.world, com.dogpound.railmap.api.Audit.Src.CONSOLE, pl.getName(), msg.board, wm.wiredName(), "screen " + msg.id, "", "", r);
+                        if (r != null) pl.sendStatusMessage(new TextComponentString(r), true);
+                    }
+                    return;
+                }
                 if (!(pl.world.getTileEntity(msg.board) instanceof TileDispatcherBoard b)) return;
                 if (msg.op == 1 && com.dogpound.railmap.admin.Access.denyRemote(pl, msg.target)) return;   // #111 / #115
                 if (msg.op == 1) {

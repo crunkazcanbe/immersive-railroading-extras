@@ -32,7 +32,9 @@ import java.util.List;
  * In every mode the box also emits the report value on its comparator output, so you can read
  * the railroad without giving up the control modes.
  */
-public class TileRelayCase extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileRelayCase extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- 12 V terminal: no power = every relay drops out and its signals hold at STOP (fail-safe, like real relay interlocking)
     private final com.dogpound.railmap.wire.Terminal term = new com.dogpound.railmap.wire.Terminal();
     /** the signal-box lever over the control wire: holds the linked signals like a redstone HOLD */

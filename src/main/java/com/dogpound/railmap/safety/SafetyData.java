@@ -28,6 +28,15 @@ public final class SafetyData extends WorldSavedData {
     /** batch-3 #16: per-signal line speed for the sighting requirement (signal pos -> km/h) */
     public final Map<Long, Integer> sightKmhAt = new HashMap<>();
     public long lastSelfTest;
+    /** R1 automatic route setting: entrance signal, exit signal, headcode pattern ("*", "1A*", "@Station" = next stop) */
+    public static final class ArsRule {
+        public long from, to;
+        public String pattern = "*";
+        public transient String last = "";
+    }
+    public final List<ArsRule> ars = new ArrayList<>();
+    /** R1: ARS switched on (the CTC desk's ARS key) */
+    public boolean arsOn = true;
 
     // ---- #25 train tracking -----------------------------------------------------------------------------------------
     public static final class TrainRec {
@@ -312,6 +321,10 @@ public final class SafetyData extends WorldSavedData {
         }
         nextIncident = Math.max(1, t.getInteger("ni"));
         sightKmhAt.clear();
+        ars.clear();
+        NBTTagList al = t.getTagList("ars", 10);
+        for (int i = 0; i < al.tagCount(); i++) { NBTTagCompound a = al.getCompoundTagAt(i); ArsRule r = new ArsRule(); r.from = a.getLong("f"); r.to = a.getLong("t"); r.pattern = a.getString("p"); ars.add(r); }
+        arsOn = !t.hasKey("arsOn") || t.getBoolean("arsOn");
         if (t.hasKey("skAt")) { NBTTagCompound k = t.getCompoundTag("skAt"); for (String s : k.getKeySet()) try { sightKmhAt.put(Long.parseLong(s), k.getInteger(s)); } catch (NumberFormatException ignored) { } }
     }
 
@@ -327,6 +340,10 @@ public final class SafetyData extends WorldSavedData {
         for (Comm c : comms) cl.appendTag(c.write());
         t.setTag("comms", cl);
         t.setInteger("nc", nextComm);
+        NBTTagList al = new NBTTagList();
+        for (ArsRule r : ars) { NBTTagCompound a = new NBTTagCompound(); a.setLong("f", r.from); a.setLong("t", r.to); a.setString("p", r.pattern); al.appendTag(a); }
+        t.setTag("ars", al);
+        t.setBoolean("arsOn", arsOn);
         NBTTagList gl = new NBTTagList();
         for (Gear g : gear.values()) gl.appendTag(g.write());
         t.setTag("gear", gl);

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:touch_screen"
+  },
+  "facing=east": {
+   "model": "irextras:touch_screen",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:touch_screen",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:touch_screen",
+   "y": 270
+  }
+ }
+}

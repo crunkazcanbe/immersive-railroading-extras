@@ -124,9 +124,11 @@ public final class ConsistPlacer {
             mv.newlyPlaced = true;
         }
         if (stock instanceof EntityBuildableRollingStock) ((EntityBuildableRollingStock) stock).setComponents(def.getItemComponents());
-        w.spawnEntity(stock);
-        Vec3d length = VecUtil.fromWrongYaw(def.getCouplerPosition(flipped ? CouplerType.BACK : CouplerType.FRONT, stock.gauge) + gap, originalRot);
+        // where the next car goes: worked out BEFORE the spawn (as place() does) - read back after spawnEntity the
+        // position was gone, so the next car found no track and /irextras train | stock stopped at "Placed 1 of n"
+        Vec3d length = VecUtil.fromWrongYaw(def.getCouplerPosition(flipped ? CouplerType.BACK : CouplerType.FRONT, gauge) + gap, originalRot);
         Vec3d next = stock.getPosition().add(length);
+        w.spawnEntity(stock);
         return new Vec3d(next.x, Math.floor(next.y) + 0.1, next.z);
     }
 

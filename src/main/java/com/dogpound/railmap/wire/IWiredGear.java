@@ -24,6 +24,7 @@ public interface IWiredGear extends IWiredMachine {
     /** the two wiring lines every gear's settings screen shows */
     static void settings(java.util.List<com.dogpound.railmap.settings.Setting> l, String cat, IWiredGear g) {
         l.add(com.dogpound.railmap.settings.Setting.info(cat, "12 V supply", g.term().status()));
+        if (g.term().mainsSt != 0 || g.term().tripped) l.add(com.dogpound.railmap.settings.Setting.info(cat, "Mains supply", g.term().mainsStatus()));
         l.add(com.dogpound.railmap.settings.Setting.info(cat, "Control wire", g.ctlWire() < 0 ? "none landed (right-click with Instrument Wire)" : WireNet.name(g.ctlWire()) + " - on the console's WIRED page"));
     }
 
@@ -37,7 +38,7 @@ public interface IWiredGear extends IWiredMachine {
     @Override
     default void wiredRead(Reading r, BlockInstrument.Inst k) {
         Terminal t = term();
-        if (!t.powered()) { r.unpowered(t.burnt ? 2 : 0, t.what); r.line1 = wiredName(); return; }
+        if (!t.powered()) { String f = t.fault(); r.unpowered(t.burnt || t.tripped ? 2 : 0, f != null ? f + ": " + t.mainsWhat : t.what); r.line1 = wiredName(); return; }
         r.value = 1; r.full = 1; r.unit = ""; r.lamp = 1;
         r.status = gearState(); r.line1 = wiredName(); r.line2 = gearState(); r.line3 = "12 V ok";
     }
@@ -49,6 +50,7 @@ public interface IWiredGear extends IWiredMachine {
         m.put("powered", term().powered());
         m.put("burnt", term().burnt);
         m.put("supply", term().what);
+        if (term().mainsSt != 0 || term().tripped) { m.put("mains", term().tripped ? "TRIPPED - " + term().mainsWhat : term().mainsWhat); m.put("mainsOk", term().mainsSt == 1 && !term().tripped); }
         m.put("state", gearState());
         gearInfo(m);
         return m;

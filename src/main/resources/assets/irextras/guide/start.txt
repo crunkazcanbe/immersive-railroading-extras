@@ -1,0 +1,283 @@
+@chapter start | Getting Started | irextras:guide_book | 10
+Welcome to the IR Extras Engineer's Handbook. This chapter tells you what the mod is, how to read this book, which parts and tools you will carry every day, and the settings and commands worth knowing.
+
+If you are brand new, read the entries in order. If you only want to know what to build next, jump to [[progression_overview|Progression Order]].
+
+@entry start_welcome | Welcome to IR Extras | irextras:guide_book
+IR Extras is an add-on for **Immersive Railroading**. It started as signalling and railway gear, and grew into a whole industry around the railway.
+
+You get three big things:
+
+**A real electrical grid.** Power comes in through a Grid Intake (Forge Energy from any mod) or your own generators. It runs through cables, transformers and circuit breakers at real voltages: `12 V DC`, `120 V`, `240 V`, `480 V 3φ`, `4.16 kV`, `13.8 kV` and more. Feed a machine the wrong voltage and it burns.
+
+**88 full-size machines.** Steelworks, rail mills, wheelset shops, carbody halls, furniture lines, chip fabs. Each one is a real multiblock, many blocks wide, with a console you work by hand: buttons, keys, switches and screens.
+
+**Factory plants.** Jaw crushers, smelters, blast furnaces, rolling mills and more, that you build yourself from Machine Casings and hatches, then commission with a screwdriver.
+
+Everything feeds the railway. Mills roll the rails, plants treat the sleepers, the works build bogies and bodies, and your trains carry the coal, ore and goods between them.
+
+@page
+**How to use this book**
+
+The left side lists the chapters. Click one to open it, then click an entry.
+
+**Search.** Type in the search box at the top. It looks through every entry title and its text, so you can search for a word like `E31` or `jaw crusher`.
+
+**Bookmarks.** Bookmark any page you keep coming back to. Your bookmarks sit together so you can jump straight back.
+
+**Back and forward.** The arrow buttons work like a web browser. Follow a link, then press back to return to where you were.
+
+**Links.** Blue underlined words are links to other entries. Click them. For example: [[start_parts|the Industrial Parts]].
+
+@page
+**The guide key**
+
+Press `G` to open this book at any time, even without the book in your hand. You can change the key in the Minecraft Controls menu.
+
+Hover over any IR Extras item in your inventory, in JEI, or in a chest, and press `G`. The book opens straight on that item's page. This is the fastest way to find out what something is for.
+
+**The multiblock viewer**
+
+Machine pages show a 3D picture of the whole machine. Drag to turn it. Use the layer buttons to show one layer at a time, from the ground up. This is how you see what is inside a big plant, and where the casings, hatches and ports go.
+
+**The hologram projector**
+
+When you are ready to build, the projector shows a ghost of the machine in the world, layer by layer, at the spot you choose. Fill in the blocks where the ghost shows them.
+
+@tip Press G while hovering an item. It is quicker than searching.
+
+@entry start_first_steps | Your First Steps | irextras:part@0
+Here is a good path for your first few hours.
+
+**1. Make Reinforced Steel Plates.** Almost every part starts with these. Craft them from iron ingots, obsidian and an iron block (2 plates a craft). Later a [[m_factory_rolling_mill|Rolling Mill]] makes them much cheaper.
+
+@item irextras:part@0 irextras:part@1 irextras:part@10
+
+**2. Make the tools.** Craft a [[start_tools|screwdriver]] first. It is cheap and it does a lot. Then a Multimeter when you can.
+
+**3. Set up power.** Place a Grid Intake next to any mod's power cable or generator. Lay Feeder Cable from it. Add a Power Transformer to step the voltage down to `480 V`. Read [[pw_ladder]] and [[pw_wiring_tutorial]] before you plug anything in.
+
+@page
+**4. Build your first machine.** A good first pick is a [[m_factory_sawmill|Sawmill]] or a [[m_factory_jaw_crusher|Jaw Crusher]]. Big machines go down as one item and unfold to full size if there is room. Factory plants are built from casings. See [[machines_intro]] and [[factory_building]].
+
+**5. Plug it in.** A full-size machine has a **Power Inlet** and a **12 V Control Port** on the ground beside it. Run your `480 V` cable to the Power Inlet. That is all it needs to run. The Control Port is for extra screens, buttons and remote control. See [[pw_inlet_ports]].
+
+**6. Keep it healthy.** Machines wear and break. Keep a few spare parts and read [[faults_overview]].
+
+@warn Never connect a high-voltage cable (4.16 kV and up) straight to a 480 V machine. It burns out, and big ones catch fire.
+
+@entry start_parts | Industrial Parts | irextras:part@3
+Every IR Extras machine is built from **Industrial Parts** (`irextras:part`). There are 26 kinds. They are crafted from each other, so a machine is built up step by step. The number after the name is the part's metadata, which you will see in recipes and commands.
+
+@table Part | Meta | Used for
+@table Reinforced Plate | 0 | everything
+@table Machine Frame | 1 | machine bodies
+@table Control Circuit | 2 | panels, E10 repair
+@table Motor Core | 3 | anything that turns
+@table Hydraulic Cyl. | 4 | crushers, presses
+@table Gearbox | 5 | drives, hatches
+@table Heating Coil | 6 | furnaces, E55 repair
+@table Cooling Fan | 7 | transformers, cells
+@table Drive Belt | 8 | conveyors, E44 repair
+
+@page
+@table Part | Meta | Used for
+@table Ball Bearing | 9 | shafts, E42 repair
+@table Steel Shaft | 10 | motors, gearboxes
+@table Spring | 11 | breakers, meters
+@table Rubber Seal | 12 | belts, pumps
+@table Copper Winding | 13 | motors, E31 repair
+@table Transformer Core | 14 | transformers
+@table Insulator | 15 | high voltage
+@table Capacitor Cell | 16 | capacitor banks
+@table Rectifier Diode | 17 | AC to DC
+
+@page
+@table Part | Meta | Used for
+@table Relay Contactor | 18 | breakers, E21 repair
+@table Heat Sink | 19 | cooling
+@table Display Screen | 20 | consoles
+@table Meter Movement | 21 | gauges, meters
+@table Battery Cell | 22 | UPS, storage
+@table Solar Cell | 23 | solar arrays
+@table Turbine Blade | 24 | turbines
+@table Antenna | 25 | radios
+
+@page
+**The basic parts**
+
+@item irextras:part@0 irextras:part@1 irextras:part@10 irextras:part@9 irextras:part@11 irextras:part@12
+
+**Reinforced Steel Plate** (meta 0): 4 iron ingots, 4 obsidian and 1 iron block make 2. The [[m_factory_rolling_mill|Rolling Mill]] makes 1 plate from 1 steel ingot. The [[m_factory_welding_cell|Robotic Welding Cell]] makes 1 from 3 steel ingots. The [[m_hot_strip_mill|Hot Strip Mill]] shears steel strip into plates.
+
+**Machine Frame** (1): 4 plates and 4 iron bars. The Welding Cell makes one from 4 steel ingots.
+
+**Steel Shaft** (10): 2 iron ingots and 1 iron block make 2. The Welding Cell makes one from 2 steel ingots.
+
+**Ball Bearing** (9): iron nuggets and iron ingots, 4 a craft. **Spring** (11): 3 iron ingots make 4. **Rubber Seal** (12): slimeballs and leather, 4 a craft.
+
+@page
+**Electrical parts**
+
+@item irextras:part@13 irextras:part@14 irextras:part@15 irextras:part@2 irextras:part@18 irextras:part@17
+
+**Copper Winding** (13): gold ingots, redstone and an iron ingot make 2. The [[m_factory_wire_drawer|Wire Drawing Machine]] is far cheaper: 1 copper ingot gives 4 windings (3 on the fine die), 1 gold ingot gives 2.
+
+**Transformer Core** (14): 4 plates and 4 iron ingots. The [[m_factory_assembly_line|Assembly Line]] makes one from 4 steel ingots.
+
+**Insulator** (15): bricks and quartz make 2. The Assembly Line makes 4 from 4 clay balls and a quartz.
+
+**Control Circuit** (2): redstone blocks, quartz, gold ingots and a comparator. Every control panel needs one.
+
+**Relay Contactor** (18): gold, a Copper Winding, 2 plates and a Spring. **Rectifier Diode** (17): quartz, redstone, gold and a repeater make 2.
+
+@page
+**Moving parts**
+
+@item irextras:part@3 irextras:part@5 irextras:part@4 irextras:part@8 irextras:part@7 irextras:part@6
+
+**Motor Core** (3): 4 plates, 3 Copper Windings, a Steel Shaft and a Ball Bearing.
+
+**Gearbox** (5): 4 plates, 2 shafts, 2 bearings and a diamond.
+
+**Hydraulic Cylinder** (4): 6 plates, an iron ingot, a sticky piston and a Rubber Seal.
+
+**Drive Belt** (8): 8 leather and a Rubber Seal make 2.
+
+**Cooling Fan** (7): 4 iron ingots and a Motor Core.
+
+**Heating Coil** (6): 4 gold blocks, 2 blaze rods, 2 Insulators and a redstone block. Expensive. Keep one spare for each furnace you own.
+
+@page
+**Everything else**
+
+@item irextras:part@20 irextras:part@21 irextras:part@22 irextras:part@16 irextras:part@19 irextras:part@25
+
+**Display Screen** (20): glass panes, glowstone dust and a Control Circuit make 2. **Meter Movement** (21): a clock, gold nuggets, a Copper Winding and a Spring make 2. **Battery Cell** (22): 6 plates, 2 redstone blocks and a lapis block. **Capacitor Cell** (16): iron, Insulators, gold and a lapis block. **Heat Sink** (19): iron ingots, iron bars and plates. **Solar Cell** (23): glass, lapis, a daylight sensor and plates make 2. **Turbine Blade** (24): 2 plates and an iron ingot. **Antenna** (25): an ender pearl and iron.
+
+@tip Six parts are also repair parts: Control Circuit, Relay Contactor, Copper Winding, Ball Bearing, Drive Belt and Heating Coil. Keep a few of each in a chest near your plant. See [[repair_howto]].
+
+@entry start_tools | Tools of the Trade | irextras:screwdriver
+You need three hand tools above all others.
+
+@item irextras:screwdriver irextras:multimeter irextras:signal_wrench
+
+**Electrician's Screwdriver** (`irextras:screwdriver`). Crafted from a Steel Shaft, an iron ingot and yellow dye. It is the tool you use most:
+- Right-click a grid machine (intake, transformer, breaker, UPS) to open its **settings**.
+- Right-click a factory controller to **commission** the plant once its casing is built. Sneak + right-click to decommission it.
+- Right-click burnt-out gear to **repair** it, and a tripped machine to **reset its supply breaker**.
+- Takes out a burnt **electrical** part (circuit board, contactor, heater) from a broken machine.
+- Sneak + right-click a transformer to move its tap link. Only do this when it is switched off and earthed. Live high voltage zaps you.
+
+@page
+**Multimeter / Clamp Meter** (`irextras:multimeter`). Crafted from a Display Screen, 2 Meter Movements, a Control Circuit, 2 plates and a Battery Cell.
+- Right-click a grid machine or cable: volts, amps, kW, power factor, frequency, temperature and insulation.
+- Right-click 12 V railway gear: terminal volts and currents.
+- Sneak + right-click: the equipment's maintenance history.
+- Right-click any full-size machine: the **diagnosis**. Healthy shows its wear in percent. Broken shows the fault code, the failed part and what to do. See [[tools_multimeter]].
+
+**Signal Wrench** (`irextras:signal_wrench`). Crafted from 4 iron ingots and redstone. It links signals to relay cases and resizes signs. On a broken machine it takes out a burnt **mechanical** part: motor winding, main bearing or drive belt.
+
+@page
+**Wire**
+
+@item irextras:instrument_wire@16 irextras:instrument_wire@0
+
+**12 V DC Power Wire** (`irextras:instrument_wire@16`): the red and black pair that carries 12 V control power. Iron, red dye, black dye and a slimeball make 16. Lay it on the floor from a 12 V supply (like a 12 V Battery Charger / UPS) to the gear.
+
+**Instrument Wire** in 16 colours (`irextras:instrument_wire@0` to `@15`): signal wires. Right-click a machine with a colour to land that wire on its terminal. Consoles, gauges and Control Buttons on the same colour can then see and work it.
+
+**Control Button** (`irextras:grid_inst_button`). A button you wire to a machine. Press it with an **empty hand**. Right-clicking it while holding anything (even a screwdriver) changes which control it works instead.
+
+@page
+**Other useful tools**
+
+@item irextras:lockout_padlock irextras:work_permit irextras:vibration_analyzer irextras:ndt_tool irextras:protection_laptop irextras:surveyor
+
+- **Lockout Padlock + Danger Tag** and **Permit to Work**: for working safely on high-voltage gear (1 kV and up). See [[sys_overview]].
+- **Bearing Vibration Analyzer**: listens to bearings before they fail.
+- **Inspection Instrument**: tests rails, welds and parts for hidden flaws.
+- **Protection Engineer's Laptop**: sets up protection relays.
+- **Surveyor's Total Station**: for laying out track.
+
+@entry start_config | Settings for Players and Admins | irextras:screwdriver
+IR Extras has a large config file: `config/irextras.cfg`. You can also change it in game through Mods, IR Extras, Config. These are the switches that change how the machines and the grid behave.
+
+**Machines and breakdowns**
+
+`bigNeeds12V` (default `false`). With false, a full-size machine runs on its mains alone. Its own control transformer makes its 12 V, so its desk and buttons light up. The 12 V Control Port is only for extra screens, Control Buttons, remote and redstone control. With true, a machine with a Control Port is **dead** until 12 V DC reaches that port.
+
+`bigMachineFx` (default `true`, your own game). Breakdown effects: sparks, electric arcs, smoke plume, red-hot parts, scorch marks, the surge flash, and a light vibration when running.
+
+`bigAssemblyFx` (default `true`, your own game). A new machine rises out of the ground behind a welding line, with sparks and steam, then powers on. False: it just appears.
+
+@page
+**Fire and explosions**
+
+`faultFires` (default `true`). Heavy `480 V` plant fed a badly wrong voltage, or a dead short, catches fire and sets the blocks around it alight.
+
+`faultExplosions` (default `true`). The biggest plant (medium voltage machines, hydrogen and fuel stores) explodes on a badly wrong voltage or a dead short.
+
+`faultExplosionPower` (default `3.0`, TNT is 4). How strong those explosions are.
+
+`faultExplosionTerrain` (default `false`). False means explosions hurt people near them but do not break blocks.
+
+@warn On a server with faultFires on, a mistake with a cable can burn down a wooden building. Build plants in stone or brick.
+
+@page
+**Power and wiring**
+
+`gearNeedsPower` (default `true`). Signals, crossings and lineside gear need 12 V DC. With none they fail safe: signals dark, crossings down.
+
+`gearNeedsMains` (default `true`). Gear also needs its proper mains supply from a grid cable touching it. Without it the screen says `NO SUPPLY`, `WRONG VOLTAGE` or `TRIPPED`.
+
+`permitToWork` (default `true`). Repairs on grid gear at 1 kV and up need an issued permit. Working on it live zaps you.
+
+`industryLoadShedding` and `industryPowerQuality` (both `true`). Factories drop off first when the grid sags, and sensitive plant (welding robots, electrolysis cells) trips on poor power.
+
+`powerNeedsEnergy` (default `true`). Substations need real FE to power the overhead wire.
+
+@entry start_commands | Useful Commands | irextras:multimeter
+Most commands start with `/irextras`. Many are for testing. These are the ones players use.
+
+**Full-size machines**
+
+`/irextras big` lists every full-size machine loaded near you, with its position, facing and size.
+
+`/irextras big expand x y z` grows a compact machine (from an old world) to full size. Sneak + right-click with an empty hand does the same.
+
+`/irextras big check x y z` checks that every hidden part block of the machine is in place.
+
+`/irextras big collapse x y z` takes a full-size factory plant back to its bare controller.
+
+**Wiring and gear**
+
+`/irextras wired x y z` shows the 12 V terminal, mains state and control wire of one piece of gear. On a console it lists every machine on its bus.
+
+`/irextras grid` gives a power grid overview.
+
+@page
+**Industry and trains**
+
+`/irextras industry` lists every industry the railway serves, what it has ready and what it is short of. `/irextras industry supply x y z` shows what supply a factory would see at that spot.
+
+`/irextras contracts` lists freight contracts.
+
+`/irextras status` reports trains, signals and crossings around you.
+
+`/irextras wear [radius]` shows the condition of rolling stock near you.
+
+**Per-machine reports.** Many machine families have a list command, for example `/irextras bof list`, `/irextras railmill list`, `/irextras wheelset list`, `/irextras sawmill list`.
+
+@page
+**Operator commands** (need op)
+
+`/irfactory form x y z`, `/irfactory unform x y z`, `/irfactory status x y z` and `/irfactory press x y z <control>` work a factory plant from chat or a command block. `/irfactory selftest` checks old Pride Industry blocks still load. The old name `/prideindustry` still works.
+
+`/irextras grid fill` fills every intake and battery.
+
+`/irextras alarm clear` acknowledges and resets all alarms.
+
+`/irextras wear repair` repairs rolling stock near you.
+
+@tip Command blocks can press machine controls with /irextras grid press. Good for timed or redstone-free automation.

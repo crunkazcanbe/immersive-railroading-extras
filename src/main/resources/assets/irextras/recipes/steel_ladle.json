@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "P P",
+  "PBP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "irextras:part",
+   "data": 0
+  },
+  "B": {
+   "item": "minecraft:brick_block"
+  }
+ },
+ "result": {
+  "item": "irextras:steel_ladle"
+ }
+}

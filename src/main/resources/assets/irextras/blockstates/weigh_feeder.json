@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:weigh_feeder"
+  },
+  "facing=east": {
+   "model": "irextras:weigh_feeder",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:weigh_feeder",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:weigh_feeder",
+   "y": 270
+  }
+ }
+}

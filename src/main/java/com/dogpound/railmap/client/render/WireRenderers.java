@@ -47,126 +47,205 @@ public final class WireRenderers {
     public static class Wire extends TileEntitySpecialRenderer<TileWire> {
         private static final EnumFacing[] H = {EnumFacing.NORTH, EnumFacing.SOUTH, EnumFacing.WEST, EnumFacing.EAST};
 
+        // 12-10 cable overhaul (requested feature): round jacketed
+        // strands, nylon clips / galvanised saddle clamps screwed to the floor, a printed tracer band on the bundle, a
+        // splice box where a bundle branches, and a gland at every end that lands on a port, terminal, tap or chase hole.
+        static final int JACKET = 0x34373C, JACKET_HI = 0x43474D, GALV = 0xA9B0B6, GALV_DK = 0x7D858C, NYLON = 0x2A2B2E, BRASS = 0xC9A043;
+
         @Override
         public void render(TileWire te, double x, double y, double z, float pt, int ds, float a) {
             World w = te.getWorld();
             if (w == null || x * x + y * y + z * z > 64 * 64) return;
-            boolean[] j = new boolean[4];
+            if (te.breakout()) return;                                                   // the Breakout Box is its model; runs land on its plates
+            boolean[] j = new boolean[4], port = new boolean[4];
             boolean any = false;
-            for (int i = 0; i < 4; i++) { j[i] = WireNet.joins(w, te.getPos(), H[i], te); any |= j[i]; }
+            int n = 0;
+            for (int i = 0; i < 4; i++) {
+                j[i] = WireNet.joins(w, te.getPos(), H[i], te); any |= j[i];
+                if (j[i]) { n++; port[i] = !(w.getTileEntity(te.getPos().offset(H[i])) instanceof TileWire o) || o.breakout(); }
+            }
+            boolean straight = n == 2 && (j[0] && j[1] || j[2] && j[3]) || n == 1;
+            // 12-11 her review ("the wire ends before touching the machine ... a piece keeps going past it"): a run that
+            // lands on a device goes on into that block up to the device's real body (read from its model) and ends in a
+            // gland on a port flange there; clips, clamps and tracer bands sit only on arms that really exist.
+            double[] ext = new double[4];
+            for (int i = 0; i < 4; i++) if (j[i] && port[i]) ext[i] = reach(w, te.getPos(), H[i], te.trunk() ? 2.4 : te.bundled() ? 1.6 : 1.2, te.trunk() ? 4.6 : te.bundled() ? 3.2 : 0.8);
+            EnumFacing run = null;                                                       // the arm a clip / clamp goes on
+            if (n == 1) { for (int i = 0; i < 4; i++) if (j[i]) run = H[i]; }
+            else if (straight) run = j[0] || j[1] ? EnumFacing.SOUTH : EnumFacing.EAST;
             GlStateManager.pushMatrix();
             GlStateManager.translate(x, y, z);
             GlStateManager.scale(1 / 16.0, 1 / 16.0, 1 / 16.0);
             GlStateManager.disableCull();
             light(w, te.getPos());
             Prims.begin();
-            if (te.bundled()) {
-                strand(j, any, 0, 1.6, 2.6, 0x2E2E33);                                  // the sheath
-                for (int k = 0; k < 6; k++)                                             // colour bands showing what's inside
-                    Prims.box(6.3 + k * 0.6, 2.6, 7.2, 6.8 + k * 0.6, 2.75, 8.8, WireNet.RGB[new int[]{14, 1, 4, 5, 11, 10}[k]]);
+            // 12-12 her review: every run lands square on ONE universal port plate, centred on the cable, on the face it
+            // reaches (never on a bare side, never into wood or a body); the plate's insert matches what plugs in.
+            for (int i = 0; i < 4; i++) if (j[i] && port[i]) endPort(w, te, H[i], ext[i]);
+            if (te.trunk()) {
+                // 12-12 trunk: one fat jacket - mains, the 12 V pair and the signal colours inside - printed with what it carries
+                round(j, any, ext, 0, 2.4, 0.3, 4.6, 0x2E3136, 0x3B3F45);
+                if (run != null && Math.floorMod(te.getPos().getX() + te.getPos().getZ(), 3) == 0) {
+                    saddle(run, 3.5, 2.4, 4.6);
+                    int[] tr = {0xD02020, 0xE8C020, WireNet.RGB[14], WireNet.RGB[4], WireNet.RGB[5], WireNet.RGB[11]};   // mains, 12 V, the colours
+                    for (int k = 0; k < tr.length; k++) arm(run, 0, -2.6 + k * 0.7, -2.0 + k * 0.7, 0.25, 4.7, 2.52, tr[k]);
+                } else if (n >= 3) {
+                    Prims.box(4.8, 0, 4.8, 11.2, 5.4, 11.2, 0x5B6168);                    // a tee: splice box
+                    Prims.box(4.6, 5.4, 4.6, 11.4, 5.9, 11.4, 0x6E757D);
+                } else if (n == 2 && !straight) for (int i = 0; i < 4; i++) if (j[i]) saddle(H[i], 3.8, 2.4, 4.6);
+                if (w.getTileEntity(te.getPos().up()) instanceof TileWire up && up.trunk())   // a drop into a floor duct: the riser up to the run above
+                    Prims.box(5.6, 4.0, 5.6, 10.4, 16.0, 10.4, 0x2E3136);
+                if (WireNet.joinsUp(w, te)) {                                              // up into the device above: riser + port on its underside
+                    Prims.box(5.6, 4.0, 5.6, 10.4, 16 - 1.9, 10.4, 0x2E3136);
+                    Prims.box(5.3, 16 - 1.9, 5.3, 10.7, 16 - 0.6, 10.7, 0x1E1F22);        // boot
+                    Prims.box(4.4, 16 - 0.6, 4.4, 11.6, 16 - 0.25, 11.6, 0x2A2B2E);       // socket shell
+                    Prims.box(3.4, 16 - 0.25, 3.4, 12.6, 16.0, 12.6, 0x6E757C);           // the plate on its underside
+                }
+            } else if (te.bundled()) {
+                round(j, any, ext, 0, 1.6, 0.25, 3.15, JACKET, JACKET_HI);               // the round sheath
+                if (run != null) {
+                    saddle(run, 3.5, 1.6, 3.15);                                          // galvanised saddle clamp, screwed down
+                    int[] tr = {14, 4, 5, 11};                                            // printed tracer: what's inside
+                    for (int k = 0; k < 4; k++) arm(run, 0, 0.4 + k * 0.8, 1.1 + k * 0.8, 0.15, 3.3, 1.72, WireNet.RGB[tr[k]]);
+                } else if (n >= 3) {                                                      // a tee / cross: splice box (a corner is just a bend)
+                    Prims.box(5.6, 0, 5.6, 10.4, 4.2, 10.4, 0x5B6168);
+                    Prims.box(5.4, 4.2, 5.4, 10.6, 4.7, 10.6, 0x6E757D);                  // lid
+                    for (int k = 0; k < 4; k++) Prims.box(5.8 + (k % 2) * 3.8, 4.7, 5.8 + (k / 2) * 3.8, 6.4 + (k % 2) * 3.8, 4.85, 6.4 + (k / 2) * 3.8, GALV);
+                    Prims.box(6.8, 4.7, 7.6, 9.2, 4.8, 8.4, 0xF2F0E6);                     // label
+                } else if (n == 2) saddleBend(j);
             } else {
                 List<Integer> cs = new ArrayList<>();
                 for (int c = 0; c <= WireNet.POWER; c++) if (te.has(c)) cs.add(c);
-                for (int i = 0; i < cs.size(); i++) {
-                    double o = (i - (cs.size() - 1) / 2.0) * 1.15;
-                    if (cs.get(i) == WireNet.POWER) {                                   // the 12 V pair: red + black side by side
-                        strand(j, any, o - 0.3, 0.27, 0.7, WireNet.POWER_RGB);
-                        strand(j, any, o + 0.3, 0.27, 0.7, 0x1A1A1A);
-                    } else strand(j, any, o, 0.42, 0.7, WireNet.RGB[cs.get(i)]);
+                double span = WireNet.span(te), top = 0;
+                for (int c : cs) {
+                    double o = WireNet.laneOffset(te, c), y0 = WireNet.laneY(te, c);
+                    top = Math.max(top, y0 + 0.74);
+                    if (c == WireNet.POWER) {                                             // the 12 V pair: red + black twin flex, joined by a web
+                        round(j, any, ext, o - 0.3, 0.27, 0.0, 0.62, WireNet.POWER_RGB, 0xE04040);
+                        round(j, any, ext, o + 0.3, 0.27, 0.0, 0.62, 0x1A1A1A, 0x2C2C2C);
+                        round(j, any, ext, o, 0.08, 0.1, 0.5, 0x1A1A1A, 0x1A1A1A);
+                    } else round(j, any, ext, o, 0.36, y0, y0 + 0.74, WireNet.RGB[c], WireNet.RGB[c]);
+                }
+                boolean loom = cs.size() > 5;                                             // a loom of colours: cable ties, every third block
+                BlockPos bp = te.getPos();
+                if (run != null && !cs.isEmpty() && (!loom || Math.floorMod(bp.getX() + bp.getZ(), 3) == 0)) {
+                    arm(run, 0, 3.0, 3.6, 0.0, top + 0.2, span + 0.25, NYLON);           // tie / clip over the whole run
+                    if (!loom) arm(run, span + 0.55, 3.05, 3.55, 0.0, 0.35, 0.3, GALV);    // a lone clip is screwed down
                 }
             }
-            for (int i = 0; i < 4; i++) if (j[i]) terminal(w, te, H[i]);
             Prims.end();
             GlStateManager.enableCull();
             GlStateManager.popMatrix();
         }
 
-        /**
-         * Where the wire lands on a machine's control terminal (or a Data Link's input): a little grey junction box
-         * against that machine's face at floor level, a brass terminal strip and the landed colour's band.
-         */
-        private static void terminal(World w, TileWire te, EnumFacing d) {
-            if (te.has(WireNet.POWER) && toGearTerminal(w, te, d)) return;
-            net.minecraft.tileentity.TileEntity t = w.getTileEntity(te.getPos().offset(d));
-            int band;
-            if (t instanceof com.dogpound.railmap.grid.TileGrid && te.has(WireNet.POWER)) band = WireNet.POWER_RGB;     // the 12 V supply point
-            else if (t instanceof com.dogpound.railmap.wire.IWiredMachine m && m.ctlWire() >= 0) band = WireNet.RGB[m.ctlWire()];
-            else if (t instanceof com.dogpound.railmap.block.TileDataLink) band = 0x3060C0;
-            else return;
-            double c = 8 + (te.bundled() ? 0 : 0), hw = 2.2, dep = 1.6, h = 4.2;
-            double x0, x1, z0, z1;                                                        // the box, flat against the face toward d
-            switch (d) {
-                case NORTH: x0 = c - hw; x1 = c + hw; z0 = 0; z1 = dep; break;
-                case SOUTH: x0 = c - hw; x1 = c + hw; z0 = 16 - dep; z1 = 16; break;
-                case WEST: z0 = c - hw; z1 = c + hw; x0 = 0; x1 = dep; break;
-                default: z0 = c - hw; z1 = c + hw; x0 = 16 - dep; x1 = 16; break;
-            }
-            Prims.box(x0, 0, z0, x1, h, z1, 0x6A7077);                                   // junction box
-            boolean ns = d.getAxis() == EnumFacing.Axis.Z;
-            double in = 0.25;                                                            // the lid's front face
-            double fx0 = ns ? x0 + 0.4 : (d == EnumFacing.WEST ? x1 : x0 - 0.12), fx1 = ns ? x1 - 0.4 : (d == EnumFacing.WEST ? x1 + 0.12 : x0);
-            double fz0 = ns ? (d == EnumFacing.NORTH ? z1 : z0 - 0.12) : z0 + 0.4, fz1 = ns ? (d == EnumFacing.NORTH ? z1 + 0.12 : z0) : z1 - 0.4;
-            Prims.box(fx0, 2.6, fz0, fx1, 3.6, fz1, 0xC9A043);                            // brass terminal strip
-            Prims.box(fx0, 1.5, fz0, fx1, 2.1, fz1, band);                               // colour band: which circuit it's on
-            Prims.box(fx0 + (ns ? 1.6 : 0), 0.6, fz0 + (ns ? 0 : 1.6), fx1 - (ns ? 1.6 : 0), 1.2, fz1 - (ns ? 0 : 1.6), 0x1A1A1A);   // the gland the wire goes in
-        }
-
-        /**
-         * A 12 V pair landing on gear with a modelled terminal box (requested feature): the
-         * red + black pair runs on along the floor to under the gear's own 12V DC box (read from its model), rises into
-         * it through a gland. Works for a wide desk's side blocks too (the terminal is the desk's). False = no modelled
-         * terminal, use the old junction box.
-         */
-        private static boolean toGearTerminal(World w, TileWire te, EnumFacing d) {
-            net.minecraft.util.math.BlockPos n = te.getPos().offset(d), gear = n;
-            if (!(w.getTileEntity(n) instanceof com.dogpound.railmap.wire.IWiredGear)) {
-                if (!(w.getBlockState(n).getBlock() instanceof com.dogpound.railmap.block.BlockOfficePart)) return false;
-                gear = com.dogpound.railmap.block.BlockOfficePart.desk(w, n);
-                if (gear == null || !(w.getTileEntity(gear) instanceof com.dogpound.railmap.wire.IWiredGear)) return false;
-            }
-            java.util.List<double[]> spots = TerminalSpots.of(w.getBlockState(gear));
-            if (spots.isEmpty()) return false;
-            double ox = (gear.getX() - te.getPos().getX()) * 16, oz = (gear.getZ() - te.getPos().getZ()) * 16;
-            double[] best = null; double bd = Double.MAX_VALUE;
-            for (double[] s : spots) {                                                    // the terminal nearest this wire
-                double dx = ox + s[0] - 8, dz = oz + s[2] - 8, dd = dx * dx + dz * dz;
-                if (dd < bd) { bd = dd; best = s; }
-            }
-            double tx = ox + best[0], tz = oz + best[2], ty = best[1];
-            boolean alongX = d.getAxis() == EnumFacing.Axis.X;
-            double cx = alongX ? tx : 8, cz = alongX ? 8 : tz;                           // the corner: out along d, then across
-            pair(8, 8, cx, cz);
-            pair(cx, cz, tx, tz);
-            Prims.box(tx - 0.9, 0, tz - 0.9, tx + 0.9, 0.9, tz + 0.9, 0x1A1A1A);          // floor gland
-            if (ty > 0.9) {                                                               // up into the box
-                Prims.box(tx - 0.57, 0.9, tz - 0.27, tx - 0.03, ty, tz + 0.27, WireNet.POWER_RGB);
-                Prims.box(tx + 0.03, 0.9, tz - 0.27, tx + 0.57, ty, tz + 0.27, 0x1A1A1A);
-            }
-            return true;
-        }
-
-        /** the red + black 12 V pair lying on the floor from (x0,z0) to (x1,z1) - one straight, axis-aligned run */
-        private static void pair(double x0, double z0, double x1, double z1) {
-            if (Math.abs(x1 - x0) < 0.01 && Math.abs(z1 - z0) < 0.01) return;
-            boolean xRun = Math.abs(x1 - x0) >= Math.abs(z1 - z0);
-            double a0 = Math.min(xRun ? x0 : z0, xRun ? x1 : z1) - 0.3, a1 = Math.max(xRun ? x0 : z0, xRun ? x1 : z1) + 0.3;
-            double c = xRun ? z0 : x0;
-            for (int k = 0; k < 2; k++) {
-                double o = k == 0 ? -0.3 : 0.3; int rgb = k == 0 ? WireNet.POWER_RGB : 0x1A1A1A;
-                if (xRun) Prims.box(a0, 0, c + o - 0.27, a1, 0.7, c + o + 0.27, rgb);
-                else Prims.box(c + o - 0.27, 0, a0, c + o + 0.27, 0.7, a1, rgb);
-            }
-        }
-
-        /** one lane: offset o from the centre line, half-width hw, height h; arms to every joined side */
-        private static void strand(boolean[] j, boolean any, double o, double hw, double h, int rgb) {
+        /** a box along the arm toward d: a0..a1 px out from the centre, o px across, y0..y1 high, hw half-width */
+        static void arm(EnumFacing d, double o, double a0, double a1, double y0, double y1, double hw, int rgb) {
             double c = 8 + o;
-            if (j[0]) Prims.box(c - hw, 0, 0, c + hw, h, c + hw, rgb);                // north
-            if (j[1]) Prims.box(c - hw, 0, c - hw, c + hw, h, 16, rgb);              // south
-            if (j[2]) Prims.box(0, 0, c - hw, c + hw, h, c + hw, rgb);               // west
-            if (j[3]) Prims.box(c - hw, 0, c - hw, 16, h, c + hw, rgb);              // east
-            if (!any) Prims.box(c - hw, 0, 4, c + hw, h, 12, rgb);                   // a loose end
+            switch (d) {
+                case NORTH: Prims.box(c - hw, y0, 8 - a1, c + hw, y1, 8 - a0, rgb); break;
+                case SOUTH: Prims.box(c - hw, y0, 8 + a0, c + hw, y1, 8 + a1, rgb); break;
+                case WEST: Prims.box(8 - a1, y0, c - hw, 8 - a0, y1, c + hw, rgb); break;
+                default: Prims.box(8 + a0, y0, c - hw, 8 + a1, y1, c + hw, rgb); break;
+            }
         }
+
+        /** a round-looking strand: a wide low box and a narrow tall one (octagon-ish section), to every joined side (ext = px on into a device) */
+        private static void round(boolean[] j, boolean any, double[] ext, double o, double hw, double y0, double y1, int rgb, int hi) {
+            double bev = Math.min(hw * 0.3, (y1 - y0) * 0.22);
+            for (int i = 0; i < 4; i++) {
+                if (!j[i] && any) continue;
+                if (!any && i > 1) continue;                                            // a loose end: a short north-south piece
+                double a1 = any ? 8 + ext[i] : 4;
+                arm(H[i], o, -hw, a1, y0 + bev, y1 - bev, hw, rgb);
+                arm(H[i], o, -hw + bev, a1, y0, y1, hw - bev, hi);
+            }
+        }
+
+        /**
+         * How far past this block's edge toward d the run has to go to touch the device there: its body's face as its
+         * model draws it where the lane (half-width hw, height h) meets it. 0 = flush with the block edge.
+         */
+        static double reach(World w, BlockPos p, EnumFacing d, double hw, double h) {
+            BlockPos n = p.offset(d);
+            net.minecraft.tileentity.TileEntity t = w.getTileEntity(n);
+            if (t instanceof TileRadio) return 3;                                         // its cabinet is drawn 3..13
+            if (t instanceof TileWireChase || t instanceof TileTap || t instanceof TileGaugePanel || t instanceof com.dogpound.railmap.grid.TileInstrument) return 0;   // they draw their own lead
+            IBlockState s = w.getBlockState(n);
+            double fb = 0;
+            try {
+                AxisAlignedBB b = s.getBoundingBox(w, n);
+                fb = 16 * (d == EnumFacing.EAST ? b.minX : d == EnumFacing.WEST ? 1 - b.maxX : d == EnumFacing.SOUTH ? b.minZ : 1 - b.maxZ);
+            } catch (RuntimeException ignored) { }
+            try { s = s.getActualState(w, n); } catch (RuntimeException ignored) { }
+            return TerminalSpots.depth(s, d.getOpposite(), 8 - hw, 8 + hw, 0, h, Math.max(0, Math.min(8, fb)));
+        }
+
+        /** a corner: one saddle clamp on each arm just off the bend, so the bend is held and nothing sticks out past it */
+        private static void saddleBend(boolean[] j) {
+            for (int i = 0; i < 4; i++) if (j[i]) saddle(H[i], 3.8, 1.6, 3.15);
+        }
+
+        /** a galvanised saddle clamp over a round bundle at a px along `run`, two feet screwed to the floor */
+        private static void saddle(EnumFacing run, double a, double hw, double h) {
+            arm(run, 0, a, a + 0.9, h, h + 0.3, hw + 0.25, GALV);                         // strap over the top
+            for (int sgn = -1; sgn <= 1; sgn += 2) {
+                arm(run, sgn * (hw + 0.12), a, a + 0.9, 0.0, h + 0.3, 0.13, GALV);       // legs
+                arm(run, sgn * (hw + 0.75), a - 0.2, a + 1.1, 0.0, 0.22, 0.5, GALV_DK);   // feet
+                arm(run, sgn * (hw + 0.8), a + 0.2, a + 0.7, 0.22, 0.42, 0.25, GALV);     // screw heads
+            }
+        }
+
+        static final int P_POWER = 0, P_V12 = 1, P_DATA = 2, P_BUNDLE = 3, P_TRUNK = 4;
+
+        /** what a run landing on the thing toward d plugs into: its plate's insert */
+        private static void endPort(World w, TileWire te, EnumFacing d, double ext) {
+            net.minecraft.tileentity.TileEntity t = w.getTileEntity(te.getPos().offset(d));
+            if (t instanceof TileRadio) return;                                           // the radio draws its own entry gland
+            int colours = te.bundled() ? 16 : te.count() - (te.has(WireNet.POWER) ? 1 : 0);
+            int kind = te.trunk() ? P_TRUNK : te.bundled() || colours > 1 ? P_BUNDLE : colours == 1 || t instanceof com.dogpound.railmap.block.TileDataLink ? P_DATA : P_V12;
+            double y0 = te.trunk() ? 0.3 : te.bundled() ? 0.25 : 0, y1 = te.trunk() ? 4.6 : te.bundled() ? 3.15 : WireNet.top(te);
+            double hw = te.trunk() ? 2.4 : te.bundled() ? 1.6 : WireNet.span(te);
+            int band = kind == P_V12 ? 0xE8C020 : kind == P_DATA ? 0x3060C0 : kind == P_TRUNK ? 0xD02020 : 0x6A7077;
+            port(d, 8 + ext, -1, kind, y0, y1, hw, band);
+        }
+
+        /**
+         * 12-12 her universal port: one bolted steel plate on a device face, only where a cable really lands, centred on
+         * that cable, with the insert for what plugs in - a brass power gland, a 12 V socket, a blue data jack, or a
+         * multi-way socket + strain-relief boot for a bundle / loom. Drawn in arm space: `face` = the body face along d,
+         * dir = the way out of the body (+1 or -1 along d), y0..y1 / hw = the cable's section.
+         */
+        static void port(EnumFacing d, double face, int dir, int kind, double y0, double y1, double hw, int band) {
+            double cy = (y0 + y1) / 2, hh = (y1 - y0) / 2;
+            double phw = hw + 1.5, py0 = Math.max(0, cy - hh - 1.3), py1 = cy + hh + 1.6;
+            seg(d, face, dir, 0, 0.3, py0, py1 + 0.3, phw + 0.3, 0x4A5056);               // rim
+            seg(d, face, dir, 0.3, 0.6, py0, py1, phw, 0x6E757C);                         // the plate
+            seg(d, face, dir, 0.6, 0.7, py1 - 0.9, py1 - 0.35, phw - 0.5, band);         // its band: what it carries
+            switch (kind) {
+                case P_POWER:
+                    seg(d, face, dir, 0.6, 1.3, y0 - 0.35, y1 + 0.35, hw + 0.5, BRASS);  // gland nut
+                    seg(d, face, dir, 1.3, 1.7, y0 - 0.15, y1 + 0.15, hw + 0.2, 0x26282B); // its seal
+                    break;
+                case P_V12:
+                case P_DATA:
+                    seg(d, face, dir, 0.6, 1.4, Math.max(0, y0 - 0.3), y1 + 0.5, hw + 0.45, kind == P_DATA ? 0x3060C0 : 0x2A2B2E);
+                    seg(d, face, dir, 1.4, 1.9, Math.max(0, y0 - 0.1), y1 + 0.25, hw + 0.15, 0x1E1F22);   // boot
+                    break;
+                default:
+                    seg(d, face, dir, 0.6, 1.6, Math.max(0, y0 - 0.35), y1 + 0.45, hw + 0.55, 0x2A2B2E);  // socket shell
+                    seg(d, face, dir, 1.6, 2.0, Math.max(0, y0 - 0.25), y1 + 0.3, hw + 0.4, 0x8A9098);    // locking ring
+                    seg(d, face, dir, 2.0, 3.0, Math.max(0, y0 - 0.15), y1 + 0.2, hw + 0.25, 0x1E1F22);   // strain-relief boot
+                    seg(d, face, dir, 3.0, 3.6, Math.max(0, y0 - 0.05), y1 + 0.08, hw + 0.1, 0x1E1F22);   // its taper
+                    break;
+            }
+        }
+
+        /** a box t0..t1 px out of the face along d (dir = which way is out), centred on the lane */
+        private static void seg(EnumFacing d, double face, int dir, double t0, double t1, double y0, double y1, double hw, int rgb) {
+            double a = face + dir * t0, b = face + dir * t1;
+            arm(d, 0, Math.min(a, b), Math.max(a, b), y0, y1, hw, rgb);
+        }
+
     }
 
     // ---- Grid Tap ---------------------------------------------------------------------------------------------
@@ -215,28 +294,19 @@ public final class WireRenderers {
             GlStateManager.disableCull();
             light(w, te.getPos());
             Prims.begin();
-            Prims.box(3, 0, 3, 13, 10, 13, 0x3A3F46);                                       // cabinet
+            // 12-11: cabinet, band, antenna mast and the 12 V terminal are its Blockbench model now (radio_transmitter / _receiver)
             for (EnumFacing d : EnumFacing.HORIZONTALS) {
                 if (!(w.getTileEntity(te.getPos().offset(d)) instanceof TileWire tw)) continue;
                 boolean along = d.getAxis() == EnumFacing.Axis.Z;
                 double wall = d == EnumFacing.NORTH || d == EnumFacing.WEST ? 3 : 13;
-                if (tw.bundled()) {
-                    floorLead(d, along ? 8 : wall, along ? wall : 8, 0, 1.6, 2.6, 0x2E2E33);
+                if (tw.bundled()) {                                                         // the bundle itself runs up to the cabinet (Wire.reach): its entry gland
                     Prims.box(along ? 6 : wall - 0.6, 0, along ? wall - 0.6 : 6, along ? 10 : wall + 0.6, 3.4, along ? wall + 0.6 : 10, 0x1A1A1A);
                 } else for (int c = 0; c <= WireNet.POWER; c++) {
                     if (!tw.has(c)) continue;
                     double o = WireNet.laneOffset(tw, c);
-                    if (c == WireNet.POWER) {
-                        floorLead(d, along ? 8 + o - 0.3 : wall, along ? wall : 8 + o - 0.3, o - 0.3, 0.27, 0.7, WireNet.POWER_RGB);
-                        floorLead(d, along ? 8 + o + 0.3 : wall, along ? wall : 8 + o + 0.3, o + 0.3, 0.27, 0.7, 0x1A1A1A);
-                    } else floorLead(d, along ? 8 + o : wall, along ? wall : 8 + o, o, 0.42, 0.7, WireNet.RGB[c]);
                     Prims.box(along ? 8 + o - 0.8 : wall - 0.5, 0, along ? wall - 0.5 : 8 + o - 0.8, along ? 8 + o + 0.8 : wall + 0.5, 1.4, along ? wall + 0.5 : 8 + o + 0.8, 0x1A1A1A);
                 }
             }
-            Prims.box(3.4, 7.5, 2.8, 12.6, 9.4, 3, rx ? 0x2E7D32 : 0x8E2424);              // stripe: green RX, red TX
-            Prims.box(6.5, 10, 6.5, 9.5, 11, 9.5, 0x222222);                               // antenna base
-            Prims.box(7.6, 11, 7.6, 8.4, 28, 8.4, 0xB8BEC4);                               // mast
-            for (int k = 0; k < 3; k++) Prims.box(5.5, 15 + k * 4, 7.7, 10.5, 15.4 + k * 4, 8.3, 0x9AA0A6);   // elements
             if (te.burnt) {                                                                 // burnt out: sooty cabinet, scorched vents
                 Prims.box(2.9, 3.5, 2.9, 13.1, 10.1, 13.1, 0x15100C, 0.7f);
                 Prims.box(5, 9.9, 5, 11, 10.15, 11, 0x0A0A0A);
@@ -386,7 +456,13 @@ public final class WireRenderers {
             Prims.begin();
             for (EnumFacing d : EnumFacing.values()) {
                 if (!te.hole(d)) continue;
-                boolean floor = w.getTileEntity(te.getPos().offset(d)) instanceof TileWire;
+                net.minecraft.tileentity.TileEntity nb = w.getTileEntity(te.getPos().offset(d));
+                boolean mains = te.hasPower() && nb instanceof com.dogpound.railmap.grid.TileGrid;   // a power cable comes out here
+                boolean floor = nb instanceof TileWire || mains;
+                if (mains && d.getAxis() != EnumFacing.Axis.Y) {                             // brass cable gland in the hole
+                    WireRenderers.Wire.arm(d, 0, 8.0, 8.9, 0.0, 5.6, 3.0, 0xC9A043);
+                    WireRenderers.Wire.arm(d, 0, 8.9, 9.1, 0.6, 5.0, 2.4, 0x26282B);
+                }
                 double y0 = floor ? 0.2 : 6.5, y1 = y0 + 3, c = 8;
                 if (d == EnumFacing.UP || d == EnumFacing.DOWN) {
                     double yy = d == EnumFacing.UP ? 16 : -0.35;

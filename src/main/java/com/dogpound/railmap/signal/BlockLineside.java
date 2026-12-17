@@ -140,7 +140,8 @@ public class BlockLineside extends Block {
     @Override
     public IBlockState getStateForPlacement(World world, BlockPos pos, EnumFacing facing, float hitX, float hitY,
                                             float hitZ, int meta, EntityLivingBase placer, EnumHand hand) {
-        return getDefaultState().withProperty(FACING, placer.getHorizontalFacing().getOpposite());
+        EnumFacing f = placer.getHorizontalFacing().getOpposite();
+        return getDefaultState().withProperty(FACING, kind == Kind.DERAIL ? com.dogpound.railmap.ussigns.BlockDerail.towardTrack(world, pos, f) : f);
     }
 
     @Override

@@ -1,0 +1,26 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " T ",
+  "INI",
+  " S "
+ ],
+ "key": {
+  "T": {
+   "item": "minecraft:redstone_torch"
+  },
+  "N": {
+   "item": "minecraft:noteblock"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "irextras:signal_radio"
+ }
+}

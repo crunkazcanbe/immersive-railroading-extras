@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/grain_dryer"
+ "parent": "irextras:block/grain_dryer",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-0.25, -2.5, 0], "scale": [0.4, 0.4, 0.4]}}
 }

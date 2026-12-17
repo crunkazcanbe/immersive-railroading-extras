@@ -37,6 +37,8 @@ public class TileGrainDryer extends com.dogpound.railmap.depot.DepotTile {
     public long qty() { return qty; }
     public float moist() { return moist; }
     public boolean burning() { return burn; }
+    /** batch 7 H #109: recovered waste heat into the plenum while it fires (fuel points saved); false = not firing / no room */
+    public boolean wasteHeat(float pts) { if (!burn || pts <= 0 || fuelLeft > 800) return false; fuelLeft += pts; markDirty(); return true; }
     float target() { return TARGET[Math.floorMod(ctl.get("s_target"), TARGET.length)]; }
 
     public int fill(ItemStack s, int n, float m) {

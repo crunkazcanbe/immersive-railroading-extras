@@ -1,0 +1,526 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/cell_electrode_line_big_p4.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_cell_electrode_line_big_p4",
+"particle": "irextras:blocks/bb_cell_electrode_line_big_p4"
+},
+"elements": [
+{
+"__comment": "lower calender roll",
+"from": [
+-1.736,
+-1.736,
+-3.388
+],
+"to": [
+1.736,
+1.736,
+3.388
+],
+"faces": {
+"north": {
+"uv": [
+3.0,
+0.5,
+4.5,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+3.0,
+0.5,
+4.5,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+5.5,
+0.5,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+5.5,
+0.5,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+2.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+2.0,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "lower calender roll",
+"from": [
+-1.742,
+-1.742,
+-3.394
+],
+"to": [
+1.742,
+1.742,
+3.394
+],
+"faces": {
+"north": {
+"uv": [
+3.0,
+0.5,
+4.5,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+3.0,
+0.5,
+4.5,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+5.5,
+0.5,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+5.5,
+0.5,
+9.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+2.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+2.0,
+4.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+0.0,
+0.0
+],
+"axis": "z",
+"angle": 45
+}
+},
+{
+"__comment": "lower calender roll journal",
+"from": [
+-0.6118,
+-0.6118,
+-4.0
+],
+"to": [
+0.6118,
+0.6118,
+-3.4
+],
+"faces": {
+"north": {
+"uv": [
+10.0,
+0.5,
+10.5,
+1.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+10.0,
+0.5,
+10.5,
+1.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+11.5,
+0.5,
+12.0,
+1.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+11.5,
+0.5,
+12.0,
+1.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+13.0,
+0.5,
+13.5,
+1.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+13.0,
+0.5,
+13.5,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "lower calender roll journal",
+"from": [
+-0.6178,
+-0.6178,
+-4.006
+],
+"to": [
+0.6178,
+0.6178,
+-3.394
+],
+"faces": {
+"north": {
+"uv": [
+10.0,
+0.5,
+10.5,
+1.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+10.0,
+0.5,
+10.5,
+1.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+11.5,
+0.5,
+12.0,
+1.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+11.5,
+0.5,
+12.0,
+1.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+13.0,
+0.5,
+13.5,
+1.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+13.0,
+0.5,
+13.5,
+1.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+0.0,
+-3.7
+],
+"axis": "z",
+"angle": 45
+}
+},
+{
+"__comment": "lower calender roll journal",
+"from": [
+-0.6238,
+-0.6238,
+3.388
+],
+"to": [
+0.6238,
+0.6238,
+4.012
+],
+"faces": {
+"north": {
+"uv": [
+10.0,
+0.5,
+10.5,
+1.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+10.0,
+0.5,
+10.5,
+1.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+11.5,
+0.5,
+12.0,
+1.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+11.5,
+0.5,
+12.0,
+1.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+13.0,
+0.5,
+13.5,
+1.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+13.0,
+0.5,
+13.5,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "lower calender roll journal",
+"from": [
+-0.6298,
+-0.6298,
+3.382
+],
+"to": [
+0.6298,
+0.6298,
+4.018
+],
+"faces": {
+"north": {
+"uv": [
+10.0,
+0.5,
+10.5,
+1.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+10.0,
+0.5,
+10.5,
+1.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+11.5,
+0.5,
+12.0,
+1.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+11.5,
+0.5,
+12.0,
+1.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+13.0,
+0.5,
+13.5,
+1.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+13.0,
+0.5,
+13.5,
+1.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+0.0,
+0.0,
+3.7
+],
+"axis": "z",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

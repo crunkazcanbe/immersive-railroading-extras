@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:blackout_scenario_gen"
+  },
+  "facing=east": {
+   "model": "irextras:blackout_scenario_gen",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:blackout_scenario_gen",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:blackout_scenario_gen",
+   "y": 270
+  }
+ }
+}

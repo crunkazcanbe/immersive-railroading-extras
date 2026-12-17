@@ -1,0 +1,180 @@
+@chapter faults | Breakdowns & Repairs | irextras:multimeter | 70
+Machines in IR Extras break like real machines. A part burns up or wears out, the machine stops, and you change the part by hand with real tools and a real spare.
+
+This chapter tells you why machines break, what each fault code means, how to fix it step by step, and how to stop it happening again.
+
+@entry faults_overview | When Machines Break | irextras:multimeter
+A full-size machine (and a full-size factory plant) can lose one part at a time. When that happens:
+
+- Its supply breaker opens and it **stops**.
+- Its screens glitch for a few seconds, then show the **fault code**, like `E31 MOTOR WINDING FAILED`.
+- A **POWER alarm** is raised: "multimeter to diagnose".
+- You hear an arc flash, and see the breakdown effects.
+
+Only a burnt control board (`E10`) kills the machine's 12 V side. Any other fault leaves the screens up showing the code.
+
+**What breaks a part**
+
+- The wrong voltage on the 12 V side.
+- Too high a voltage on the mains.
+- A dead short.
+- Overload trips, again and again.
+- Plain wear, after about 6 hours of running.
+
+See [[faults_codes]] for each code, and [[repair_howto]] for the fix.
+
+@page
+**What it looks like** (client setting `bigMachineFx`)
+
+- **The surge**: a white flash that blows out from the failed part and fades in half a second.
+- **Electric arcs**: jagged blue-white bolts crackling off the part (electrical faults only).
+- **Red glow**: the part glows red-hot and pulses as it slowly cools. A broken belt does not glow.
+- **Sparks** and drips of molten metal, in bursts.
+- **Smoke**: a thick dark plume rising from it.
+- **Flames** on a burnt winding or heater element, for the first minute.
+- **Scorch marks**: soot on and around the part. They stay until the new part is in.
+
+Once the burnt part is out, only the soot and a last wisp of smoke are left.
+
+@entry faults_codes | Fault Codes | irextras:part@13
+Every fault has a code, a failed part, a replacement part and a tool to take it out.
+
+@table Code | Part | Tool
+@table E10 | Control board | Screwdriver
+@table E21 | Contactor | Screwdriver
+@table E31 | Motor winding | Signal Wrench
+@table E42 | Main bearing | Signal Wrench
+@table E44 | Drive belt | Signal Wrench
+@table E55 | Heater element | Screwdriver
+
+@table Code | Fit new
+@table E10 | Control Circuit (2)
+@table E21 | Relay Contactor (18)
+@table E31 | Copper Winding (13)
+@table E42 | Ball Bearing (9)
+@table E44 | Drive Belt (8)
+@table E55 | Heating Coil (6)
+
+@item irextras:part@2 irextras:part@18 irextras:part@13 irextras:part@9 irextras:part@8 irextras:part@6
+
+@page
+**E10 Control board (PCB)**
+
+Cause: the 12 V control side was fed something that is not `12 V DC`. Any other voltage reaching the Control Port, or the 12 V wire, burns the board. On factory plants, a Power Inlet (auxiliary supply) fed more than 15 % over its voltage also burns the board. A machine standing idle (no load) on far too high a mains voltage loses its board too.
+
+Looks like: crack, smoke, arcs, red glow. The whole 12 V side goes dark.
+
+**E21 Motor contactor**
+
+Cause: three overload trips. Each time the supply breaker trips on overload, the contactor's contacts take a hit. After the third trip they weld shut.
+
+Looks like: arcs and sparks at the contactor.
+
+@page
+**E31 Motor winding**
+
+Causes:
+- **Mains overvoltage.** A machine fed more than 15 % over the highest voltage it is built for. It warns you first: "Open the breaker NOW". At twice its voltage or more, heavy plant goes in seconds.
+- A running machine on mains above `690 V`.
+- **A dead short.** A load five times or more what the feed can carry.
+
+Looks like: surge flash, arcs, flames, thick smoke. Heavy `480 V` plant also catches **real fire** around it when `faultFires` is on. Medium-voltage plant (`4.16 kV`, `13.8 kV`) can **explode** when `faultExplosions` is on.
+
+**E55 Heater element**
+
+The same causes as E31, on a furnace, oven or kiln. Those machines lose their heater element instead of a winding: the smelter, coke oven, blast furnace, arc furnace, ladle furnace, curing oven, cement kiln, glass line, foundry and the like.
+
+@page
+**E42 Main bearing and E44 Drive belt**
+
+Cause: **wear**. Every second a machine runs adds to its wear. After about **6 hours of running** without a service, the main bearing or the drive belt gives up. Which one depends on the machine.
+
+The multimeter shows the wear in percent on a healthy machine. 100 % means a failure is due.
+
+Looks like: smoke and sparks. A worn belt makes no arcs and no glow. A bearing glows hot.
+
+Changing the bearing or belt resets the wear to 0.
+
+@entry repair_howto | How to Repair | irextras:screwdriver
+You need: a **Multimeter**, an **Electrician's Screwdriver**, a **Signal Wrench**, and the right **spare part**. Right-click anywhere on the machine: the console, the frame or a port. One-block gear (a pump, a fan, a small motor-driven machine) is repaired the same way: right-click the block itself.
+
+**Step 1. Diagnose.** Right-click the machine with the Multimeter. It tells you the code, why it failed, which tool takes the part out and which part to fit.
+
+**Step 2. Take the burnt part out.** Electrical parts (board, contactor, heater) come out with the **screwdriver**. Mechanical parts (winding, bearing, belt) come out with the **Signal Wrench**. The wrong tool tells you which one it needs.
+
+**Step 3. Fit the new part.** Hold the right Industrial Part and right-click the machine. One part is used. The wrong part says what it needs. The alarm clears.
+
+**Step 4. Reset the breaker.** Right-click with the **screwdriver** again. The supply breaker closes and the machine can run.
+
+@page
+@table Code | Out with | Then fit
+@table E10 | Screwdriver | part@2
+@table E21 | Screwdriver | part@18
+@table E31 | Wrench | part@13
+@table E42 | Wrench | part@9
+@table E44 | Wrench | part@8
+@table E55 | Screwdriver | part@6
+
+@warn Fix the cause before you reset. If the cable is still the wrong voltage, or still too small, it will trip or burn again.
+
+@tip Control Buttons: right-clicking a Control Button while holding ANY item (even your screwdriver) changes which control it works. Press it with an empty hand.
+
+@page
+**After a fire**
+
+Put the fire out first. Then cut the supply at the breaker before you go near. Repair as normal. The fire alarm clears when the machine is repaired.
+
+**A burnt board from an old world**
+
+A machine that burnt out before parts existed shows BURNT OUT with no code. Right-click it with the screwdriver: the old board comes out. Then fit a Control Circuit and reset with the screwdriver.
+
+@entry tools_multimeter | The Multimeter | irextras:multimeter
+The **Multimeter / Clamp Meter** is your diagnosis tool.
+
+@recipe irextras:multimeter
+
+On a **full-size machine** it tells you:
+- Healthy: the 12 V state and the **wear** in percent (bearings and belts fail at 100 %).
+- Broken: the code, the part, why it failed, the tool to use, and what to fit next.
+
+On **grid gear and cables**: volts, amps, kW, kvar, kVA, power factor, frequency, temperature and insulation. On dead plant it records a proven-dead test for a permit to work.
+
+On **12 V railway gear**: terminal volts, board and lamp current, relay coil and insulation.
+
+**Sneak + right-click**: the maintenance history of that equipment.
+
+@entry faults_prevent | Preventing Breakdowns | irextras:part@9
+Most breakdowns are your own wiring. A few habits stop nearly all of them.
+
+**Right voltage.** Check what the machine is built for on its page or its Power Inlet. Most want `480 V 3φ`. Some want `240 V`, `4.16 kV` or `13.8 kV`. The Electrolysis Plant wants `750 V DC`. Measure the cable with the multimeter **before** you connect it. See [[pw_ladder]].
+
+**Only 12 V on the 12 V port.** The Control Port takes `12 V DC` from a 12 V UPS and nothing else.
+
+**Big enough cable.** If the breaker keeps tripping on overload, lay a bigger cable. Do not just keep resetting it: the third trip welds the contactor.
+
+**Service it.** Watch the wear with the multimeter. When it gets close to 100 %, stop the machine and change the bearing or belt on your own terms. Keep spares nearby.
+
+**Breakers.** A Circuit Breaker between the transformer and the machine trips before the machine burns.
+
+@entry faults_terminal | 12 V Terminal Burn-outs | irextras:instrument_wire@16
+Every piece of railway gear (signals, crossings, desks, screens, smaller machines) has a **12 V terminal**. Feed it the wrong voltage and its electronics burn out. The screen says `BURNT OUT - screwdriver to fix`.
+
+On this smaller gear the repair is simple: right-click it with the **screwdriver**. New electronics go in at once. No spare part is needed.
+
+Depot and station machines (wheel lathe, lifts, wash plant) burn their 12 V board the same way when fed `4.16 kV` or more instead of their `120-480 V`.
+
+A tripped supply breaker on gear shows `TRIPPED`. The screwdriver resets that too.
+
+Gear placed before 12 V wiring existed keeps working until it first gets 12 V. See [[pw_wiring_tutorial]].
+
+@entry faults_fire | Fire Safety | irextras:grid_breaker
+With `faultFires` on, heavy `480 V` plant fed a badly wrong voltage, or hit by a dead short, sets the air around it alight. With `faultExplosions` on, medium-voltage plant explodes (strength `faultExplosionPower`, 3 by default; TNT is 4).
+
+- Build big plants in stone, brick or concrete, not wood.
+- Keep wool, logs and leaves away from consoles and motors.
+- Put a Circuit Breaker on every feed, and an Earthing Switch on high-voltage gear.
+- Never work on `1 kV` and up while it is live. Isolate it, earth it, prove it dead and get a Permit to Work.
+
+@item irextras:grid_breaker irextras:grid_earthing irextras:lockout_padlock irextras:work_permit
+
+A fire raises a CRITICAL alarm. It clears when the machine is repaired.

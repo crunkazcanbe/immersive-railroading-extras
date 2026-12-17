@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:pid_panel"
+  },
+  "facing=east": {
+   "model": "irextras:pid_panel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:pid_panel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:pid_panel",
+   "y": 270
+  }
+ }
+}

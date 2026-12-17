@@ -1,0 +1,1150 @@
+{
+ "title": "training_simulator",
+ "surfaces": [
+  {
+   "side": "up",
+   "face": 4.0,
+   "title": "SIMULATOR",
+   "controls": [
+    {
+     "id": "s_course",
+     "t": "selector",
+     "u": 29.4,
+     "v": 2.6,
+     "w": 1.8,
+     "h": 1.8,
+     "col": "202020",
+     "label": "COURSE",
+     "pos": [
+      "SIGNALS",
+      "BREAKERS",
+      "TRACTION",
+      "DISPATCH"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 29.4,
+     "v": 1.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "COURSE"
+    },
+    {
+     "id": "s_lvl",
+     "t": "selector",
+     "u": 26.4,
+     "v": 2.6,
+     "w": 1.5,
+     "h": 1.5,
+     "col": "202020",
+     "label": "LEVEL",
+     "pos": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 26.4,
+     "v": 1.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LEVEL"
+    },
+    {
+     "id": "k_inst",
+     "t": "key",
+     "u": 29.4,
+     "v": 6.4,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "c0a040",
+     "label": "INSTRUCTOR",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 29.4,
+     "v": 5.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "INSTRUCTOR"
+    },
+    {
+     "id": "inject",
+     "t": "push",
+     "u": 26.8,
+     "v": 6.4,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "e07010",
+     "label": "INJECT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 26.8,
+     "v": 5.5,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "INJECT"
+    },
+    {
+     "id": "abort",
+     "t": "push",
+     "u": 24.6,
+     "v": 6.4,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "c02020",
+     "label": "ABORT"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 24.6,
+     "v": 5.5,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ABORT"
+    },
+    {
+     "id": "start",
+     "t": "push",
+     "u": 23.6,
+     "v": 2.6,
+     "w": 1.4,
+     "h": 1.4,
+     "col": "1fa34a",
+     "label": "START"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 23.6,
+     "v": 1.5,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "START"
+    },
+    {
+     "id": "r1",
+     "t": "push",
+     "u": 16.0,
+     "v": 2.6,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "2a2e34",
+     "label": "KEY 1"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 16.0,
+     "v": 1.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KEY 1"
+    },
+    {
+     "id": "d_r1",
+     "t": "digits",
+     "u": 16.0,
+     "v": 5.0,
+     "w": 2.8,
+     "h": 0.6,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "r2",
+     "t": "push",
+     "u": 13.0,
+     "v": 2.6,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "2a2e34",
+     "label": "KEY 2"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 1.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KEY 2"
+    },
+    {
+     "id": "d_r2",
+     "t": "digits",
+     "u": 13.0,
+     "v": 5.0,
+     "w": 2.8,
+     "h": 0.6,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "r3",
+     "t": "push",
+     "u": 10.0,
+     "v": 2.6,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "2a2e34",
+     "label": "KEY 3"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.0,
+     "v": 1.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KEY 3"
+    },
+    {
+     "id": "d_r3",
+     "t": "digits",
+     "u": 10.0,
+     "v": 5.0,
+     "w": 2.8,
+     "h": 0.6,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "r4",
+     "t": "push",
+     "u": 7.0,
+     "v": 2.6,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "2a2e34",
+     "label": "KEY 4"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.0,
+     "v": 1.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KEY 4"
+    },
+    {
+     "id": "d_r4",
+     "t": "digits",
+     "u": 7.0,
+     "v": 5.0,
+     "w": 2.8,
+     "h": 0.6,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "r5",
+     "t": "push",
+     "u": 4.0,
+     "v": 2.6,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "2a2e34",
+     "label": "KEY 5"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.0,
+     "v": 1.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KEY 5"
+    },
+    {
+     "id": "d_r5",
+     "t": "digits",
+     "u": 4.0,
+     "v": 5.0,
+     "w": 2.8,
+     "h": 0.6,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "r6",
+     "t": "push",
+     "u": 1.0,
+     "v": 2.6,
+     "w": 1.6,
+     "h": 1.6,
+     "col": "2a2e34",
+     "label": "KEY 6"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.0,
+     "v": 1.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KEY 6"
+    },
+    {
+     "id": "d_r6",
+     "t": "digits",
+     "u": 1.0,
+     "v": 5.0,
+     "w": 2.8,
+     "h": 0.6,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": -10.0,
+     "v": 7.6,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -10.0,
+     "v": 6.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": -12.0,
+     "v": 7.6,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -12.0,
+     "v": 6.8,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": -4.0,
+     "v": 2.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -4.0,
+     "v": 1.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": -5.6,
+     "v": 2.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -5.6,
+     "v": 1.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAINS"
+    },
+    {
+     "id": "run",
+     "t": "lamp",
+     "u": -7.2,
+     "v": 2.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ffb020",
+     "label": "RUN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -7.2,
+     "v": 1.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUN"
+    },
+    {
+     "id": "pass",
+     "t": "lamp",
+     "u": -4.0,
+     "v": 3.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "PASS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -4.0,
+     "v": 3.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PASS"
+    },
+    {
+     "id": "fail",
+     "t": "lamp",
+     "u": -5.6,
+     "v": 3.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ff2020",
+     "label": "FAIL",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -5.6,
+     "v": 3.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FAIL"
+    },
+    {
+     "id": "inst",
+     "t": "lamp",
+     "u": -7.2,
+     "v": 3.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "8ad4ff",
+     "label": "INSTR"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -7.2,
+     "v": 3.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "INSTR"
+    },
+    {
+     "id": "g_time",
+     "t": "gauge",
+     "u": -11.6,
+     "v": 3.2,
+     "w": 2.2,
+     "h": 2.2,
+     "col": "f2f0e6",
+     "label": "TIME",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -11.6,
+     "v": 1.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 9.08,
+   "title": "LESSON",
+   "controls": [
+    {
+     "id": "d_prompt",
+     "t": "digits",
+     "u": 24.0,
+     "v": 23.6,
+     "w": 13.0,
+     "h": 0.9,
+     "col": "ffffff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_task",
+     "t": "digits",
+     "u": 24.0,
+     "v": 22.0,
+     "w": 13.0,
+     "h": 0.8,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_score",
+     "t": "digits",
+     "u": 24.0,
+     "v": 20.4,
+     "w": 13.0,
+     "h": 1.0,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_trainee",
+     "t": "digits",
+     "u": 24.0,
+     "v": 18.8,
+     "w": 13.0,
+     "h": 0.7,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_drive",
+     "t": "digits",
+     "u": 24.0,
+     "v": 17.4,
+     "w": 13.0,
+     "h": 0.7,
+     "col": "e040e0",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 7.98,
+   "title": "SIGNAL",
+   "controls": [
+    {
+     "id": "asp_g",
+     "t": "lamp",
+     "u": 13.2,
+     "v": 22.8,
+     "w": 1.9,
+     "h": 1.9,
+     "col": "30ff60",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.2,
+     "v": 21.5,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "asp_y2",
+     "t": "lamp",
+     "u": 13.2,
+     "v": 20.0,
+     "w": 1.9,
+     "h": 1.9,
+     "col": "ffc020",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.2,
+     "v": 18.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "asp_r",
+     "t": "lamp",
+     "u": 13.2,
+     "v": 17.2,
+     "w": 1.9,
+     "h": 1.9,
+     "col": "ff2020",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.2,
+     "v": 15.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "asp_y1",
+     "t": "lamp",
+     "u": 13.2,
+     "v": 14.4,
+     "w": 1.9,
+     "h": 1.9,
+     "col": "ffc020",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.2,
+     "v": 13.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 8.5,
+   "title": "MIMIC",
+   "controls": [
+    {
+     "id": "la_c",
+     "t": "lamp",
+     "u": 7.7,
+     "v": 22.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "ff2020",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.7,
+     "v": 21.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "la_o",
+     "t": "lamp",
+     "u": 6.3,
+     "v": 22.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "20e040",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.3,
+     "v": 21.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.0,
+     "v": 20.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BKR A"
+    },
+    {
+     "id": "lb_c",
+     "t": "lamp",
+     "u": 3.7,
+     "v": 22.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "ff2020",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.7,
+     "v": 21.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "lb_o",
+     "t": "lamp",
+     "u": 2.3,
+     "v": 22.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "20e040",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.3,
+     "v": 21.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.0,
+     "v": 20.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BKR B"
+    },
+    {
+     "id": "lc_c",
+     "t": "lamp",
+     "u": -0.3,
+     "v": 22.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "ff2020",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -0.3,
+     "v": 21.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "lc_o",
+     "t": "lamp",
+     "u": -1.7,
+     "v": 22.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "20e040",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -1.7,
+     "v": 21.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": ""
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -1.0,
+     "v": 20.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BKR C"
+    },
+    {
+     "id": "lc_t",
+     "t": "lamp",
+     "u": -1.0,
+     "v": 23.8,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ffb020",
+     "label": "TRIP",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -1.0,
+     "v": 23.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TRIP"
+    },
+    {
+     "id": "le",
+     "t": "lamp",
+     "u": -5.0,
+     "v": 22.6,
+     "w": 0.8,
+     "h": 0.8,
+     "col": "f8f8f8",
+     "label": "EARTH"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -5.0,
+     "v": 21.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "EARTH"
+    },
+    {
+     "id": "lf",
+     "t": "lamp",
+     "u": -8.0,
+     "v": 21.5,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ffd040",
+     "label": "FEEDER LIVE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -8.0,
+     "v": 20.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "FEEDER LIVE"
+    },
+    {
+     "id": "l_wa",
+     "t": "lamp",
+     "u": 8.0,
+     "v": 16.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ffffff",
+     "label": "TRAIN A"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 15.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TRAIN A"
+    },
+    {
+     "id": "l_wb",
+     "t": "lamp",
+     "u": -11.0,
+     "v": 19.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ffffff",
+     "label": "TRAIN B"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -11.0,
+     "v": 18.35,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TRAIN B"
+    },
+    {
+     "id": "l_rm",
+     "t": "lamp",
+     "u": -7.0,
+     "v": 15.5,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "30ff60",
+     "label": "ROUTE MAIN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -7.0,
+     "v": 14.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ROUTE MAIN"
+    },
+    {
+     "id": "l_rb",
+     "t": "lamp",
+     "u": -7.0,
+     "v": 17.9,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "30ff60",
+     "label": "ROUTE BRANCH"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -7.0,
+     "v": 17.25,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ROUTE BRANCH"
+    },
+    {
+     "id": "l_pf",
+     "t": "lamp",
+     "u": -2.1,
+     "v": 16.8,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ff2020",
+     "label": "PTS",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -2.1,
+     "v": 16.15,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PTS"
+    },
+    {
+     "id": "l_tc",
+     "t": "lamp",
+     "u": 3.0,
+     "v": 15.5,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "ff2020",
+     "label": "TC",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.0,
+     "v": 14.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TC"
+    },
+    {
+     "id": "l_pa",
+     "t": "lamp",
+     "u": 6.0,
+     "v": 16.6,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "e040e0",
+     "label": "PRIO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.0,
+     "v": 15.95,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PRIO"
+    },
+    {
+     "id": "l_pb",
+     "t": "lamp",
+     "u": -13.0,
+     "v": 19.0,
+     "w": 0.6,
+     "h": 0.6,
+     "col": "e040e0",
+     "label": "PRIO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -13.0,
+     "v": 18.35,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "PRIO"
+    },
+    {
+     "id": "g_spd",
+     "t": "gauge",
+     "u": -12.0,
+     "v": 23.0,
+     "w": 2.6,
+     "h": 2.6,
+     "col": "f2f0e6",
+     "label": "KM/H",
+     "max": 160
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -12.0,
+     "v": 21.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KM/H"
+    },
+    {
+     "id": "l_aws",
+     "t": "lamp",
+     "u": -7.4,
+     "v": 13.2,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ffd020",
+     "label": "AWS",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -7.4,
+     "v": 12.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AWS"
+    },
+    {
+     "id": "l_vig",
+     "t": "lamp",
+     "u": -9.0,
+     "v": 13.2,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ff6020",
+     "label": "DSD",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -9.0,
+     "v": 12.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DSD"
+    },
+    {
+     "id": "l_slip",
+     "t": "lamp",
+     "u": -10.6,
+     "v": 13.2,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ff2020",
+     "label": "SLIP",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -10.6,
+     "v": 12.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SLIP"
+    },
+    {
+     "id": "l_eb",
+     "t": "lamp",
+     "u": -12.2,
+     "v": 13.2,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "ff2020",
+     "label": "EMERG"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -12.2,
+     "v": 12.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "EMERG"
+    }
+   ]
+  }
+ ]
+}

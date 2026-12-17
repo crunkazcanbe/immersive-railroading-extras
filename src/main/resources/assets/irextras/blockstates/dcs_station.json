@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:dcs_station"
+  },
+  "facing=east": {
+   "model": "irextras:dcs_station",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:dcs_station",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:dcs_station",
+   "y": 270
+  }
+ }
+}

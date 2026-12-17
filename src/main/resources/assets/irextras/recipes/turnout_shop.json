@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CRC",
+    "FAF",
+    "MHM"
+  ],
+  "key": {
+    "C": {
+      "item": "irextras:part",
+      "data": 2
+    },
+    "R": {
+      "item": "minecraft:rail"
+    },
+    "F": {
+      "item": "irextras:part",
+      "data": 1
+    },
+    "A": {
+      "item": "minecraft:anvil",
+      "data": 0
+    },
+    "M": {
+      "item": "irextras:part",
+      "data": 3
+    },
+    "H": {
+      "item": "irextras:part",
+      "data": 6
+    }
+  },
+  "result": {
+    "item": "irextras:turnout_shop"
+  }
+}

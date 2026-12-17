@@ -1,0 +1,335 @@
+{
+ "title": "scada_hub",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 9.53,
+   "title": "SCADA SCREENS",
+   "controls": [
+    {
+     "id": "d_plants",
+     "t": "digits",
+     "u": 25.8,
+     "v": 19.2,
+     "w": 9.0,
+     "h": 0.7,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_alm",
+     "t": "digits",
+     "u": 25.8,
+     "v": 17.6,
+     "w": 9.0,
+     "h": 0.7,
+     "col": "ff6040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "d_kw",
+     "t": "digits",
+     "u": -9.8,
+     "v": 19.2,
+     "w": 9.0,
+     "h": 0.7,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_load",
+     "t": "gauge",
+     "u": -9.8,
+     "v": 16.8,
+     "w": 2.0,
+     "h": 2.0,
+     "col": "f2f0e6",
+     "label": "RUNNING %",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -9.8,
+     "v": 15.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RUNNING %"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 10.53,
+   "title": "OVERVIEW",
+   "controls": [
+    {
+     "id": "runL",
+     "t": "tile",
+     "u": 15.8,
+     "v": 27.4,
+     "w": 4.6,
+     "h": 2.0,
+     "col": "30e060",
+     "label": "PLANT RUN"
+    },
+    {
+     "id": "fltL",
+     "t": "tile",
+     "u": 10.6,
+     "v": 27.4,
+     "w": 4.6,
+     "h": 2.0,
+     "col": "ffb020",
+     "label": "FAULT"
+    },
+    {
+     "id": "critL",
+     "t": "tile",
+     "u": 5.4,
+     "v": 27.4,
+     "w": 4.6,
+     "h": 2.0,
+     "col": "ff2020",
+     "label": "CRITICAL"
+    },
+    {
+     "id": "esdL",
+     "t": "tile",
+     "u": 0.2,
+     "v": 27.4,
+     "w": 4.6,
+     "h": 2.0,
+     "col": "ff2020",
+     "label": "PLANT ESD"
+    }
+   ]
+  },
+  {
+   "side": "up",
+   "face": 4.0,
+   "title": "SCADA DESK",
+   "controls": [
+    {
+     "id": "m_esd",
+     "t": "mushroom",
+     "u": 15.5,
+     "v": 8.0,
+     "w": 2.0,
+     "h": 2.0,
+     "col": "d01818",
+     "label": "PLANT ESD"
+    },
+    {
+     "id": "k_eng",
+     "t": "key",
+     "u": 11.8,
+     "v": 8.0,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "c0a040",
+     "label": "KEY",
+     "pos": [
+      "OPERATOR",
+      "ENGINEER"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.8,
+     "v": 7.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KEY"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 9.0,
+     "v": 8.4,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "f0d020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.0,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "sil",
+     "t": "push",
+     "u": 6.8,
+     "v": 8.4,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "505860",
+     "label": "SILENCE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.8,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SILENCE"
+    },
+    {
+     "id": "rstall",
+     "t": "push",
+     "u": 4.6,
+     "v": 8.4,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "2050a0",
+     "label": "RESET ALL"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.6,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "RESET ALL"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 2.4,
+     "v": 8.4,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.4,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 0.2,
+     "v": 8.4,
+     "w": 1.1,
+     "h": 1.1,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 0.2,
+     "v": 7.45,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": -4.0,
+     "v": 8.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -4.0,
+     "v": 7.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": -5.8,
+     "v": 8.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "30e060",
+     "label": "MAINS"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -5.8,
+     "v": 7.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAINS"
+    },
+    {
+     "id": "almL",
+     "t": "lamp",
+     "u": -7.6,
+     "v": 8.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "ff2020",
+     "label": "ALARM",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -7.6,
+     "v": 7.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ALARM"
+    },
+    {
+     "id": "engL",
+     "t": "lamp",
+     "u": -9.4,
+     "v": 8.0,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "8ad4ff",
+     "label": "ENG"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": -9.4,
+     "v": 7.375,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ENG"
+    }
+   ]
+  }
+ ]
+}

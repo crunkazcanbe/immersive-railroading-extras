@@ -1,0 +1,319 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/industry_quarry_big_p1003.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_industry_quarry_big_p3",
+"particle": "irextras:blocks/bb_industry_quarry_big_p3"
+},
+"elements": [
+{
+"__comment": "screen box",
+"from": [
+12.812,
+10.012,
+9.612
+],
+"to": [
+22.388,
+16.388,
+20.388
+],
+"faces": {
+"north": {
+"uv": [
+6.5,
+0.5,
+11.5,
+3.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+6.5,
+0.5,
+11.5,
+3.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0.5,
+7.0,
+6.0,
+10.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0.5,
+7.0,
+6.0,
+10.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+5.5,
+6.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+5.5,
+6.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "screen deck 1",
+"from": [
+12.694,
+11.394,
+9.544
+],
+"to": [
+22.506,
+11.806,
+9.606
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+11.0,
+5.5,
+11.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "screen deck 2",
+"from": [
+12.688,
+12.988,
+9.538
+],
+"to": [
+22.512,
+13.412,
+9.612
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+11.0,
+5.5,
+11.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "screen deck 3",
+"from": [
+12.682,
+14.582,
+9.532
+],
+"to": [
+22.518,
+15.018,
+9.618
+],
+"faces": {
+"north": {
+"uv": [
+0.5,
+11.0,
+5.5,
+11.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "screen label",
+"from": [
+14.0,
+15.0,
+9.5
+],
+"to": [
+21.0,
+16.2,
+9.55
+],
+"faces": {
+"north": {
+"uv": [
+6.5,
+11.0,
+10.0,
+11.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "exciter",
+"from": [
+16.006,
+16.406,
+13.606
+],
+"to": [
+18.994,
+18.394,
+16.394
+],
+"faces": {
+"north": {
+"uv": [
+9.5,
+7.0,
+11.0,
+8.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.5,
+7.0,
+11.0,
+8.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+12.0,
+7.0,
+13.5,
+8.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+12.0,
+7.0,
+13.5,
+8.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+7.0,
+7.0,
+8.5,
+8.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+7.0,
+7.0,
+8.5,
+8.5
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

@@ -23,7 +23,7 @@ public class BlockFreightTerminal extends BlockStationDevice {
         super(loader ? "loading_silo" : "unloading_pit", Material.IRON,
                 loader ? "Overhead loadout: straddles the track and fills the car underneath."
                         : "Bottom-dump pit: empties the car standing over it.",
-                loader ? "Place ONE BLOCK ABOVE the rail · chest or hopper against a leg"
+                loader ? "Place 6 BLOCKS ABOVE the rail (clear of the loading gauge) · chest or hopper against the bin or a leg"
                         : "Place UNDER the rail · chest or hopper against it",
                 "Works on a creeping train · comparator reads the car's fill level");
         this.loader = loader;
@@ -32,9 +32,16 @@ public class BlockFreightTerminal extends BlockStationDevice {
     /** True while a gantry is tearing its own legs down, so the legs don't recurse back. */
     private static boolean demolishing = false;
 
+    /** Rail block to the underside of the bin, blocks: the head 6 up keeps every part of the model
+     *  above AAR Plate F (4.72 m over the rail top), so a box car or a hi-cube passes under it. */
+    public static final int HEAD_ABOVE_RAIL = 6;
+    /** Legs stand this many blocks either side of the track centre: their inner face is 1.8 m out,
+     *  outside the 1.63 m half-width of the loading gauge (the old legs at 1 block stood on the rails). */
+    public static final int LEG_OFFSET = 2;
+
     /**
-     * A loadout gantry straddles the track, so placing the head end builds the two leg columns
-     * beside it down to whatever it is standing on.
+     * A loadout gantry straddles the track: placing the bin builds a walkway beam out to each side
+     * and a leg column down to the ground, clear of the loading gauge.
      */
     @Override
     public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state,
@@ -46,8 +53,14 @@ public class BlockFreightTerminal extends BlockStationDevice {
         }
         EnumFacing f = state.getValue(FACING);
         for (EnumFacing side : new EnumFacing[]{f.rotateY(), f.rotateYCCW()}) {
-            BlockPos leg = pos.offset(side);
-            for (int drop = 0; drop < 8; drop++) {
+            for (int i = 1; i < LEG_OFFSET; i++) {
+                BlockPos beam = pos.offset(side, i);
+                if (world.isAirBlock(beam) || world.getBlockState(beam).getBlock().isReplaceable(world, beam)) {
+                    world.setBlockState(beam, com.dogpound.railmap.proxy.CommonProxy.gantryDeck.getDefaultState(), 3);
+                }
+            }
+            BlockPos leg = pos.offset(side, LEG_OFFSET);
+            for (int drop = 0; drop < 12; drop++) {
                 if (!world.isAirBlock(leg) && !world.getBlockState(leg).getBlock().isReplaceable(world, leg)) {
                     break;
                 }
@@ -55,22 +68,42 @@ public class BlockFreightTerminal extends BlockStationDevice {
                 leg = leg.down();
             }
         }
+        int railBelow = railBelow(world, pos);
+        if (railBelow > 0 && railBelow < HEAD_ABOVE_RAIL && placer instanceof EntityPlayer p) {
+            p.sendStatusMessage(new TextComponentString("\u00a7eToo low: cars will run through the bin. Put it "
+                    + HEAD_ABOVE_RAIL + " blocks above the rail (it is " + railBelow + ")"), false);
+        }
     }
 
-    /** Taking the gantry down takes its legs with it. */
+    /** Blocks down to the first Immersive Railroading rail under the bin, 0 = none within 8. */
+    static int railBelow(World world, BlockPos pos) {
+        for (int d = 1; d <= 8; d++) {
+            net.minecraft.util.ResourceLocation id = world.getBlockState(pos.down(d)).getBlock().getRegistryName();
+            if (id != null && id.getNamespace().equals("immersiverailroading")) return d;
+            if (world.getBlockState(pos.down(d)).isFullCube()) return 0;   // a floor in between: not over the track
+        }
+        return 0;
+    }
+
+    /** Taking the gantry down takes its beams and legs with it (legs 1 out on gantries built before 0.5.2). */
     @Override
     public void breakBlock(World world, BlockPos pos, IBlockState state) {
         if (loader && !demolishing) {
             demolishing = true;
             EnumFacing f = state.getValue(FACING);
             for (EnumFacing side : new EnumFacing[]{f.rotateY(), f.rotateYCCW()}) {
-                BlockPos leg = pos.offset(side);
-                for (int drop = 0; drop < 8; drop++) {
-                    if (world.getBlockState(leg).getBlock() != com.dogpound.railmap.proxy.CommonProxy.gantryLeg) {
-                        break;
+                for (int i = 1; i <= LEG_OFFSET; i++) {
+                    BlockPos b = pos.offset(side, i);
+                    if (world.getBlockState(b).getBlock() == com.dogpound.railmap.proxy.CommonProxy.gantryDeck) {
+                        world.setBlockToAir(b);
                     }
-                    world.setBlockToAir(leg);
-                    leg = leg.down();
+                    for (int drop = 0; drop < 12; drop++) {
+                        if (world.getBlockState(b).getBlock() != com.dogpound.railmap.proxy.CommonProxy.gantryLeg) {
+                            break;
+                        }
+                        world.setBlockToAir(b);
+                        b = b.down();
+                    }
                 }
             }
             demolishing = false;

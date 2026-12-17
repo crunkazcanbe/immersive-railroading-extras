@@ -1,0 +1,405 @@
+@chapter power | Power & Electricity | irextras:grid_transformer | 30
+# Written against the code 2026-12-06: grid/Elec.java, GridData, GridSolver, TileGrid, infra/Supply, depot/Mains,
+# big/BlockBigPort + TileBigPort, wire/Terminal + WireNet, factory TileMachine, ~/bin/wireplan.py ports_plan.
+Every machine in IR Extras runs on real electricity. Not "a power number in a bar", but volts, amps, phases, cables that get hot and breakers that trip.
+
+That sounds scary. It isn't. You only need three ideas to start:
+
+**1. Voltage is a class.** Every network has ONE voltage level, like `480 V 3φ`. Machines are built for a level. Too low and they refuse to run. Too high and they burn up.
+
+**2. Current makes heat.** The more a machine draws, the more amps flow down the cable. A cable too thin for the current heats up, and a cable far too hot burns away.
+
+**3. Every network needs a source, an earth and protection.** No source = no power. No Earthing Switch = the network refuses to go live.
+
+This chapter starts gentle and gets deeper. If you only want your first machine running, jump to [[pw_wiring_tutorial|the wiring tutorial]].
+
+@entry pw_basics | Volts, Amps and Watts | irextras:multimeter
+Think of electricity like water in a pipe.
+
+**Voltage (V)** is the pressure. **Current (A, amps)** is how much flows. **Power (W, watts)** is the work done, and it is roughly volts times amps.
+
+That is why big plants use high voltage. The same power at a higher voltage needs fewer amps, and fewer amps means thinner cables and less heat. A 140 kW machine draws about 190 A at `480 V 3φ`, but only about 6 A at `13.8 kV`.
+
+In IR Extras, energy from other mods converts at a fixed rate: **1 FE per tick = 2 kW**. A machine that eats 70 FE/t is a 140 kW machine.
+
+@page
+Two more words you will see on every screen:
+
+**Power factor (PF)** - how much of the current does useful work. Motors pull extra "magnetising" current that only heats the cables. `1.00` is perfect. A Capacitor Bank improves it.
+
+**Losses** - the cable itself turns some power into heat (I²R). The Multimeter shows the losses and the network efficiency. Long, thin cables waste the most.
+@tip Right-click any grid block or cable with the Multimeter to see V, A, kW, kvar, kVA, PF, Hz, losses and efficiency at that point.
+@item irextras:multimeter
+
+@entry pw_ladder | The Voltage Ladder | irextras:grid_transformer
+These are every voltage level the grid knows. Each network runs at exactly one of them.
+@table Level | Kind | Used for
+@table 12 V DC | DC | control, signals
+@table 24 / 48 V DC | DC | small DC, solar
+@table 120 V AC | 1φ 60 Hz | small gear
+@table 240 V AC | 1φ 60 Hz | workshops
+@table 208 V 3φ | 3φ 60 Hz | small 3φ
+@table 480 V 3φ | 3φ 60 Hz | most machines
+@table 4.16 kV 3φ | 3φ 60 Hz | big mills
+@table 13.8 kV 3φ | 3φ 60 Hz | distribution
+@table 69 kV 3φ | 3φ 60 Hz | transmission
+@page
+Railway traction has its own levels:
+@table Level | Kind | Used for
+@table 600 V DC | DC | trams
+@table 750 V DC | DC | third rail
+@table 1.5 kV DC | DC | beam lines
+@table 3 kV DC | DC | mainline DC
+@table 25 kV 1φ | AC 50 Hz | overhead wire
+
+**How you climb the ladder:** power arrives high (`13.8 kV` or `69 kV`) because it travels far. Power Transformers step it down near the machines. A typical factory feed is `13.8 kV` in, `480 V` out.
+
+**Where machines sit:** most full-size machines want `480 V 3φ`. A few small workshops want `240 V` (the CNC lathe shop, finishing line, upholstery, porcelain works, electronics shop, loco workshop). Heavy steel plant wants `4.16 kV` (BOF, cold galvanising line, forge press, rail mill) or `13.8 kV` (arc furnace, ladle furnace, hot strip mill). The electrolyser wants `750 V DC`.
+@warn A network is ONE level. Tie two sources at different levels together and the network shows VOLTAGE CLASH and goes dead.
+
+@entry pw_acdc | AC, DC, Phases and Hertz | irextras:grid_inverter
+**DC** (direct current) flows one way. Batteries, solar strings, third rail and the 12 V control wire are DC.
+
+**AC** (alternating current) swings back and forth 60 times a second here (`60 Hz`; the 25 kV overhead line is `50 Hz`). AC is easy to transform up and down, which is why the grid is AC.
+
+**Single-phase (1φ)** is one swinging wire pair: 120 V and 240 V. **Three-phase (3φ)** is three wires swinging one third apart. It carries more power on less copper and makes motors turn by themselves. 208 V and up are 3φ.
+
+@page
+What happens with the wrong KIND of supply:
+- A transformer fed DC: "Transformer fed DC". Transformers need AC.
+- An inverter or DC-DC converter fed AC: its input stage is DC only. Put a rectifier first.
+- A rectifier fed DC: it needs AC in.
+- A 3-phase motor on 1φ or DC: it won't start, unless its starter is a VFD.
+- A machine fed AC when built for DC (or the other way round): it simply refuses. No damage.
+
+To cross between AC and DC use these:
+@item irextras:grid_rectifier irextras:grid_inverter irextras:grid_dcdc
+The **Traction Rectifier** makes `600`, `750`, `1500` or `3000 V DC` from AC (VOLT SELECT button). The **Inverter** makes clean 60 Hz AC (480/208/240/120 V) from DC at its back. The **DC-DC Converter** steps one DC voltage to another, for example 48 V up to 750 V, or down to 12 V.
+
+@entry pw_sources | Where Power Comes From | irextras:grid_intake
+A network needs at least one source that has energy stored.
+
+**Grid Intake** - takes RF / FE from ANY mod (a generator, a reactor, a cable) into the railway grid, at its Supply voltage. It stores up to 4,000,000 FE. Its MAIN switch on the panel turns the incomer on and off.
+@warn A brand new Grid Intake supplies 13.8 kV. That is its default. Never let a new intake touch a 480 V machine - step it down first, or change its Supply voltage (choices: 69 kV, 13.8 kV, 4.16 kV, 480 V 3φ, 208 V 3φ, 240 V or 120 V - the last two are a small single-phase service, e.g. for a UPS or a workshop).
+@page
+IR Extras also has its own generators. They feed the grid and can give power to other mods' cables too:
+@item irextras:grid_diesel irextras:grid_turbine irextras:grid_solar irextras:grid_wind irextras:grid_battery
+- **Diesel Generator** - burns diesel, biodiesel, oil or ethanol piped in. Output 480 V, 4.16 kV or 13.8 kV.
+- **Steam Turbine** - turns any mod's steam into power. Same output choices.
+- **Solar Array** - free power in daylight. Its VOLT button cycles 48 V DC, 600 V DC, 1.5 kV DC, 240 V and 480 V.
+- **Wind Turbine** - stronger the higher it stands.
+- **Battery Storage** - stores 10,000,000 FE and gives it back when the sources run dry.
+@tip "No energy - feed RF / FE into the intake" means the network is built right but nothing is putting energy in. Feed the intake from another mod, or start a generator.
+
+@entry pw_generators | Generators and Sync | irextras:grid_diesel
+Diesel sets and steam turbines are real machines with a panel. Press START (in MAN mode) and the set cranks, fires and runs up to speed. It does NOT feed anything until you close its **generator breaker (GCB)**.
+
+**Alone on a dead network:** close the GCB as soon as it reaches speed. "GCB CLOSED onto a dead bus - this set now makes the grid."
+
+**Joining a live network:** two AC sources must swing together, or the shock wrecks things. The panel has a **synchroscope**. Use GOV ▲ / ▼ until the pointer creeps slowly toward 12 o'clock, then close. The sync-check relay blocks the close if the set is more than 20° out of phase or slipping too fast.
+
+@page
+Running on its own, a set slows down when you overload it - the frequency falls. Each set has a kVA **Rating** in its settings (diesel 2000 kVA, turbine 5000 kVA by default). Over 110 % for 5 seconds and it trips. On its own the under-frequency relay trips it at `56.4 Hz`, and every motor on that network drops out with it.
+
+In AUTO mode a set starts itself when the grid runs low. An **Auto Controller** can also start standby sets, shed load and re-close breakers for you.
+@recipe irextras:grid_diesel
+
+@entry pw_cables | Power Cables | irextras:grid_cable
+The Feeder Cable item is really a family of cables. **Sneak + right-click the air** with it to choose the conductor: material, size, cores and insulation. Every cable you lay from that stack is that conductor.
+
+**Material:** Copper is the standard. Aluminium is cheaper but carries only 78 % of the current. Superconductor (HTS) has zero resistance and carries 6x as much.
+
+**Size:** `1` to `300 mm²`. Bigger = more amps.
+
+**Cores:** single core, 2-core DC (+/-), 3-phase + N + PE, 3-phase motor cable, or a copper Busbar.
+
+**Insulation:** sets the highest voltage it may carry. See [[pw_insulation]].
+@recipe irextras:grid_cable
+@page
+Copper current ratings (in air):
+@table mm² | Amps | mm² | Amps
+@table 1 | 19 | 25 | 127
+@table 2.5 | 32 | 50 | 192
+@table 4 | 42 | 95 | 290
+@table 6 | 54 | 150 | 389
+@table 10 | 75 | 300 | 600
+@table 16 | 100 | |
+A Busbar carries about 8 A per mm² of its rating (300 mm² copper bar = 2400 A). The old plain Feeder Cable is 95 mm² copper, 3-phase, MV insulated (290 A).
+@tip The tooltip of every cable shows its rating in amps, its resistance and the voltage it is insulated for.
+
+@entry pw_insulation | Insulation and Flashover | irextras:grid_cable
+Insulation decides the voltage a cable can stand:
+@table Class | Max volts | Max temp
+@table LV | 1 kV | 70 °C
+@table MV | 15 kV | 90 °C
+@table HV | 72.5 kV | 90 °C
+So LV cable is fine up to 750 V DC and 480 V AC. `1.5 kV DC`, `3 kV DC`, `4.16 kV` and `13.8 kV` need MV. `25 kV` and `69 kV` need HV.
+
+A cable on a network above its class **flashes over**: the network shows FLASHOVER and goes dead, and the short circuit is cleared by the nearest breaker upstream (if that breaker is too small for the fault, it is destroyed - see [[pw_breakers]]).
+@warn One cheap LV cable hidden in a 13.8 kV run kills the whole network. Check every piece with the Multimeter.
+
+@entry pw_ampacity | Overload and Hot Cables | irextras:grid_cable
+Every cable has a current rating. Below it, it runs warm. Above it, it heats up - heat goes with the current squared, so 150 % load is more than twice the heat.
+
+The conductor temperature follows the load slowly (about a 12 second lag). The Multimeter shows it: "conductor 64 °C of 70 °C max".
+
+A cable more than 60 °C past its insulation limit **burns through**: the block is gone, a fire starts and the network splits. With the game's 25 °C air that happens at roughly 153 % of rating on LV cable and 139 % on MV / HV cable.
+
+@page
+**The machine's own supply breaker** also watches the cable that feeds it. When a machine draws more than its feeding cable is rated for, its breaker heats up and trips (a little over the rating takes about 10 to 20 seconds; 3x the rating trips at once). The screen says "TRIPPED: overload 420 A on a 290 A feed". Lay a bigger cable, then reset it with the Screwdriver.
+
+Three trips in a row on a depot or industry machine weld its contactor shut (fault `E21`). At 5x its feed it is not a load any more but a dead short: the motor burns out.
+@tip An intake, transformer or breaker touching the machine directly is never the weak link. Only cables (by their ampacity) and converters (by their kVA) limit what a machine may draw.
+
+@entry pw_transformers | Transformers | irextras:grid_transformer
+A Power Transformer joins two networks at two voltages. Its **back** face is the primary (input). **Every other face** is the secondary (output) - except its panel face; nothing connects through a control panel.
+
+In its settings (Screwdriver, right-click):
+- **Rated primary** - what the back is built for. New ones: `13.8 kV`.
+- **Rated secondary** - what it steps to. New ones: `480 V 3φ`.
+- **Rating** - kVA it carries before it overheats (default 5000 kVA).
+
+@page
+Fed more than 15 % above its rated primary, it **flashes over** and the output network goes dead. A transformer has an AVR tap changer (RAISE / LOWER, AVR AUTO) that holds the voltage up under load, and cooling fans (OFF / AUTO / ON). Overloaded, its windings heat and it trips until it cools - add a second transformer or a bigger one.
+@recipe irextras:grid_transformer
+@item irextras:grid_traction irextras:grid_capacitor
+The **Traction Transformer** is the special one: 69 kV or 13.8 kV in, `25 kV 1φ` out for overhead wire. The **Capacitor Bank** smooths rectifier DC (without one, trains get about 70 %) and corrects AC power factor.
+
+@entry pw_substation | The Unit Substation Kit | irextras:substation_kit
+The easiest way down the ladder. Right-click the ground with the kit and it builds a complete, correct **13.8 kV to 480 V substation** in front of you (6 long x 4 wide x 2 high, it needs that much clear space).
+
+It contains: an MV cable with an Earthing Switch and a Surge Arrester, an MV Circuit Breaker with its Protection Relay on top, the Power Transformer (13.8 kV / 480 V), then the LV side with its own Earthing Switch, an LV breaker with its relay, an Energy Meter and the 480 V outgoing cable.
+
+**Feed the FIRST cable from 13.8 kV. Take 480 V from the LAST cable.**
+@recipe irextras:substation_kit
+@tip A new Grid Intake already supplies 13.8 kV. Intake, then the kit, then a cable to your machine: no settings to change at all.
+
+@entry pw_protection | Earthing, Relays and Arresters | irextras:grid_earthing
+Three protection blocks make a network safe enough to go live.
+@item irextras:grid_earthing irextras:grid_relay irextras:grid_arrester irextras:grid_isolator
+**Earthing Switch** - every network needs one (switched ON). Without it: "Not earthed - fit an Earthing Switch". Breakers refuse to close onto an unearthed network. The only exception is the 12 V side of a UPS.
+
+**Protection Relay** - place one touching each Circuit Breaker. A breaker with no relay is blind and will not close. The Protection IED is the advanced relay (overcurrent curves, differential, earth fault, voltage, frequency) and needs 12 V aux power from a UPS.
+
+**Surge Arrester** - sends lightning to earth. Without one, thunderstorms flash over and trip the network.
+
+**Disconnector** - a manual isolating switch for maintenance. NOT for breaking load: open it while current flows and it arcs. Open the breaker first.
+
+@entry pw_breakers | Breakers, Trips and Faults | irextras:grid_breaker
+The Circuit Breaker switches a section on and off. Right-click to close or reset. It opens the network at that point, so everything beyond it goes dead.
+
+Its settings:
+- **Trip rating** - trips when the network draws more than this (default 2000 FE/t = 4 MW).
+- **Breaking capacity** - 10, 25 (default), 40 or 63 kA.
+- **Auto-reclose** - tries closing again by itself.
+- **Redstone** - power opens it, or power closes it.
+
+@page
+**Fault current.** A short circuit (a flashover, a burnt cable) pulls a huge current - the network's prospective fault current. The nearest closed breaker between the fault and the source trips. If that current is bigger than the breaker's breaking capacity, the breaker cannot interrupt it and is **destroyed**.
+
+The Multimeter shows the prospective fault current on any cable, and on a breaker it says plainly whether that breaker will survive. Big transformers and many sources make fault currents bigger - fit 40 or 63 kA breakers near them.
+@warn "BREAKER FAILED ... it is only rated 25 kA" means the fault was bigger than the breaker. Fit a bigger one before you close anything again.
+@recipe irextras:grid_breaker
+See [[faults_overview]] for every fault message.
+
+@entry pw_ups | The 12 V UPS | irextras:grid_ups
+The **12 V Battery Charger / UPS** makes the 12 V DC that control wiring, buttons, gauges, radios and signals run on.
+
+AC goes in at its **back**. 12 V DC comes out of its other faces, from a real lead-acid battery. While the mains is there the charger runs everything and keeps the battery full (13.6 V float). When the mains fails, the battery carries on - signals, buttons and screens keep working until it runs flat. Then the low-voltage disconnect drops the 12 V.
+
+**AC input** setting: 120, 240 (new ones), 208 or 480 V. Match it to what feeds its back - fed much more than that and it fails. Battery: 24, 65 (default), 100 or 200 Ah.
+@recipe irextras:grid_ups
+@page
+Each 12 V device draws about 12 W from it. Its panel shows how many devices it carries and how long the battery would last. BATTERY TEST runs it on battery for 10 seconds to prove the battery. Old batteries lose capacity; a Screwdriver fits a new bank.
+
+You can also make 12 V with a DC-DC Converter set to `12 V DC`. Any 12 V DC network works; anything else on a 12 V wire is overvoltage.
+@tip The 12 V side of a UPS does not need an Earthing Switch.
+
+@entry pw_motors | Electric Motors and Starters | irextras:grid_motor
+The **Electric Motor** is a 3-phase induction motor with its starter built in. START it and its shaft - the **back** face - drives the machine behind it: an IR Extras plant's Drive Coupling, or any mod's FE machine.
+
+Settings: **Rated power** 7.5, 22, 75 (default), 250 or 1000 kW. **Starter** - how hard it hits the grid when it starts:
+@table Starter | Start current | Time
+@table Direct on line | ~6.5x | 3 s
+@table Star-delta | ~2.2x | 6 s
+@table Soft starter | ~3.2x | 5 s
+@table VFD | ~1.1x | 8 s
+@page
+A motor needs a **3-phase AC** network. On 1φ or DC it will not start unless its starter is a VFD.
+
+**Stall:** if the voltage at the motor sags below 75 % while it starts, it stalls and trips. Use a soft starter or VFD, a bigger cable or a bigger transformer. **Low voltage while running** (under 85 %) makes it draw extra current; it trips on overload. Press RESET after an overload trip.
+
+The HAND / OFF / AUTO selector: HAND = START and STOP buttons; AUTO = redstone (or SCADA) runs it.
+@warn Never drive a plant with a motor more than 5x its rating. The gearbox screams, then the plant is wrecked.
+@recipe irextras:grid_motor
+
+@entry pw_inlet_ports | Power Inlet and Control Port | irextras:grid_intake
+Every full-size machine has two **port blocks** side by side on the ground, in a small incoming cabinet at its east side.
+
+**Power Inlet** - the mains. It is marked with the machine's voltage class (120 / 240 V, 480 V 3φ, 4.16 kV, 13.8 kV or 750 V DC). A Grid Intake, cable, breaker or meter touching its outside feeds the machine. Right-click it with an empty hand: "Power Inlet LIVE: 480 V 3φ - marked AC480". Its lamp lights while it is live.
+
+**12 V Control Port** - the low-voltage control bus. The 12 V DC pair and the signal colours land here. Its lamp lights while 12 V is on it.
+
+On a machine with ports, power comes in **only** there. Cables brushing the rest of the frame do nothing.
+
+@page
+**The rule (option B):** a full-size machine runs on its MAINS ALONE. Its built-in control transformer makes its own 12 V, so its own screens and buttons work with nothing else connected.
+
+The Control Port is **optional**. Wire real 12 V to it when you want:
+- external Control Buttons, gauges and screens,
+- remote and redstone control,
+- the control bus (a Control Center console or Data Link seeing the machine).
+These need **real wired 12 V** at the port; the machine's own control transformer does not count.
+@tip Server owners: the config option `bigNeeds12V` (default false) brings back the old rule - machines dead until 12 V reaches their Control Port.
+@page
+**What burns:**
+- **12 V port fed anything but 12 V DC** (24 V, 48 V, mains...) through the wire - the control board burns: `E10` CONTROL BOARD.
+- **Power Inlet fed far above its class** - after a warning ("Open the breaker NOW") the motor winding burns: `E31`. Furnaces, kilns and ovens lose their heater element instead: `E55`.
+- **Wrong kind or too low** - the machine just locks out ("WRONG VOLTAGE", "UNDERVOLTAGE", "needs AC"). No damage.
+@warn Machines built before ports existed keep the old rule: power and 12 V may land on any face of their frame.
+
+@entry pw_burn_rules | How Much Is Too Much | irextras:screwdriver
+The exact rules, by machine family:
+
+**Depot gear and industries** (sawmill, quarry, coal mine, cement works, wheel lathe, train wash...): any AC from `120 V` to `480 V` runs them. DC or under 100 V is "wrong supply", no damage. Over `690 V` (4.16 kV and up) burns them at once - running, the winding goes (`E31`, or `E55` on a kiln) and the fire spreads; idle, the control board goes (`E10`).
+
+**Workshop and process machines** (most of the rest): a level they are not built for but under 1.15x their highest level locks them out. Above 1.15x: a warning after 15 s, burnt out after 30 s. Big plant fed twice its voltage or more goes in 10 s.
+@page
+**Electric factory plants** (Arc Furnace 13.8 kV, Electrolyser 750 V DC, Welding Cell 480 V): under 80 % of their rating they lock out. Above 115 % you get a warning, and about 10 seconds later the welding transformer burns up - or the arc furnace transformer EXPLODES, or the electrolyser's hydrogen ignites. These are real explosions.
+
+**Motor-driven factory plants:** the drive comes from the motor on the coupling, so the plant never sees that voltage. Their Power Inlet only feeds the auxiliaries (control transformer, lamps, screens, brakes). Overvolt that and the control board burns (`E10`).
+
+Repairing any of these is in [[repair_howto]].
+
+@entry pw_repair_short | Burnt Out: The Short Version | irextras:part@2
+1. **Fix the supply first.** Repairing a machine still on the wrong voltage just burns it again.
+2. **Multimeter** on the machine: it names the fault code and the part.
+3. Take the burnt part out: **Screwdriver** for electrical parts (`E10` board, `E21` contactor, `E55` heater), **Signal Wrench** for mechanical ones (`E31` winding, `E42` bearing, `E44` belt).
+4. Fit the new Industrial Part from your hand.
+5. **Screwdriver** again to reset its supply breaker. It runs.
+@item irextras:part@2 irextras:part@18 irextras:part@13 irextras:part@6 irextras:part@9 irextras:part@8
+Full details: [[repair_howto]].
+
+@entry pw_instruments | Meters, Panels and Instruments | irextras:grid_inst_voltmeter
+@item irextras:multimeter irextras:grid_meter irextras:grid_inst_voltmeter irextras:grid_inst_ammeter irextras:grid_inst_screen irextras:grid_inst_lamp
+**Multimeter / Clamp Meter** - right-click any grid block or cable: level, volts (with % of nominal), amps, P, Q, S, PF, Hz, losses, efficiency, prospective fault current, cable load and temperature, insulation (megger) test. On dead plant it records a PROVEN DEAD test. Sneak + right-click: that equipment's history. On a full-size machine it diagnoses breakdowns. More in [[tools_multimeter]].
+
+**Energy Meter** - shows the network's load and energy used, with a comparator output.
+
+**Panel instruments** - Voltmeter, Ammeter, Wattmeter, Var Meter, Power Factor Meter, Frequency Meter, Temperature Gauge, Readout Screen and Status Lamp. Link one to any grid machine or cable with the Signal Wrench, or run a wire colour into the hole in its base. They need 12 V DC like any control gear.
+
+@entry pw_wire | Instrument Wire and Colours | irextras:instrument_wire@1
+**Instrument Wire** is thin signal wire laid on the floor. It comes in 16 colours, and each colour is its own circuit. Right-click a wire run with another colour to lay it alongside in the same block.
+
+The 17th "colour" is the **12 V DC Power Wire** (red + black pair). It feeds meters, screens, buttons, gauge panels, radios and ports.
+@item irextras:instrument_wire@16 irextras:instrument_wire@1 irextras:instrument_wire@14
+@recipe irextras:instrument_wire@16
+@page
+How 12 V finds its way: from the device, the game follows the 12 V wire to the **first grid block it touches** and judges that network. 12 V DC and live = powered. Dead = nothing. Any other voltage = burnt electronics.
+@warn A grid block touching the device itself is ignored - there must be wire in between. But a 12 V wire that touches an intake, a mains cable or a motor anywhere along its run is fed mains and burns everything on it.
+Keep 12 V runs away from AC blocks. The only AC face a 12 V wire may touch is the UPS - and that UPS's 12 V side, not its back.
+
+@entry pw_bus | The Control Bus | irextras:grid_inst_button
+A machine's control terminal can carry ONE **control colour**. Land it by right-clicking the machine's console (or a factory plant's controller) with that colour of Instrument Wire. Same colour again takes it off.
+
+Everything on that colour run can then reach the machine:
+- a **Control Button** works one of its panel buttons,
+- gauges and screens read it,
+- a Control Center console or Data Link sees it on the bus (several machines per colour, like a real multi-drop bus).
+Wire runs through Wire Chase walls, Bundled Cable, and across the world with a Radio Transmitter / Receiver pair.
+@item irextras:grid_inst_button irextras:gauge_panel irextras:grid_tap irextras:wire_chase irextras:radio_transmitter irextras:radio_receiver
+@page
+**Control Button:** it needs 12 V DC (touching the 12 V wire) and the machine's colour (right-click it with that wire colour). Right-click it with a Screwdriver to choose WHICH of the machine's buttons it copies (sneak = backwards). Press it with an **empty hand**.
+@warn Right-clicking a Control Button with any item cycles its control instead of pressing it.
+On a machine with a 12 V Control Port, the bus only goes in through that port, and only while real 12 V is wired to it. The **Grid Tap** puts a point of the power grid onto a colour, so Gauge Panels can read it over wire.
+
+@entry pw_wiring_tutorial | Tutorial: Wiring a Machine | irextras:sawmill
+This is how the developers wire every one of the 88 machines. Follow it for yours.
+
+**Step 1 - Find the ports.** Walk round the machine to its incoming cabinet. Right-click both port blocks empty-handed. The Power Inlet tells you its class, for example "marked AC480".
+
+**Step 2 - Get that voltage.** Either:
+- a **Grid Intake** set to that level, placed right against the Power Inlet's outside face, or
+- a new intake (13.8 kV) into a **Unit Substation Kit**, and a 480 V cable from the kit to the inlet.
+@page
+**Step 3 - Earth it.** Put an **Earthing Switch** beside the intake (beside, not on top - the intake is 2 blocks tall). Its panel faces away; nothing connects through a panel face.
+
+**Step 4 - Energy.** Feed the intake RF / FE from another mod, or use a generator instead.
+
+**Step 5 - Check.** Right-click the Power Inlet: "Power Inlet LIVE". The machine's own screen should show its supply. Press START on the machine. Done - option B means that is all a machine needs.
+@tip Keep the intake touching the inlet. A long cable must be rated for the machine's current (see [[pw_ampacity]]).
+@page
+**Step 6 (optional) - 12 V control.** From the Control Port's **free end** - the face that does NOT sit next to the Power Inlet and its intake - lay two blocks of **12 V Power Wire** leading away from the intake, and lay **orange** Instrument Wire into the same blocks. Never start the wire on the face beside the intake: a 12 V wire touching the intake is fed mains and burns the machine's control board (E10). At the end of the wire put a **UPS** with its back away from the wire. Feed the UPS back from its own small intake (place the intake FIRST, turn its MAIN SWITCH off, sneak-right-click it with the Signal Wrench and set Supply voltage to 240 V AC, then MAIN back on - a new intake is 13.8 kV and burns a UPS out) with an Earthing Switch, and set the UPS AC input to 240 V to match.
+
+**Step 7 (optional) - control colour.** Right-click the machine's console (factory plants: the controller) with orange wire.
+
+**Step 8 (optional) - a button.** Place a **Control Button** touching the wire. Right-click it with orange wire, pick its control with the Screwdriver (for example START), and press it empty-handed.
+@page
+**Factory plants with a Drive Coupling** need one more thing: an **Electric Motor** with its back against the coupling, fed from the side (never through the shaft end) by its own 480 V intake and Earthing Switch. START the motor on its panel, then START the plant.
+
+**Worked example - the Sawmill (factory plant).** It is rated 70 FE/t = **140 kW**, and its Power Inlet is marked `480 V 3φ` (that feeds its control transformer, lamps and screens). The drive is a **250 kW** motor on the coupling - 1.8x the plant, safely under the 5x limit.
+
+A 250 kW motor at 480 V draws up to about 380 A. Direct on line it pulls ~6.5x that for 3 seconds, so put its intake right against it, or use a short 150 mm² copper (389 A) or bigger cable, and give it a star-delta or soft starter so the sag doesn't stall it.
+@page
+Sawmill checklist:
+- Intake at `480 V` against the Power Inlet + Earthing Switch beside it.
+- Motor (250 kW, star-delta) on the Drive Coupling, back to the coupling, its own 480 V intake + earth.
+- START the motor, then START the plant. Logs in, planks and sawdust out.
+- Optional: UPS + 12 V/orange wire to the Control Port + a Control Button set to START.
+
+The plain **Sawmill** industry (not the factory plant) is simpler: no motor, any AC 120-480 V at its inlet. Never 4.16 kV or more - it burns.
+More on building plants: [[factory_building]] and [[machines_intro]].
+@item irextras:sawmill irextras:industry_sawmill irextras:grid_intake irextras:grid_earthing irextras:grid_motor irextras:grid_ups
+
+@entry pw_traction | Traction Power | irextras:grid_traction
+Trains have their own supply chain. A train only gets power through a complete, correctly built chain.
+@item irextras:grid_traction irextras:grid_rectifier irextras:grid_feeder irextras:grid_capacitor
+**Overhead wire:** intake (69 or 13.8 kV) into a **Traction Transformer** (back = primary), `25 kV 1φ 50 Hz` out to a **Track Feeder** clamped beside the line. Cables on that side must be HV insulated.
+
+**Third rail and beams:** AC into a **Traction Rectifier** (new ones expect 4.16 kV at the back), DC out at 600, 750, 1500 or 3000 V to a Track Feeder. Add a Capacitor Bank or trains get only about 70 % from rough DC. 1.5 kV and 3 kV DC need MV cable.
+
+One FE/t to a train is 2 kW: a train pulling 2,000 FE/t is a 4 MW electric locomotive.
+
+@entry pw_permits | High Voltage and Permits | irextras:lockout_padlock
+Plant at **1 kV and above** is high-voltage plant. With the Permit to Work rule on (config `permitToWork`, default true), changing its settings, repairing or overhauling it needs an ISSUED permit in your inventory. Working on it live zaps you.
+
+That includes a new Power Transformer (13.8 kV primary). This is why the Substation Kit route needs no settings changes. UPS units and 480 V-and-below gear need no permit. One exception: a **Grid Intake with its MAIN SWITCH OFF** - the service is open at the utility side, so you may set its Supply voltage (for example down to 240 V) without a permit. Switch MAIN off, change it, switch MAIN back on.
+
+@page
+The procedure, in order:
+1. **Isolate** - open every breaker / disconnector into the section; switch sources off.
+2. **Earth** - close an Earthing Switch with its Role set to maintenance.
+3. **Prove dead** - test it with the Multimeter.
+4. **Lock off** - a Lockout Padlock on every isolation point and the earth, keys into the Permit Board's key safe.
+Then the **Permit-to-Work Board** issues the permit. Hand it back (CANCEL) when you are done.
+@item irextras:lockout_padlock irextras:permit_board irextras:work_permit irextras:screwdriver
+@tip Creative players can sneak to skip the permit.
+
+@entry pw_cabinets | Cabinets, MCBs and Fuses | irextras:cartridge_fuse
+Many machines have a cabinet whose doors really swing open. Inside are **MCBs** (small breakers: ON, OFF or tripped) and **fuse carriers**, one per function:
+- **ctl** - the 12 V control supply. Off = the machine fails safe.
+- **main** - the mains supply. Off = "isolated at its cabinet main MCB / fuse".
+- **scr** - the screens.
+- **out** - a grid machine's DC output or battery.
+A function is live only with its MCB ON and its fuse fitted and healthy. After a fault a fuse blows: pull the carrier, fit a new **Cartridge Fuse**, close the MCB.
+@recipe irextras:cartridge_fuse
+
+@entry pw_troubleshoot | Quick Troubleshooting | irextras:multimeter
+@table Message | Do this
+@table No energy | feed the intake
+@table Not earthed | Earthing Switch
+@table VOLTAGE CLASH | split networks
+@table FLASHOVER | better insulation
+@table no Relay | Protection Relay
+@table OVERHEATED | more transformers
+@table WRONG VOLTAGE | right level
+@table TRIPPED | bigger cable, reset
+@table BURNT OUT | fix supply, repair
+@page
+"Converter's primary side (back) isn't connected" - feed the BACK of the transformer, not its side.
+
+"Upstream: ..." - the problem is on the network feeding this one; follow it back.
+
+"12 V Control Port DEAD" - only matters for external buttons and the bus. Lay the 12 V pair from a UPS.
+
+Every fault and its cure: [[faults_overview]]. Where electricity fits in your game: [[progression_overview]].

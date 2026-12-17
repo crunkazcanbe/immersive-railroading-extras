@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/derail_device_on",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-4.5, 2.5, 0], "scale": [0.625, 0.625, 0.625]}}
+}

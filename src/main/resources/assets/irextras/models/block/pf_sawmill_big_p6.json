@@ -1,0 +1,80 @@
+{
+"credit": "IR Extras - finished in Blockbench: tools/bbmodels/pf_sawmill_big_p6.bbmodel",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_pf_sawmill_big_p6",
+"particle": "irextras:blocks/bb_pf_sawmill_big_p6"
+},
+"elements": [
+{
+"__comment": "board on the outfeed",
+"from": [
+-0.988,
+1.862,
+7.412
+],
+"to": [
+4.988,
+2.188,
+8.988
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+1.0,
+15.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+1.0,
+5.0,
+3.0,
+6.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+1.0,
+15.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+1.0,
+5.0,
+3.0,
+6.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+7.0,
+3.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+7.0,
+3.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"_zf": true
+}

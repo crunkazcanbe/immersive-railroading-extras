@@ -20,7 +20,9 @@ import java.util.Map;
  * The station public-address speaker. When a train calls at the station this speaker belongs to,
  * it plays the two-tone chime and reads the announcement to everyone on the platform.
  */
-public class TilePaSpeaker extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TilePaSpeaker extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- working controls (requested feature): LINE lamp = 12 V and a station to speak for; TEST makes an announcement
     private final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();
     @Override public com.dogpound.railmap.controls.ControlState controls() { return ctl; }

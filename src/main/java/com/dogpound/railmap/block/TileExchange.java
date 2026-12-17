@@ -151,7 +151,7 @@ public class TileExchange extends TileFurniture {
                 if (h.isEmpty()) return "§7Hold the goods you want to sell";
                 MarketData.Price q = md.of(h);
                 if (q == null) return "§7The exchange doesn't deal in that";
-                long got = q.bid() * h.getCount();
+                long got = Math.round(q.bid() * h.getCount() * com.dogpound.railmap.qm8.Cert.factor(h));   // batch 8 F: certified grade premium / rejected = scrap price
                 if (!Coins.pay(p, got, "Sold " + h.getCount() + " " + h.getDisplayName())) return "§cThe bank isn't there (Pride Realms not installed)";
                 md.sold(h, h.getCount());
                 String what = h.getCount() + " " + h.getDisplayName();

@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/annunciator"
+ "parent": "irextras:block/annunciator",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.25, -2, 0], "scale": [0.45, 0.45, 0.45]}}
 }

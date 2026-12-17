@@ -54,9 +54,9 @@ public class TileRtu extends SafetyTile {
         r.aService = ctl.get("s_a") == 0;
         r.bService = ctl.get("s_b") == 0;
         r.prefer = ctl.get("s_pref") == 0 ? 1 : 2;
-        r.cpuOk = powered() && now >= rebootUntil && !Comms.cut(world, "CPU", me);
+        r.cpuOk = powered() && now >= rebootUntil && !Comms.cut(world, "CPU", me) && com.dogpound.railmap.net7.Net7.ctrlDown(world, pos) == null;   // batch 7 G: redundant controllers / SOC
         // link A: fibre
-        r.aUp = r.cpuOk && r.aService && !Comms.cut(world, "A", me);
+        r.aUp = r.cpuOk && r.aService && !Comms.cut(world, "A", me) && com.dogpound.railmap.net7.Net7.cut(world, pos) == null;   // batch 7 G: patch cabinet / switch / SOC isolation
         // link B: radio through a healthy mast in range
         TileRadioMast mast = null;
         double md = Double.MAX_VALUE;

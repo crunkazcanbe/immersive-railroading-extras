@@ -1,7 +1,324 @@
 {
- "parent": "irextras:block/cable_side_med",
- "textures": {
-  "jacket": "irextras:blocks/cable_busbar",
-  "particle": "irextras:blocks/cable_busbar"
- }
+"format_version": "1.21.11",
+"credit": "Made with Blockbench",
+"textures": {
+"0": "irextras:blocks/cable_busbar",
+"1": "irextras:blocks/cable_fit_galv",
+"3": "irextras:blocks/cable_fit_brass",
+"particle": "irextras:blocks/cable_busbar"
+},
+"elements": [
+{
+"name": "trunking",
+"from": [
+6,
+0,
+0
+],
+"to": [
+10,
+4,
+7
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+3,
+3
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0,
+0,
+6.5,
+3
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+0,
+0,
+3,
+3
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0,
+0,
+6.5,
+3
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0,
+0,
+3,
+6.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0,
+0,
+3,
+6.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"name": "trunking seam",
+"from": [
+6,
+1,
+0
+],
+"to": [
+10,
+2,
+7
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+3.2,
+0.3
+],
+"texture": "#1"
+},
+"east": {
+"uv": [
+0,
+0,
+6.5,
+0.3
+],
+"texture": "#1"
+},
+"south": {
+"uv": [
+0,
+0,
+3.2,
+0.3
+],
+"texture": "#1"
+},
+"west": {
+"uv": [
+0,
+0,
+6.5,
+0.3
+],
+"texture": "#1"
+},
+"up": {
+"uv": [
+0,
+0,
+3.2,
+6.5
+],
+"texture": "#1"
+},
+"down": {
+"uv": [
+0,
+0,
+3.2,
+6.5
+],
+"texture": "#1"
+}
+}
+},
+{
+"name": "trunking flange",
+"from": [
+6,
+0,
+1
+],
+"to": [
+10,
+5,
+2
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+4,
+4
+],
+"texture": "#1"
+},
+"east": {
+"uv": [
+0,
+0,
+0.6,
+4
+],
+"texture": "#1"
+},
+"south": {
+"uv": [
+0,
+0,
+4,
+4
+],
+"texture": "#1"
+},
+"west": {
+"uv": [
+0,
+0,
+0.6,
+4
+],
+"texture": "#1"
+},
+"up": {
+"uv": [
+0,
+0,
+4,
+0.6
+],
+"texture": "#1"
+},
+"down": {
+"uv": [
+0,
+0,
+4,
+0.6
+],
+"texture": "#1"
+}
+}
+},
+{
+"name": "hanger foot",
+"from": [
+5,
+-1,
+2
+],
+"to": [
+11,
+0,
+4
+],
+"rotation": {
+"angle": 0,
+"axis": "y",
+"origin": [
+8,
+8,
+8
+]
+},
+"faces": {
+"north": {
+"uv": [
+0,
+0,
+4.6,
+0.4
+],
+"texture": "#1"
+},
+"east": {
+"uv": [
+0,
+0,
+1,
+0.4
+],
+"texture": "#1"
+},
+"south": {
+"uv": [
+0,
+0,
+4.6,
+0.4
+],
+"texture": "#1"
+},
+"west": {
+"uv": [
+0,
+0,
+1,
+0.4
+],
+"texture": "#1"
+},
+"up": {
+"uv": [
+0,
+0,
+4.6,
+1
+],
+"texture": "#1"
+},
+"down": {
+"uv": [
+0,
+0,
+4.6,
+1
+],
+"texture": "#1"
+}
+}
+}
+]
 }

@@ -71,11 +71,14 @@ public final class Voice {
      * speak text at a PA speaker. delayMs: let the chime finish first. Several speakers of one station saying the
      * same thing at once all speak (the real platform echo), but only the 4 nearest the player.
      */
-    public static void speak(BlockPos pos, String text, int delayMs, float volume) {
+    public static void speak(BlockPos pos, String text, int delayMs, float volume) { speak(pos, text, delayMs, volume, null, 80); }
+
+    /** voice: force one library (the US radio gear talks with the American "lj" voice); null = the player's setting */
+    public static void speak(BlockPos pos, String text, int delayMs, float volume, String voice, int earshot) {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.player == null || text == null || text.isEmpty()) return;
-        if (mc.player.getDistanceSqToCenter(pos) > 80 * 80) return;
-        String v = SoundConfig.voiceName == null || SoundConfig.voiceName.isEmpty() ? "cori" : SoundConfig.voiceName;
+        if (mc.player.getDistanceSqToCenter(pos) > (double) earshot * earshot) return;
+        String v = voice != null ? voice : SoundConfig.voiceName == null || SoundConfig.voiceName.isEmpty() ? "cori" : SoundConfig.voiceName;
         if (lib(v).isEmpty()) v = "cori";
         Map<String, Integer> lib = lib(v);
         if (lib.isEmpty()) return;

@@ -1,0 +1,178 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/pf_lathe_cnc_big_p1003.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_pf_lathe_cnc_big_p3",
+"particle": "irextras:blocks/bb_pf_lathe_cnc_big_p3"
+},
+"elements": [
+{
+"__comment": "panel being routed",
+"from": [
+1.012,
+5.912,
+7.012
+],
+"to": [
+9.588,
+6.388,
+13.388
+],
+"faces": {
+"north": {
+"uv": [
+9.5,
+0.5,
+14.0,
+1.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.5,
+0.5,
+14.0,
+1.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0.5,
+4.5,
+3.5,
+5.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0.5,
+4.5,
+3.5,
+5.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+5.0,
+3.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+5.0,
+3.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "raised field",
+"from": [
+2.982,
+6.382,
+8.782
+],
+"to": [
+7.618,
+6.518,
+11.618
+],
+"faces": {
+"up": {
+"uv": [
+6.0,
+0.5,
+8.5,
+2.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

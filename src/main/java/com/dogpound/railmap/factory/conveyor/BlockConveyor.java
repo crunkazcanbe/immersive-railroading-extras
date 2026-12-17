@@ -114,6 +114,7 @@ public class BlockConveyor extends Block implements ITileEntityProvider {
         return getDefaultState().withProperty(FACING, placer.getHorizontalFacing());
     }
     @Override @SuppressWarnings("deprecation") public AxisAlignedBB getBoundingBox(IBlockState s, IBlockAccess w, BlockPos p) {
+        if (w.getBlockState(p.up()).getBlock() instanceof BlockBeltTunnel) return FULL_BLOCK_AABB;   // the tunnel's walls stand on the belt
         return slope(w, p, s.getValue(FACING)) == Shape.STRAIGHT ? BOX : RAMP;
     }
     @Override @SuppressWarnings("deprecation") public boolean isOpaqueCube(IBlockState s) { return false; }
@@ -123,6 +124,8 @@ public class BlockConveyor extends Block implements ITileEntityProvider {
     @Override
     public boolean onBlockActivated(World w, BlockPos p, IBlockState s, EntityPlayer pl, EnumHand hand, EnumFacing side, float hx, float hy, float hz) {
         ItemStack h = pl.getHeldItem(hand);
+        if (hy > 6 / 16f && side != EnumFacing.DOWN && w.getBlockState(p.up()).getBlock() instanceof BlockBeltTunnel tn)   // a click on the tunnel's wall
+            return tn.onBlockActivated(w, p.up(), w.getBlockState(p.up()), pl, hand, side, hx, hy, hz);
         if (h.getItem() instanceof com.dogpound.railmap.wire.ItemWire && w.getTileEntity(p) instanceof TileConveyor c) {   // land a control wire on its terminal
             if (!w.isRemote) pl.sendStatusMessage(new net.minecraft.util.text.TextComponentString(com.dogpound.railmap.wire.WireNet.landWire(c, com.dogpound.railmap.wire.ItemWire.colour(h))), true);
             return true;

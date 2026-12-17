@@ -1,0 +1,367 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/engine_works_big_p1001.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_engine_works_big_p1",
+"particle": "irextras:blocks/bb_engine_works_big_p1"
+},
+"elements": [
+{
+"__comment": "block on mill oil pan",
+"from": [
+22.807714,
+3.007714,
+8.207714
+],
+"to": [
+31.347286,
+4.132286,
+12.372286
+],
+"faces": {
+"north": {
+"uv": [
+3.5,
+3.5,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+3.5,
+3.5,
+8.0,
+4.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+9.0,
+3.5,
+11.0,
+4.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+9.0,
+3.5,
+11.0,
+4.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+5.0,
+2.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "block on mill crankcase",
+"from": [
+23.012,
+4.152,
+8.512
+],
+"to": [
+31.143,
+6.408,
+12.068
+],
+"faces": {
+"north": {
+"uv": [
+11.0,
+0.5,
+15.0,
+1.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+11.0,
+0.5,
+15.0,
+1.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+0.5,
+3.5,
+2.5,
+4.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+0.5,
+3.5,
+2.5,
+4.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+6.0,
+0.5,
+10.0,
+2.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+6.0,
+0.5,
+10.0,
+2.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "block on mill handhole cover",
+"from": [
+23.994857,
+4.324857,
+8.444857
+],
+"to": [
+24.670143,
+5.475143,
+8.505143
+],
+"faces": {
+"north": {
+"uv": [
+12.0,
+3.5,
+12.5,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "block on mill handhole cover",
+"from": [
+25.083071,
+4.320571,
+8.440571
+],
+"to": [
+25.766929,
+5.479429,
+8.509429
+],
+"faces": {
+"north": {
+"uv": [
+12.0,
+3.5,
+12.5,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "block on mill handhole cover",
+"from": [
+26.188429,
+4.333429,
+8.453429
+],
+"to": [
+26.846571,
+5.466571,
+8.496571
+],
+"faces": {
+"north": {
+"uv": [
+12.0,
+3.5,
+12.5,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "block on mill handhole cover",
+"from": [
+27.263786,
+4.316286,
+8.436286
+],
+"to": [
+27.956214,
+5.483714,
+8.513714
+],
+"faces": {
+"north": {
+"uv": [
+12.0,
+3.5,
+12.5,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "block on mill handhole cover",
+"from": [
+28.352,
+4.312,
+8.432
+],
+"to": [
+29.053,
+5.488,
+8.518
+],
+"faces": {
+"north": {
+"uv": [
+12.0,
+3.5,
+12.5,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "block on mill handhole cover",
+"from": [
+29.461643,
+4.329143,
+8.449143
+],
+"to": [
+30.128357,
+5.470857,
+8.500857
+],
+"faces": {
+"north": {
+"uv": [
+12.0,
+3.5,
+12.5,
+4.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

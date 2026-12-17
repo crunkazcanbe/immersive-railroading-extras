@@ -25,7 +25,8 @@ import java.util.*;
 final class SigC {
     private SigC() {}
 
-    static final String[] PANEL = {"panel_button", "panel_switch", "panel_lamp", "panel_gauge", "panel_mimic"};
+    static final String[] PANEL = {"panel_button", "panel_switch", "panel_lamp", "panel_gauge", "panel_mimic",
+            "panel_lever", "panel_selector", "panel_key", "panel_estop", "panel_knob", "panel_display"};   // 12-10 overhaul: 6 more parts
 
     static List<Block> blocks() {
         List<Block> l = new ArrayList<>();
@@ -39,7 +40,13 @@ final class SigC {
                 {"Panel turn switch: sets the device / channel / points it is bound to", "Signal Wrench: pick a device, click it. NEXT: which control / channel"},
                 {"Panel indication lamps: red = on / occupied / at danger, green = off", "Signal Wrench: pick a device, click it. NEXT: which control"},
                 {"Panel gauge: reads the bound device's value, range selector", "Signal Wrench: pick a device, click it. NEXT: which control"},
-                {"Panel mimic tile: a piece of miniature track diagram", "Shape selector; bind a track circuit / axle section / switch / signal: red occupied, white route set"}};
+                {"Panel mimic tile: a piece of miniature track diagram", "Shape selector; bind a track circuit / axle section / switch / signal: red occupied, white route set"},
+                {"Panel lever: a big ON / OFF handle that stays where you put it", "Sneak + right-click: bind to a channel / variable, or Signal Wrench a device"},
+                {"Panel 3-position selector: OFF / HAND / AUTO (0 / 1 / 2)", "Sneak + right-click: bind to a variable (gets 0-2) or channel (on unless OFF)"},
+                {"Panel key switch: OFF / ON, the key stays in", "Sneak + right-click: bind to a channel / variable, or Signal Wrench a device"},
+                {"Panel emergency stop: latching red mushroom, push to stop, push again to release", "Sneak + right-click: bind to a channel / variable; Signal Wrench a machine's E-stop"},
+                {"Panel setpoint knob: - / + by 1, 10 or 100 into a variable", "Sneak + right-click: bind to a variable; the Logic Controller reads it"},
+                {"Panel digital readout: shows a variable, channel, machine value or any expression", "Sneak + right-click: bind it, e.g. @x,y,z.kw or trains"}};
         for (int i = 0; i < PANEL.length; i++)
             l.add(new SafetyBlock(PANEL[i], TilePanelElement::new, new double[]{0, 0, 13, 16, 16, 16}, tips[i][0], tips[i][1] + ". 12 V through the panel"));
         return l;

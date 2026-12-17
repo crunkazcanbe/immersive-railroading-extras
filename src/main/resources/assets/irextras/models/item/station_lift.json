@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/station_lift"
+ "parent": "irextras:block/station_lift",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [1.172, -3.75, 0], "scale": [0.422, 0.422, 0.422]}}
 }

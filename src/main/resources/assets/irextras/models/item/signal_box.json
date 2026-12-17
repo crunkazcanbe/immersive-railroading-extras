@@ -1,1 +1,3 @@
-{"parent": "irextras:block/signal_box"}
+{"parent": "irextras:block/signal_box",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [1.184, -2.368, 0], "scale": [0.493, 0.493, 0.493]}}
+}

@@ -23,7 +23,9 @@ import java.util.List;
  * platform), dwell, closing chime + warning beeps, doors close, the platform screen doors follow, the train is held
  * until every door is shut, and a redstone signal tells you what's happening. Everything is programmable.
  */
-public class TileStationDoors extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileStationDoors extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- working controls (requested feature): OPEN / CLOSE work the real doors, the MODE key picks AUTO (doors run
     // themselves), MAN (they open and close only on the buttons) or LOCK (kept shut); the E-stop freezes the sequence and
     // holds the train; lamps, beacon and screen show the real phase.

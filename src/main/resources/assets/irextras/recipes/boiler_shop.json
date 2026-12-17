@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HAH",
+    "FCF",
+    "PBP"
+  ],
+  "key": {
+    "H": {
+      "item": "irextras:part",
+      "data": 4
+    },
+    "A": {
+      "item": "minecraft:anvil",
+      "data": 0
+    },
+    "F": {
+      "item": "irextras:part",
+      "data": 1
+    },
+    "C": {
+      "item": "irextras:part",
+      "data": 2
+    },
+    "P": {
+      "item": "irextras:part",
+      "data": 0
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "item": "irextras:boiler_shop"
+  }
+}

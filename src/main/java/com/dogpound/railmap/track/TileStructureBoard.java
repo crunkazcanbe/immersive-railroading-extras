@@ -100,7 +100,7 @@ public class TileStructureBoard extends TrackGear {
         return "condition " + Math.round(cond) + "% · RA " + rating() + " t" + (limit() > 0 ? " · TSR " + limit() : "") + (hazard.isEmpty() ? "" : " · " + hazard) + (overdue() ? " · EXAM OVERDUE" : "");
     }
     @Override public int wiredLamp() { return !powered() || !hazard.isEmpty() || cond < 20 ? 3 : limit() > 0 || overdue() ? 2 : 1; }
-    @Override public void gearInfo(Map<String, Object> m) { m.put("kind", KINDS[kind()]); m.put("condition", Math.round(cond)); m.put("axleRatingT", rating()); m.put("clearanceH", clearH); m.put("hazard", hazard); m.put("overloads", overloads); m.put("crossings", crossings); }
+    @Override public void gearInfo(Map<String, Object> m) { m.put("kind", KINDS[kind()]); m.put("condition", Math.round(cond)); m.put("axleRatingT", rating()); m.put("clearanceH", clearH); m.put("hazard", hazard); m.put("overloads", overloads); m.put("crossings", crossings); m.put("defects", defects.size()); }
 
     @Override
     public String link(String control, BlockPos pick, EntityPlayer who) {
@@ -357,6 +357,26 @@ public class TileStructureBoard extends TrackGear {
         };
     }
 
+    // ---- batch 7 K #45 bridge inspection winch (trk7.TileBridgeWinch): reads the span, files its findings here ----------
+    /** defects recorded by the last under-deck inspection (newest first) */
+    private final List<String> defects = new ArrayList<>();
+    public boolean spanLinked() { return linked(); }
+    public BlockPos endA() { return a == 0 ? null : BlockPos.fromLong(a); }
+    public BlockPos endB() { return b == 0 ? null : BlockPos.fromLong(b); }
+    public float condition() { return cond; }
+    public String kindName() { return KINDS[kind()]; }
+    public String matName() { return MATS[mat()]; }
+    public List<String> defects() { return Collections.unmodifiableList(defects); }
+    /** a full under-deck inspection: counts as the examination (complete = enough of the span seen), files the defects, raises a work order on severe ones */
+    public void inspectionReport(String by, List<String> found, boolean complete, boolean severe) {
+        defects.clear(); defects.addAll(found);
+        while (defects.size() > 24) defects.remove(defects.size() - 1);
+        if (complete) exam(by);
+        else Recorder.event(world, "STRUCTURE " + KINDS[kind()] + " " + id() + ": PARTIAL inspection by " + by + " - " + found.size() + " defect(s) filed, examination NOT credited");
+        if (severe && !wo) { wo = true; woAt = world.getTotalWorldTime(); AlarmManager.get(world).raise(world, "struct:" + pos.toLong() + ":wo", AlarmManager.Cat.GENERAL, AlarmManager.Sev.INFO, "WORK ORDER: repair " + wiredName() + " - severe defects found by inspection", pos, true); }
+        markDirty();
+    }
+
     /** SafetyHolds: a hazard (or a closed structure) holds every signal into it */
     void holds(Map<Long, String> hold, List<Object[]> zones) {
         if (!linked() || hazard.isEmpty() && cond >= 10) return;
@@ -375,11 +395,13 @@ public class TileStructureBoard extends TrackGear {
     protected void save(NBTTagCompound t) {
         t.setLong("a", a); t.setLong("b", b); t.setDouble("cH", clearH); t.setDouble("cW", clearW); t.setFloat("cond", cond); t.setFloat("seen", seenCond);
         t.setLong("exam", examAt); t.setLong("woAt", woAt); t.setBoolean("wo", wo); t.setInteger("ovl", overloads); t.setInteger("xs", crossings); t.setString("last", last);
+        t.setString("defects", String.join("\n", defects));
     }
 
     @Override
     protected void load(NBTTagCompound t) {
         a = t.getLong("a"); b = t.getLong("b"); clearH = t.getDouble("cH"); clearW = t.getDouble("cW"); cond = t.hasKey("cond") ? t.getFloat("cond") : 100; seenCond = t.getFloat("seen");
         examAt = t.getLong("exam"); woAt = t.getLong("woAt"); wo = t.getBoolean("wo"); overloads = t.getInteger("ovl"); crossings = t.getInteger("xs"); last = t.getString("last");
+        defects.clear(); for (String d : t.getString("defects").split("\n")) if (!d.isEmpty()) defects.add(d);
     }
 }

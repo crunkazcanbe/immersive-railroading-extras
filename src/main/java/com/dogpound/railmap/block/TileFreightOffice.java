@@ -31,7 +31,9 @@ import java.util.Map;
  * LATE loads and the printer, and the earned / waiting-pay readouts; the phone calls the yard master for a report.
  * Screens, printer and buttons run on 12 V; the key is mechanical.
  */
-public class TileFreightOffice extends TileEntity implements ITickable, IControlled, IWiredGear, IFurniture {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileFreightOffice extends TileEntity implements ITickable, IControlled, IWiredGear, IFurniture, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- storage (requested feature)
     public static final String[] STORE_IDS = {"dl1", "dl2", "dl3", "dr1", "dr2", "dr3", "fc1", "fc2", "fc3", "cb1", "cb2"};
     public static final String[] STORE_NAMES = {"Desk Drawer (left, bottom)", "Desk Drawer (left, middle)", "Desk Drawer (left, top)",

@@ -38,7 +38,7 @@ public class BlockRadio extends Block {
 
     @Override public boolean hasTileEntity(IBlockState s) { return true; }
     @Override public TileEntity createTileEntity(World w, IBlockState s) { return new TileRadio(); }
-    @Override public EnumBlockRenderType getRenderType(IBlockState s) { return EnumBlockRenderType.INVISIBLE; }
+    @Override public EnumBlockRenderType getRenderType(IBlockState s) { return EnumBlockRenderType.MODEL; }   // 12-11: a Blockbench model now
     @Override @SuppressWarnings("deprecation") public boolean isOpaqueCube(IBlockState s) { return false; }
     @Override @SuppressWarnings("deprecation") public boolean isFullCube(IBlockState s) { return false; }
     @Override @SuppressWarnings("deprecation") public AxisAlignedBB getBoundingBox(IBlockState s, IBlockAccess w, BlockPos p) { return BOX; }

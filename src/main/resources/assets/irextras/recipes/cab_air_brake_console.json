@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "LGL",
+  "SCS",
+  "IFI"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lever"
+  },
+  "G": {
+   "item": "minecraft:clock"
+  },
+  "S": {
+   "item": "irextras:part",
+   "data": 12
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  }
+ },
+ "result": {
+  "item": "irextras:cab_air_brake_console"
+ }
+}

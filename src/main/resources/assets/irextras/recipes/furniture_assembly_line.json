@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "FCF",
+  "MPM",
+  "WRW"
+ ],
+ "key": {
+  "F": {
+   "item": "irextras:part",
+   "data": 1
+  },
+  "C": {
+   "item": "irextras:part",
+   "data": 2
+  },
+  "M": {
+   "item": "irextras:part",
+   "data": 3
+  },
+  "P": {
+   "item": "minecraft:piston"
+  },
+  "W": {
+   "item": "minecraft:planks",
+   "data": 0
+  },
+  "R": {
+   "item": "minecraft:rail"
+  }
+ },
+ "result": {
+  "item": "irextras:furniture_assembly_line"
+ }
+}

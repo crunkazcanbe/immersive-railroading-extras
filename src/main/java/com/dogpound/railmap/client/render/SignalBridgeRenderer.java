@@ -142,7 +142,7 @@ public class SignalBridgeRenderer extends TileEntitySpecialRenderer<TileSignalBr
     /** Green top, yellow middle, red bottom — standard US lens order. */
     private static boolean lensFor(Aspect.Lamp lamp, int lens) {
         switch (lamp) {
-            case GREEN: return lens == 0;
+            case GREEN: case GREEN_FLASH: return lens == 0;
             case YELLOW:
             case YELLOW_FLASH:
             case LUNAR: return lens == 1;

@@ -64,6 +64,12 @@ final class GridGear {
             new P("uf", "81U F<", 0, 560, 598, 1, true, "", "Under-frequency load shedding: trips below this (tenths of Hz, 588 = 58.8 Hz; 0 = off)"),
             new P("of", "81O F>", 0, 602, 640, 1, true, "", "Over-frequency trip above this (tenths of Hz; 0 = off)"),
             new P("ufd", "81 DELAY", 1000, 100, 5000, 100, false, "ms", "Frequency element delay"),
+            new P("z1", "21 Z1 REACH", 0, 5, 400, 5, true, "m", "Distance zone 1: faults up to this many cable blocks down the line trip at once (set ~80 % of the line, 0 = off)"),
+            new P("z2", "21 Z2 REACH", 0, 5, 800, 5, true, "m", "Distance zone 2: the rest of the line and a bit past its end, after the Z2 delay (~120 %)"),
+            new P("z2d", "21 Z2 DELAY", 350, 100, 2000, 50, false, "ms", "Zone 2 time: longer than the next line's zone 1 + breaker"),
+            new P("z3", "21 Z3 REACH", 0, 5, 2000, 5, true, "m", "Distance zone 3: remote backup covering the next line too"),
+            new P("z3d", "21 Z3 DELAY", 1000, 300, 5000, 100, false, "ms", "Zone 3 time: the slow backup"),
+            new P("l87", "87L CHANNEL", 0, 1, 16, 1, true, "", "Line differential: pair it with the IED at the far end of the line on the same channel - a fault between them trips both ends at once (0 = off)"),
             new P("bf", "50BF ON", 1, 0, 1, 1, false, "", "Breaker-failure: if its breaker does not open, trip the one upstream"),
             new P("dcef", "64 ACTION", 0, 0, 1, 1, false, "", "DC earth leakage (first fault on a floating DC system): alarm only, or trip"),
             new P("aux", "AUX SUPPLY", 0, 0, 1, 1, false, "", "0 = 12 V DC station battery (land the 12 V wire: works through a blackout); 1 = CT-powered (only works while load current flows)")
@@ -657,7 +663,7 @@ final class GridGear {
         double worstLoad = 0, minHz = 99;
         for (GridData.Net n : d.nets()) if (n.problem.isEmpty() && n.level != null && !GridRemote.controlOnly(d, n)) anyLive = true;
         for (GridData.Node g : d.nodes().values())
-            if ((g.kind == GridKind.DIESEL || g.kind == GridKind.TURBINE) && g.feeding()) { worstLoad = Math.max(worstLoad, g.genLoad); minHz = Math.min(minHz, g.speed * 60); }
+            if (g.kind.rotating() && g.feeding()) { worstLoad = Math.max(worstLoad, g.genLoad); minHz = Math.min(minHz, g.speed * 60); }
         t.put("ldead", !anyLive);
         t.text("freq", minHz < 99 ? String.format(Locale.ROOT, "%.2f Hz", minHz) : "-");
         t.text("gen", minHz < 99 ? String.format(Locale.ROOT, "GEN %.0f%%", worstLoad * 100) : "GEN -");

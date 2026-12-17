@@ -46,7 +46,7 @@ public class GuiDispatcherBoard extends GuiScreen {
     private static final int MARGIN = 8, BOTTOM = 36, PANEL_W = 150;
     private static final int BTN_RESCAN = 0, BTN_CENTER = 1, BTN_CLOSE = 2, BTN_TIMETABLE = 3, BTN_FOLLOW = 4,
             BTN_NAME_OK = 5, BTN_NAME_REMOVE = 6, BTN_NAME_CANCEL = 7, BTN_AUGMENT = 8,
-            BTN_AUTO = 9, BTN_LINES = 10, BTN_ROUTE = 11, BTN_PROGRAM = 12,
+            BTN_AUTO = 9, BTN_LINES = 10, BTN_ROUTE = 11, BTN_PROGRAM = 12, BTN_ARS = 14,
             BTN_MODE_LINE = 30, BTN_MODE_SHUTTLE = 31, BTN_MODE_ONCALL = 32, BTN_LINE_CYCLE = 33,
             BTN_SPEED_DN = 34, BTN_SPEED_UP = 35, BTN_DWELL_DN = 36, BTN_DWELL_UP = 37,
             BTN_START = 38, BTN_OFF = 39, BTN_SEND = 40, BTN_BACK = 41,
@@ -88,6 +88,8 @@ public class GuiDispatcherBoard extends GuiScreen {
     private boolean sendPick;
     // CTC route mode: click the entrance signal, then the exit signal
     private boolean routeMode;
+    /** R1: route mode clicks make ARS rules (entrance, exit) instead of setting the route now */
+    private boolean arsMode;
     private BlockPos routeStart;
     // Line editor
     private boolean editingLine;
@@ -174,6 +176,7 @@ public class GuiDispatcherBoard extends GuiScreen {
         buttonList.add(new PrideButton(BTN_LINES, right - 290, by, 54, 20, "Lines"));
         buttonList.add(new PrideButton(BTN_ROUTE, right - 364, by, 70, 20, routeMode ? "Route: ON" : "Set route"));
         buttonList.add(new PrideButton(BTN_PROGRAM, right - 440, by, 72, 20, panel == Panel.PROGRAM ? "Map only" : "Program"));
+        buttonList.add(new PrideButton(BTN_ARS, right - 502, by, 58, 20, arsMode ? "ARS: ON" : "ARS"));
         int px = panelX();
         if (panel == Panel.TRAIN) {
             // The driving desk: two columns of short buttons under the readout.
@@ -327,7 +330,8 @@ public class GuiDispatcherBoard extends GuiScreen {
             case BTN_NAME_CANCEL -> setPanel(Panel.NONE);
             case BTN_AUTO -> openAuto();
             case BTN_LINES -> { editingLine = false; setPanel(panel == Panel.LINES ? Panel.NONE : Panel.LINES); }
-            case BTN_ROUTE -> { routeMode = !routeMode; routeStart = null; sendPick = false; layout(); }
+            case BTN_ROUTE -> { routeMode = !routeMode; arsMode = false; routeStart = null; sendPick = false; layout(); }
+            case BTN_ARS -> { arsMode = !arsMode; routeMode = arsMode; routeStart = null; sendPick = false; layout(); }
             case BTN_MODE_LINE -> { autoMode = RailwayData.Mode.LINE; layout(); }
             case BTN_MODE_SHUTTLE -> { autoMode = RailwayData.Mode.SHUTTLE; layout(); }
             case BTN_MODE_ONCALL -> { autoMode = RailwayData.Mode.ON_CALL; layout(); }
@@ -470,6 +474,17 @@ public class GuiDispatcherBoard extends GuiScreen {
         }
         if (routeMode) {
             if (p.signal == null || !"railmap".equals(p.signal.source)) return;
+            if (arsMode) {
+                if (routeStart == null) {
+                    for (long[] a : ClientRailway.get().ars)
+                        if (a[0] == p.signal.pos.toLong()) { RailMap.NETWORK.sendToServer(PacketRailOps.arsDel(boardPos(), p.signal.pos)); return; }
+                    routeStart = p.signal.pos;
+                } else {
+                    RailMap.NETWORK.sendToServer(PacketRailOps.arsAdd(boardPos(), routeStart, p.signal.pos, "*"));
+                    routeStart = null;
+                }
+                return;
+            }
             if (routeStart == null) {
                 for (PacketRailState.RouteInfo r : ClientRailway.get().routes) {
                     if (r.start.equals(p.signal.pos)) {
@@ -606,6 +621,9 @@ public class GuiDispatcherBoard extends GuiScreen {
         }
         String hint = panel == Panel.PROGRAM && program != null && program.wantsPick() ? "PROGRAM: " + program.pickHint()
                 : panel == Panel.PROGRAM ? "PROGRAM: click a signal or switch on the map to see its rules · + New rule to write one"
+                : arsMode
+                ? (routeStart == null ? "ARS: click the entrance signal for an automatic route (click a cyan ARS signal to delete its rule)"
+                                      : "ARS: now click the exit signal - trains reaching the entrance get this route set")
                 : routeMode
                 ? (routeStart == null ? "ROUTE: click the signal the train starts at (click a lit route's signal to cancel it)"
                                       : "ROUTE: now click the signal it should run to")
@@ -760,7 +778,30 @@ public class GuiDispatcherBoard extends GuiScreen {
                 tess.draw();
             }
         }
+        GL11.glLineWidth(3f);                                                    // R1: overlaps past the exit signal, dimmer
+        for (PacketRailState.RouteInfo r : st.routes) {
+            int c = 0x9043A047;
+            for (double[] pts : r.overlap) {
+                buf.begin(GL11.GL_LINE_STRIP, DefaultVertexFormats.POSITION_COLOR);
+                for (int i = 0; i + 2 < pts.length; i += 3)
+                    buf.pos(map.toScreenX(pts[i]), map.toScreenY(pts[i + 2]), 0).color((c >> 16) & 255, (c >> 8) & 255, c & 255, (c >>> 24) & 255).endVertex();
+                tess.draw();
+            }
+        }
+        GL11.glLineWidth(1.5f);                                                  // R1: ARS rules, cyan entrance -> exit
+        for (long[] a : st.ars) {
+            BlockPos f = BlockPos.fromLong(a[0]), t = BlockPos.fromLong(a[1]);
+            buf.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION_COLOR);
+            buf.pos(map.toScreenX(f.getX() + 0.5), map.toScreenY(f.getZ() + 0.5), 0).color(64, 220, 255, 200).endVertex();
+            buf.pos(map.toScreenX(t.getX() + 0.5), map.toScreenY(t.getZ() + 0.5), 0).color(64, 220, 255, 200).endVertex();
+            tess.draw();
+        }
         GL11.glLineWidth(1f);
+        for (long[] a : st.ars) ring(a[0], 6, 0xFF40DCFF);
+        for (PacketRailState.RouteInfo r : st.routes) {                          // R1: flank / opposing signals held (red), points called away (amber)
+            for (long k : r.flankSigs) ring(k, 7, 0xFFFF3030);
+            for (long k : r.flankSw) ring(k, 6, 0xFFFFB300);
+        }
         for (PacketRailState.LineInfo l : st.lines) {
             for (long k : l.stations) ring(k, 7, l.color | 0xFF000000);
         }

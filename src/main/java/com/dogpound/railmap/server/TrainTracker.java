@@ -164,10 +164,42 @@ public final class TrainTracker {
 
             // Timetable: judged once per train, by its lead loco (a handcar counts).
             if (lead && kind.isLoco() && !stationKeys.isEmpty()) {
-                timetable(stations, stock, p, moving, name, now);
+                timetable(stations, stock.getId(), stock.tag == null || stock.tag.isEmpty() ? name : stock.tag, p, moving, now, stock);
             }
         }
+        try { foreign(mcWorld, stations, !stationKeys.isEmpty(), now, out); }
+        catch (RuntimeException | LinkageError ex) { RailMap.LOG.debug("[IR Extras] other mods' trains: {}", ex.toString()); }
         return out;
+    }
+
+    /**
+     * 12-12 compat: Traincraft and Create trains join the snapshot, so every signal, crossing, track circuit, detector and
+     * station that reads {@link #latest} reacts to them like to IR stock. A long Create train adds a blip every 4 blocks
+     * of its body (negative ids, never an entity). Their locos write the station log too.
+     */
+    private static void foreign(World mcWorld, StationData stations, boolean timetable, long now, List<TrainNode> out) {
+        for (com.dogpound.railmap.api.Transport.Vehicle v : com.dogpound.railmap.api.Transport.wayside(mcWorld)) {
+            TrainNode.Kind kind;
+            try { kind = TrainNode.Kind.valueOf(v.stock); } catch (IllegalArgumentException e) { kind = TrainNode.Kind.OTHER; }
+            float yaw = Float.isNaN(v.yaw) ? 0 : v.yaw;
+            boolean moving = v.speedKmh > 0.5;
+            String heading = moving && timetable ? headingGuess(new Vec3d(v.x, v.y, v.z), Math.cos(Math.toRadians(yaw)), Math.sin(Math.toRadians(yaw)), stations) : "";
+            TrainNode n = new TrainNode(v.entityId, (float) v.x, (float) v.y, (float) v.z, yaw, (float) v.speedKmh, kind, v.name, "",
+                    v.fillPct, 0, Math.max(1, v.cars), true, 0, 0, 0, heading.isEmpty() ? v.destination : heading);
+            n.foreign = true;
+            n.power = v.adapter.equals("tc") ? "Traincraft" : "Create";
+            if (v.wreck != 0) n.power += " · " + v.status;
+            out.add(n);
+            int k = 0;
+            for (double[] b : v.body) {
+                TrainNode c = new TrainNode(-(v.entityId * 64 + ++k), (float) b[0], (float) b[1], (float) b[2], yaw, (float) v.speedKmh, TrainNode.Kind.OTHER,
+                        v.name, "", -1, 0, 1, false, 0, 0, 0, "");
+                c.foreign = true;
+                out.add(c);
+                if (k >= 63) break;
+            }
+            if (timetable && kind.isLoco()) timetable(stations, v.entityId, v.name, new Vec3d(v.x, v.y, v.z), moving, now, null);
+        }
     }
 
     /** The unit that names the train: the lowest-id locomotive, else the lowest-id car. */
@@ -206,8 +238,8 @@ public final class TrainTracker {
         return best;
     }
 
-    private static void timetable(StationData stations, EntityRollingStock loco, Vec3d p, boolean moving,
-                                  String name, long now) {
+    private static void timetable(StationData stations, int id, String label, Vec3d p, boolean moving, long now,
+                                  @javax.annotation.Nullable EntityRollingStock loco) {
         Long here = null;
         String hereName = null;
         double bd = STATION_RADIUS * STATION_RADIUS;
@@ -218,15 +250,14 @@ public final class TrainTracker {
             double d = dx * dx + dz * dz;
             if (d < bd) { bd = d; here = e.getKey(); hereName = e.getValue(); }
         }
-        String label = loco.tag == null || loco.tag.isEmpty() ? name : loco.tag;
-        Long was = atStation.get(loco.getId());
+        Long was = atStation.get(id);
         if (here != null && !moving && (was == null || !was.equals(here))) {
-            atStation.put(loco.getId(), here);
+            atStation.put(id, here);
             stations.addLog(new LogEntry(now, label, hereName, true));
-            if (com.dogpound.railmap.api.QuestEvents.active()) questStop(loco, here, hereName, Math.sqrt(bd));
+            if (loco != null && com.dogpound.railmap.api.QuestEvents.active()) questStop(loco, here, hereName, Math.sqrt(bd));
         } else if (was != null && (here == null || !was.equals(here)) && moving) {
             String from = stations.names().get(was);
-            atStation.remove(loco.getId());
+            atStation.remove(id);
             if (from != null) stations.addLog(new LogEntry(now, label, from, false));
         }
     }

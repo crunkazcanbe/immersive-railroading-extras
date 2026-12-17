@@ -31,11 +31,11 @@ import java.util.*;
  * The elements are 12 V gear: one 12 V feed powers the whole panel through the elements touching each other.
  */
 public class TilePanelElement extends SafetyTile {
-    public enum Bind { NONE, DEVICE, SIGNAL, TC, SWITCH, AXLE, CHANNEL, VAR }
+    public enum Bind { NONE, DEVICE, SIGNAL, TC, SWITCH, AXLE, CHANNEL, VAR, EXPR }
 
     private Bind bind = Bind.NONE;
     private long target;
-    private String tctl = "", var = "";
+    private String tctl = "", var = "", expr = "", name = "";
     private int sec, chan;
     private boolean held;
     private long pulseUntil;
@@ -83,6 +83,7 @@ public class TilePanelElement extends SafetyTile {
             case AXLE: return "AXLE " + t.getX() + "," + t.getZ() + " S" + (sec + 1);
             case CHANNEL: return "CH " + chan + (ProgramData.get(world).channelName[chan].isEmpty() ? "" : " " + ProgramData.get(world).channelName[chan]);
             case VAR: return "VAR " + var;
+            case EXPR: return "= " + expr;
             default: return "UNBOUND";
         }
     }
@@ -116,12 +117,52 @@ public class TilePanelElement extends SafetyTile {
 
     void bindChannel(int ch) { bind = Bind.CHANNEL; chan = Math.max(1, Math.min(ProgramData.CHANNELS, ch)); target = 0; controlsChanged(); }
     void bindVar(String v) { bind = Bind.VAR; var = v; target = 0; controlsChanged(); }
+    void bindExpr(String e) { bind = Bind.EXPR; expr = e; target = 0; controlsChanged(); }
+
+    // ---- 12-10 overhaul: the Panel Part settings screen (sneak + right-click) -------------------------------------------
+    public NBTTagCompound settings() {
+        NBTTagCompound t = new NBTTagCompound();
+        t.setString("kind", kind()); t.setString("bind", bind.name()); t.setInteger("chan", Math.max(1, chan));
+        t.setString("var", var); t.setString("expr", expr); t.setString("name", name); t.setString("label", label());
+        return t;
+    }
+
+    /** from the settings screen: bind to a channel / variable / expression and set the legend */
+    public String applySettings(NBTTagCompound t) {
+        name = t.getString("name").length() > 24 ? t.getString("name").substring(0, 24) : t.getString("name");
+        String b = t.getString("bind");
+        if (b.equals("CHANNEL")) bindChannel(t.getInteger("chan"));
+        else if (b.equals("VAR") && t.getString("var").matches("[A-Za-z_][A-Za-z0-9_.]*")) bindVar(t.getString("var"));
+        else if (b.equals("EXPR") && !t.getString("expr").trim().isEmpty()) bindExpr(t.getString("expr").trim());
+        else if (b.equals("NONE")) unbind();
+        controlsChanged();
+        return "§aPanel part: " + (name.isEmpty() ? "" : name + " - ") + label();
+    }
+
+    /** the position a maintained part (switch, lever, key, selector, E-stop) is left in; -1 = a momentary / reading part */
+    int heldPos() {
+        switch (kind()) {
+            case "switch": return ctl.get("s_sw");
+            case "lever": return ctl.get("s_lv");
+            case "key": return ctl.get("k_key");
+            case "selector": return ctl.get("s_sel");
+            case "estop": return ctl.get("m_es");
+            default: return -1;
+        }
+    }
+
+    /** the bound value as a number (variables / expressions keep their decimals) */
+    double valueD() {
+        if (bind == Bind.VAR) return ProgramData.get(world).var(var);
+        if (bind == Bind.EXPR) return com.dogpound.railmap.api.Expr.eval(world, expr, null);
+        return value();
+    }
     void unbind() { if (held) relay(false); bind = Bind.NONE; target = 0; controlsChanged(); }
 
     /** the target's controls this element can drive (buttons / switches) or read (lamps, gauges, mimics) */
     List<String> candidates(IControlled c) {
         List<String> out = new ArrayList<>();
-        boolean drive = kind().equals("button") || kind().equals("switch");
+        boolean drive = Arrays.asList("button", "switch", "lever", "key", "selector", "estop", "knob").contains(kind());
         for (Panel.C k : c.layout().all.cs) {
             if (k.id.isEmpty() || k.t == Panel.T.ZONE || k.t == Panel.T.LABEL) continue;
             if (drive != k.clickable()) continue;
@@ -148,6 +189,7 @@ public class TilePanelElement extends SafetyTile {
             case AXLE: return te instanceof TileAxleEvaluator e ? (e.sec[Math.min(TileAxleEvaluator.N - 1, sec)].state == 0 ? 0 : 1) : 0;
             case CHANNEL: return ProgramData.get(world).ch(chan) ? 1 : 0;
             case VAR: return (int) Math.round(ProgramData.get(world).var(var));
+            case EXPR: return (int) Math.round(com.dogpound.railmap.api.Expr.eval(world, expr, null));
             default: return 0;
         }
     }
@@ -162,7 +204,7 @@ public class TilePanelElement extends SafetyTile {
     boolean occupied() {
         BlockPos t = BlockPos.fromLong(target);
         switch (bind) {
-            case TC: case AXLE: case DEVICE: case CHANNEL: case VAR: return value() != 0;
+            case TC: case AXLE: case DEVICE: case CHANNEL: case VAR: case EXPR: return value() != 0;
             case SWITCH: case SIGNAL: {
                 for (TrainNode n : TrainTracker.latest(world)) if (Geo.d2(n.x, n.z, t.getX() + 0.5, t.getZ() + 0.5) <= (bind == Bind.SWITCH ? 16 : 36)) return true;
                 return false;
@@ -194,6 +236,16 @@ public class TilePanelElement extends SafetyTile {
                 ctl.set("s_sw", v);
                 return powered() ? turn(v, who) : "§7Switch turned (panel dark - no 12 V)";
             }
+            case "s_lv": case "k_key": case "s_sel": case "m_es": {
+                int n = id.equals("s_sel") ? 3 : 2;
+                int v = (ctl.get(id) + 1) % n;
+                ctl.set(id, v);
+                if (id.equals("m_es") && v == 1) world.playSound(null, pos, net.minecraft.init.SoundEvents.BLOCK_STONE_BUTTON_CLICK_ON, net.minecraft.util.SoundCategory.BLOCKS, 0.8f, 0.6f);
+                if (!powered()) return "§7" + (id.equals("m_es") ? (v == 1 ? "E-STOP latched" : "E-STOP released") : "Turned") + " (panel dark - no 12 V)";
+                return turn(v, who);
+            }
+            case "up": case "dn": return powered() ? step(id.equals("up") ? 1 : -1, who) : "§cPanel dark - no 12 V";
+            case "s_step": ctl.set("s_step", (ctl.get("s_step") + 1) % 3); return "§eStep " + STEP[ctl.get("s_step")];
             case "s_rng": ctl.set("s_rng", (ctl.get("s_rng") + 1) % 4); return "§eRange " + RANGE[ctl.get("s_rng")];
             case "s_shape": ctl.set("s_shape", (ctl.get("s_shape") + 1) % SHAPES.length); return "§eMimic: " + SHAPE_NAMES[ctl.get("s_shape")];
             default: return "§7" + gearState();
@@ -201,6 +253,23 @@ public class TilePanelElement extends SafetyTile {
     }
 
     static final int[] RANGE = {10, 100, 1000, 10000};
+    static final int[] STEP = {1, 10, 100};
+
+    /** the setpoint knob: +/- one step on a variable, a channel off/on, or the bound machine selector one notch */
+    private String step(int dir, EntityPlayer who) {
+        int st = STEP[Math.min(2, ctl.get("s_step"))];
+        switch (bind) {
+            case VAR: { ProgramData d = ProgramData.get(world); d.setVar(var, d.var(var) + dir * st); return "§eSetpoint " + var + " = " + com.dogpound.railmap.api.Expr.fmt(d.var(var)); }
+            case CHANNEL: ProgramData.get(world).setChannel(chan, dir > 0); return "§eChannel " + chan + (dir > 0 ? " ON" : " OFF");
+            case DEVICE: {
+                IControlled c = device();
+                if (c == null) return "§cDevice not loaded";
+                String no = Approvals.blocked(world, "operate", BlockPos.fromLong(target), who);
+                return no != null ? no : IControlled.operate(c, tctl, who);
+            }
+            default: return "§7Bind the knob to a variable (sneak + right-click the knob)";
+        }
+    }
 
     private String next() {
         switch (bind) {
@@ -254,9 +323,9 @@ public class TilePanelElement extends SafetyTile {
                 for (int i = 0; i < Math.max(2, k.positions.length) && c.controlValue(tctl) != v; i++) r = IControlled.operate(c, tctl, who);
                 return r;
             }
-            case SIGNAL: held = v == 1; relay(held); return held ? "§cSignal held at STOP" : "§aSignal released";
-            case SWITCH: return throwPoints(v == 1, who);
-            case CHANNEL: ProgramData.get(world).setChannel(chan, v == 1); return "§eChannel " + chan + (v == 1 ? " ON" : " OFF");
+            case SIGNAL: held = v != 0; relay(held); return held ? "§cSignal held at STOP" : "§aSignal released";
+            case SWITCH: return throwPoints(v != 0, who);
+            case CHANNEL: ProgramData.get(world).setChannel(chan, v != 0); return "§eChannel " + chan + (v != 0 ? " ON" : " OFF");
             case VAR: ProgramData.get(world).setVar(var, v); return "§eVariable " + var + " = " + v;
             default: return "§7Not bound";
         }
@@ -282,16 +351,22 @@ public class TilePanelElement extends SafetyTile {
         if (age % 20 == 13) {
             put("chain", !term.powered() && panelFed());
             if (held && bind == Bind.SIGNAL) relay(true);                              // keep the hold on (the signal may reload)
-            if (bind == Bind.CHANNEL && kind().equals("switch") && powered() && ProgramData.get(world).ch(chan) != (ctl.get("s_sw") == 1))
-                ProgramData.get(world).setChannel(chan, ctl.get("s_sw") == 1);         // a turned switch holds its channel
+            int hp = heldPos();                                                       // a turned switch / lever / key / selector / E-stop holds its channel / variable
+            if (hp >= 0 && powered() && bind == Bind.CHANNEL && ProgramData.get(world).ch(chan) != (hp != 0)) ProgramData.get(world).setChannel(chan, hp != 0);
+            if (hp >= 0 && powered() && bind == Bind.VAR && ProgramData.get(world).var(var) != hp) ProgramData.get(world).setVar(var, hp);
         }
         if (age % 5 != 1) return;
         put("pwr", powered());
         put("bound", bind != Bind.NONE);
         String k = kind();
-        text("tag", label());
+        text("tag", name.isEmpty() ? label() : name);
         if (k.equals("lamp")) { boolean a = active(); put("on", a); put("off", bind != Bind.NONE && !a); }
-        if (k.equals("button") || k.equals("switch")) put("ind", active());
+        if (k.equals("button") || k.equals("switch") || k.equals("lever") || k.equals("key") || k.equals("estop")) put("ind", k.equals("estop") ? ctl.get("m_es") == 1 : active());
+        if (k.equals("selector")) { int sp = ctl.get("s_sel"); put("p0", sp == 0); put("p1", sp == 1); put("p2", sp == 2); }
+        if (k.equals("knob") || k.equals("display")) {
+            text("val", bind == Bind.NONE ? "----" : com.dogpound.railmap.api.Expr.fmt(valueD()));
+            if (k.equals("display")) text("sub", name.isEmpty() ? label() : name);
+        }
         if (k.equals("gauge")) {
             int v = value();
             put("g", (int) Math.round(Math.max(0, v) * 100.0 / RANGE[Math.min(3, ctl.get("s_rng"))]));
@@ -338,6 +413,7 @@ public class TilePanelElement extends SafetyTile {
     protected void save(NBTTagCompound t) {
         t.setString("bind", bind.name()); t.setLong("tgt", target); t.setString("tctl", tctl); t.setString("var", var);
         t.setInteger("sec", sec); t.setInteger("chan", chan); t.setBoolean("held", held);
+        t.setString("expr", expr); t.setString("pname", name);
     }
 
     @Override
@@ -345,5 +421,6 @@ public class TilePanelElement extends SafetyTile {
         try { bind = Bind.valueOf(t.getString("bind")); } catch (RuntimeException e) { bind = Bind.NONE; }
         target = t.getLong("tgt"); tctl = t.getString("tctl"); var = t.getString("var");
         sec = t.getInteger("sec"); chan = t.getInteger("chan"); held = t.getBoolean("held");
+        expr = t.getString("expr"); name = t.getString("pname");
     }
 }

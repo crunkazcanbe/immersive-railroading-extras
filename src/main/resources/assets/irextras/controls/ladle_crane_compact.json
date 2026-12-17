@@ -1,0 +1,948 @@
+{
+ "title": "ladle_crane",
+ "surfaces": [
+  {
+   "side": "north",
+   "face": 9.38,
+   "title": "CRANE PANEL",
+   "controls": [
+    {
+     "id": "d_x",
+     "t": "digits",
+     "u": 12.267,
+     "v": 23.7,
+     "w": 3.6693333333333333,
+     "h": 0.6,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.267,
+     "v": 23.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BRIDGE M"
+    },
+    {
+     "id": "d_z",
+     "t": "digits",
+     "u": 8.0,
+     "v": 23.7,
+     "w": 3.6693333333333333,
+     "h": 0.6,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 23.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TROLLEY M"
+    },
+    {
+     "id": "d_h",
+     "t": "digits",
+     "u": 3.733,
+     "v": 23.7,
+     "w": 3.6693333333333333,
+     "h": 0.6,
+     "col": "7cf29a",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.733,
+     "v": 23.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOOK M"
+    },
+    {
+     "id": "d_load",
+     "t": "digits",
+     "u": 12.267,
+     "v": 21.7,
+     "w": 3.6693333333333333,
+     "h": 0.6,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.267,
+     "v": 21.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOAD T"
+    },
+    {
+     "id": "d_sway",
+     "t": "digits",
+     "u": 8.0,
+     "v": 21.7,
+     "w": 3.6693333333333333,
+     "h": 0.6,
+     "col": "ff8040",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 21.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SWAY DEG"
+    },
+    {
+     "id": "d_dest",
+     "t": "digits",
+     "u": 3.733,
+     "v": 21.7,
+     "w": 3.6693333333333333,
+     "h": 0.6,
+     "col": "8ad4ff",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.733,
+     "v": 21.05,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DEST"
+    },
+    {
+     "id": "line",
+     "t": "digits",
+     "u": 8.0,
+     "v": 19.9,
+     "w": 12.4,
+     "h": 0.5,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    },
+    {
+     "id": "g_load",
+     "t": "gauge",
+     "u": 12.8,
+     "v": 17.3,
+     "w": 1.8,
+     "h": 1.8,
+     "col": "f2f0e6",
+     "label": "LOAD T",
+     "max": 250
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.8,
+     "v": 16.0,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LOAD T"
+    },
+    {
+     "id": "g_sway",
+     "t": "gauge",
+     "u": 9.6,
+     "v": 17.3,
+     "w": 1.8,
+     "h": 1.8,
+     "col": "f2f0e6",
+     "label": "SWAY X10",
+     "max": 150
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.6,
+     "v": 16.0,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SWAY X10"
+    },
+    {
+     "id": "g_spd",
+     "t": "gauge",
+     "u": 6.4,
+     "v": 17.3,
+     "w": 1.8,
+     "h": 1.8,
+     "col": "f2f0e6",
+     "label": "SPEED %",
+     "max": 100
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.4,
+     "v": 16.0,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SPEED %"
+    },
+    {
+     "id": "g_hook",
+     "t": "gauge",
+     "u": 3.2,
+     "v": 17.3,
+     "w": 1.8,
+     "h": 1.8,
+     "col": "f2f0e6",
+     "label": "HOOK X10",
+     "max": 120
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.2,
+     "v": 16.0,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOOK X10"
+    },
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 13.486,
+     "v": 14.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.486,
+     "v": 13.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "sup",
+     "t": "lamp",
+     "u": 11.657,
+     "v": 14.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "SUP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.657,
+     "v": 13.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SUP"
+    },
+    {
+     "id": "mc",
+     "t": "lamp",
+     "u": 9.829,
+     "v": 14.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "MAIN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.829,
+     "v": 13.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAIN"
+    },
+    {
+     "id": "as",
+     "t": "lamp",
+     "u": 8.0,
+     "v": 14.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "8ad4ff",
+     "label": "ANTISWAY"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 13.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ANTISWAY"
+    },
+    {
+     "id": "auto",
+     "t": "lamp",
+     "u": 6.171,
+     "v": 14.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "8ad4ff",
+     "label": "AUTO",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.171,
+     "v": 13.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "AUTO"
+    },
+    {
+     "id": "ldl",
+     "t": "lamp",
+     "u": 4.343,
+     "v": 14.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "LADLE"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.343,
+     "v": 13.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LADLE"
+    },
+    {
+     "id": "hot",
+     "t": "lamp",
+     "u": 2.514,
+     "v": 14.0,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ff8020",
+     "label": "HOT LOAD"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.514,
+     "v": 13.425,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOT LOAD"
+    },
+    {
+     "id": "ltm",
+     "t": "lamp",
+     "u": 13.333,
+     "v": 12.3,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ffb020",
+     "label": "LT",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.333,
+     "v": 11.725,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LT"
+    },
+    {
+     "id": "ctm",
+     "t": "lamp",
+     "u": 11.2,
+     "v": 12.3,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ffb020",
+     "label": "CT",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.2,
+     "v": 11.725,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CT"
+    },
+    {
+     "id": "hsm",
+     "t": "lamp",
+     "u": 9.067,
+     "v": 12.3,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ffb020",
+     "label": "HOIST",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.067,
+     "v": 11.725,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOIST"
+    },
+    {
+     "id": "swy",
+     "t": "lamp",
+     "u": 6.933,
+     "v": 12.3,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ff2020",
+     "label": "SWAY",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.933,
+     "v": 11.725,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SWAY"
+    },
+    {
+     "id": "ovl",
+     "t": "lamp",
+     "u": 4.8,
+     "v": 12.3,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ff2020",
+     "label": "OVERLOAD",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.8,
+     "v": 11.725,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "OVERLOAD"
+    },
+    {
+     "id": "esd",
+     "t": "lamp",
+     "u": 2.667,
+     "v": 12.3,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "ff2020",
+     "label": "ESD",
+     "blink": true
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.667,
+     "v": 11.725,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ESD"
+    }
+   ]
+  },
+  {
+   "side": "up",
+   "face": 5.8,
+   "title": "CRANE DESK",
+   "controls": [
+    {
+     "id": "s_lt",
+     "t": "selector",
+     "u": 12.8,
+     "v": 7.8,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "LONG TRAVEL",
+     "pos": [
+      "OFF",
+      "AWAY",
+      "HOME"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 12.8,
+     "v": 6.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "LONG TRAVEL"
+    },
+    {
+     "id": "s_ct",
+     "t": "selector",
+     "u": 9.6,
+     "v": 7.8,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "CROSS TRAVEL",
+     "pos": [
+      "OFF",
+      "OUT",
+      "IN"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.6,
+     "v": 6.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CROSS TRAVEL"
+    },
+    {
+     "id": "s_hoist",
+     "t": "selector",
+     "u": 6.4,
+     "v": 7.8,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "HOIST",
+     "pos": [
+      "OFF",
+      "UP",
+      "DOWN"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.4,
+     "v": 6.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOIST"
+    },
+    {
+     "id": "s_speed",
+     "t": "selector",
+     "u": 3.2,
+     "v": 7.8,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "202020",
+     "label": "SPEED",
+     "pos": [
+      "CREEP",
+      "SLOW",
+      "FAST"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.2,
+     "v": 6.9,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SPEED"
+    },
+    {
+     "id": "k_ctl",
+     "t": "key",
+     "u": 13.12,
+     "v": 5.4,
+     "w": 0.85,
+     "h": 0.85,
+     "col": "c0a040",
+     "label": "CONTROL",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.12,
+     "v": 4.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "CONTROL"
+    },
+    {
+     "id": "k_as",
+     "t": "key",
+     "u": 10.56,
+     "v": 5.4,
+     "w": 0.85,
+     "h": 0.85,
+     "col": "c0a040",
+     "label": "ANTI-SWAY",
+     "pos": [
+      "OFF",
+      "ON"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.56,
+     "v": 4.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ANTI-SWAY"
+    },
+    {
+     "id": "s_dest",
+     "t": "selector",
+     "u": 8.0,
+     "v": 5.4,
+     "w": 0.85,
+     "h": 0.85,
+     "col": "202020",
+     "label": "DEST",
+     "pos": [
+      "PARK",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 4.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "DEST"
+    },
+    {
+     "id": "s_span",
+     "t": "selector",
+     "u": 5.44,
+     "v": 5.4,
+     "w": 0.85,
+     "h": 0.85,
+     "col": "202020",
+     "label": "SPAN M",
+     "pos": [
+      "12",
+      "16",
+      "24",
+      "32"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.44,
+     "v": 4.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SPAN M"
+    },
+    {
+     "id": "s_width",
+     "t": "selector",
+     "u": 2.88,
+     "v": 5.4,
+     "w": 0.85,
+     "h": 0.85,
+     "col": "202020",
+     "label": "WIDTH M",
+     "pos": [
+      "6",
+      "8",
+      "10",
+      "12"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 2.88,
+     "v": 4.575,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "WIDTH M"
+    },
+    {
+     "id": "mcon",
+     "t": "push",
+     "u": 13.533,
+     "v": 3.2,
+     "w": 0.65,
+     "h": 0.65,
+     "col": "1fa34a",
+     "label": "MAIN ON"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.533,
+     "v": 2.475,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAIN ON"
+    },
+    {
+     "id": "mcoff",
+     "t": "push",
+     "u": 11.8,
+     "v": 3.2,
+     "w": 0.65,
+     "h": 0.65,
+     "col": "505860",
+     "label": "MAIN OFF"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 11.8,
+     "v": 2.475,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "MAIN OFF"
+    },
+    {
+     "id": "go",
+     "t": "push",
+     "u": 10.067,
+     "v": 3.2,
+     "w": 0.65,
+     "h": 0.65,
+     "col": "2050d0",
+     "label": "GO"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.067,
+     "v": 2.475,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "GO"
+    },
+    {
+     "id": "stop",
+     "t": "push",
+     "u": 8.333,
+     "v": 3.2,
+     "w": 0.65,
+     "h": 0.65,
+     "col": "c02020",
+     "label": "STOP"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.333,
+     "v": 2.475,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "STOP"
+    },
+    {
+     "id": "hook",
+     "t": "push",
+     "u": 6.6,
+     "v": 3.2,
+     "w": 0.65,
+     "h": 0.65,
+     "col": "e0a020",
+     "label": "HOOK ON"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 6.6,
+     "v": 2.475,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HOOK ON"
+    },
+    {
+     "id": "setdown",
+     "t": "push",
+     "u": 4.867,
+     "v": 3.2,
+     "w": 0.65,
+     "h": 0.65,
+     "col": "e0a020",
+     "label": "SET DOWN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.867,
+     "v": 2.475,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SET DOWN"
+    },
+    {
+     "id": "horn",
+     "t": "push",
+     "u": 13.1,
+     "v": 1.9,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "e0e0e0",
+     "label": "HORN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.1,
+     "v": 1.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "HORN"
+    },
+    {
+     "id": "screen",
+     "t": "push",
+     "u": 10.5,
+     "v": 1.9,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "303a48",
+     "label": "SCREEN"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 10.5,
+     "v": 1.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "SCREEN"
+    },
+    {
+     "id": "ack",
+     "t": "push",
+     "u": 7.9,
+     "v": 1.9,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "e0a020",
+     "label": "ACK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 7.9,
+     "v": 1.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ACK"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 5.3,
+     "v": 1.9,
+     "w": 0.55,
+     "h": 0.55,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 5.3,
+     "v": 1.225,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "m_estop",
+     "t": "mushroom",
+     "u": 2.4,
+     "v": 2.4,
+     "w": 1.3,
+     "h": 1.3,
+     "col": "d01818",
+     "label": "E-STOP"
+    }
+   ]
+  }
+ ]
+}

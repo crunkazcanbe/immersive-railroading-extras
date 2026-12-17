@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/ballast_regulator",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [-0.417, 3.125, 0], "scale": [0.267, 0.267, 0.267]}}
+}

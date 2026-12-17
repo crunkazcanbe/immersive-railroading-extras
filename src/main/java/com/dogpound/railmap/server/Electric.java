@@ -98,6 +98,7 @@ public final class Electric {
                     : com.dogpound.railmap.ohle.Ohle.contact(mc, loco, at, Math.abs(loco.getThrottle()) > 0.01f || brakeW >= 2000, Math.abs(loco.getThrottle()), now);
             if (oc != null && !oc.underWire) oc = null;
             contacts.put(loco, oc);
+            panHeight(mc, loco, now);
             if (brakeW < 2000) continue;
             regenOffered.put(loco, pr.kwRegen);
             boolean ohl = oc != null;
@@ -167,7 +168,7 @@ public final class Electric {
                 }
                 pr.source = 1;
                 topUp(loco, TOPUP_MB);
-            } else if (pr.battery > 0 && RailMapConfig.batteryFuelMb > 0) {   // off the wire / dead line: battery
+            } else if (pr.battery > 0 && RailMapConfig.batteryFuelMb > 0 && !(ohl && !oc.collecting)) {   // off the wire: battery. R2: under a dead / neutral section the main breaker is open - no traction, it coasts
                 int added = topUp(loco, 100);
                 pr.battery = Math.max(0f, pr.battery - added / (float) RailMapConfig.batteryFuelMb);
                 limit = pr.battery > 0 ? 1f : 0f;
@@ -203,6 +204,16 @@ public final class Electric {
             com.dogpound.railmap.ohle.EnergyDispatch.ledger(mc, loco.getUUID(), pr.kwDraw, burnt ? 0 : pr.kwRegen, burnt ? offered : Math.max(0, offered - pr.kwRegen));
         }
         props.markDirty();
+    }
+
+    /** R2: the pantograph's height for the model (control group CAB_PANH, 0 down .. 1 up; a stock's widget config
+     *  scales its pantograph with it): up while collecting or through a neutral section, rising over the 6 s raise. */
+    public static final String PANH = "CAB_PANH";
+
+    private static void panHeight(World mc, LocomotiveDiesel loco, long now) {
+        com.dogpound.railmap.ohle.OhleData.Pan p = com.dogpound.railmap.ohle.OhleData.get(mc).pans.get(loco.getUUID());
+        float h = p == null || p.broken ? 0f : p.up ? 1f : p.raiseAt != 0 && now >= p.raiseAt ? Math.min(1f, (now - p.raiseAt) / 120f) : 0f;
+        if (Math.abs(loco.getControlPosition(PANH) - h) > 0.01f) loco.setControlPosition(PANH, h);
     }
 
     private static boolean beamAt(World mc, BlockPos at) {

@@ -46,9 +46,11 @@ import java.util.Map;
  * The OC interfaces are stripped by {@link Optional} when OpenComputers isn't installed, so the
  * block is still safe to place (it just does nothing).
  */
-@Optional.Interface(iface = "li.cil.oc.api.network.SimpleComponent", modid = "opencomputers")
+@Optional.InterfaceList({@Optional.Interface(iface = "li.cil.oc.api.network.SimpleComponent", modid = "opencomputers"),
+        @Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")})
 public class TileDataLink extends TileEntity implements SimpleComponent, com.dogpound.railmap.settings.ISettingsHolder, net.minecraft.util.ITickable,
-        com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+        com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- 12 V terminal + working front panel (requested feature): the link answers computers only on 12 V; MODE cycles
     // FULL (everything its Settings Console allows) / READ ONLY (no switches, signals, routes, driving...) / OFF; RESET
     // clears the counters and the map cache. LEDs: PWR 12 V, RX a call came in, TX it changed the railway, LINK a

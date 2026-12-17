@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:rail_renewal_train"
+  },
+  "facing=east": {
+   "model": "irextras:rail_renewal_train",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:rail_renewal_train",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:rail_renewal_train",
+   "y": 270
+  }
+ }
+}

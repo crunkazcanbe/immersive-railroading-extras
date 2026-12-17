@@ -73,6 +73,10 @@ public class DisplayPanelRenderer extends TileEntitySpecialRenderer<TileDisplayP
         // Keep a status strip at the bottom out of the map area.
         String st = S.text("strip");
         int strip = "Never".equals(st) ? 0 : "Always".equals(st) || h >= 3 * px / 2 ? 12 : 0;
+        String fault = te.term().fault();
+        if (!te.term().powered()) {                                    // dark screen; its controller still says why when it has 12 V
+            if (fault != null) Minecraft.getMinecraft().fontRenderer.drawString(fault, 4, 4, 0xFF5050);
+        } else {
         map.h = h - strip;
         map.draw(net, trains, -1, -1);
         // chrome (scale bar + compass) belongs INSIDE the map area — drawn at full height it
@@ -80,6 +84,7 @@ public class DisplayPanelRenderer extends TileEntitySpecialRenderer<TileDisplayP
         if (S.bool("chrome")) map.drawChrome();
         map.h = h;
         if (strip > 0) drawStatus(net, trains, w, h, strip, S.bool("stripLast"));
+        }
 
         GL11.glPopAttrib();
         GlStateManager.enableCull();

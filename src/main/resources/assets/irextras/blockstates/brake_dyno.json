@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:brake_dyno"
+  },
+  "facing=east": {
+   "model": "irextras:brake_dyno",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:brake_dyno",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:brake_dyno",
+   "y": 270
+  }
+ }
+}

@@ -30,7 +30,9 @@ import java.util.*;
  * engine (through IR's own engine switch, so the start sequence runs), FAULT RESET, a SAND test, PRINT (the fault log),
  * and the switches that really set the locomotive: AESS, RUN / ISOLATE, auto sanders, traction control, WSP. Needs 12 V.
  */
-public class TileLocoDiag extends TileEntity implements ITickable, IControlled, IWiredGear {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileLocoDiag extends TileEntity implements ITickable, IControlled, IWiredGear, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     private static final double REACH = 12;
     private final ControlState ctl = new ControlState();
     private final Terminal term = new Terminal();

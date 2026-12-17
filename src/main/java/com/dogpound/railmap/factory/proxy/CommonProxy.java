@@ -43,7 +43,9 @@ public class CommonProxy {
             BLOCKS.add(new com.dogpound.railmap.factory.conveyor.BlockConveyor(t));
         for (com.dogpound.railmap.factory.block.BlockPipe.Kind k : com.dogpound.railmap.factory.block.BlockPipe.Kind.values())
             BLOCKS.add(new com.dogpound.railmap.factory.block.BlockPipe(k));
+        BLOCKS.add(new com.dogpound.railmap.factory.conveyor.BlockBeltTunnel());
         for (Block b : BLOCKS) e.getRegistry().register(b);
+        GameRegistry.registerTileEntity(com.dogpound.railmap.factory.conveyor.TileBeltTunnel.class, new ResourceLocation(Factory.MODID, "belt_tunnel"));
         GameRegistry.registerTileEntity(TileMachine.class, new ResourceLocation(Factory.OLD_MODID, "machine"));
         GameRegistry.registerTileEntity(TilePort.class, new ResourceLocation(Factory.OLD_MODID, "port"));
         GameRegistry.registerTileEntity(com.dogpound.railmap.factory.block.TilePipe.class, new ResourceLocation(Factory.OLD_MODID, "pipe"));

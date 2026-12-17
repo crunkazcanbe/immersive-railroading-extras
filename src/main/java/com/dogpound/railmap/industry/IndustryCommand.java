@@ -24,6 +24,17 @@ public final class IndustryCommand {
 
     private static void say(ICommandSender s, String m) { s.sendMessage(new TextComponentString(m)); }
 
+    /** R3 test fuel for a gas station: the first gas-like fluid registered (any mod's natural gas), else lava-free fallback "oil" / water */
+    private static net.minecraftforge.fluids.Fluid pick() {
+        for (String n : new String[]{"naturalgas", "gas", "methane", "biogas", "diesel", "oil", "fuel", "ethanol"}) {
+            net.minecraftforge.fluids.Fluid f = net.minecraftforge.fluids.FluidRegistry.getFluid(n);
+            if (f != null) return f;
+        }
+        for (net.minecraftforge.fluids.Fluid f : net.minecraftforge.fluids.FluidRegistry.getRegisteredFluids().values())
+            if (Station.gas(new FluidStack(f, 1))) return f;
+        return net.minecraftforge.fluids.FluidRegistry.WATER;
+    }
+
     public static void run(ICommandSender sender, World w, String[] a) {
         String sub = a.length > 1 ? a[1].toLowerCase(Locale.ROOT) : "";
         switch (sub) {
@@ -56,6 +67,35 @@ public final class IndustryCommand {
                 say(sender, !s.live ? "§cNo live supply touching " + bp + ": " + s.why
                         : String.format(Locale.ROOT, "§bNetwork #%d %s§7: %.1f%% volts, %s, THD %.2f%%, unbalance %.2f%%%s", s.net, s.level, s.pu * 100,
                         s.ac ? String.format(Locale.ROOT, "%.2f Hz", s.hz) : "DC", s.thdV, s.vuf, s.shed ? " §c· INDUSTRY SHED" : ""));
+                return;
+            }
+            case "freq": {                                                   // R3: every AC network's frequency + balance
+                com.dogpound.railmap.grid.GridData d = com.dogpound.railmap.grid.GridData.get(w);
+                for (com.dogpound.railmap.grid.GridData.Net n : d.nets())
+                    if (n.level != null && n.level.ac && n.problem.isEmpty()) say(sender, "§bNet #" + n.id + " " + n.level.label + "§7 " + com.dogpound.railmap.grid.Frequency.line(n));
+                return;
+            }
+            case "station": {                                                // R3: /irextras industry station x y z [start|stop|fuel|trip]
+                if (a.length < 5) { say(sender, "/irextras industry station <x> <y> <z> [start|stop|fuel|trip]"); return; }
+                BlockPos bp;
+                try { bp = new BlockPos(Integer.parseInt(a[2]), Integer.parseInt(a[3]), Integer.parseInt(a[4])); } catch (NumberFormatException e) { say(sender, "Bad position"); return; }
+                if (!(w.getTileEntity(bp) instanceof TileIndustry t) || !t.kind().grid()) { say(sender, "§cNo power station / HVDC converter there"); return; }
+                String op = a.length > 5 ? a[5].toLowerCase(Locale.ROOT) : "";
+                if (!op.isEmpty() && !sender.canUseCommand(2, "irextras")) { say(sender, "Needs op."); return; }
+                switch (op) {
+                    case "start": say(sender, t.station != null ? t.station.start(sender.getName()) : t.hvdc.start(sender.getName())); break;
+                    case "stop": say(sender, t.station != null ? t.station.stop(sender.getName()) : t.hvdc.stop(sender.getName())); break;
+                    case "fuel":
+                        if (t.station == null) break;
+                        if (t.kind() == IndustryKind.GAS_STATION) t.station.tank.fillInternal(new FluidStack(pick(), 16000), true);
+                        else for (int i = 0; i < 9; i++) t.stock.setStackInSlot(i, new ItemStack(net.minecraft.init.Items.COAL, 64));
+                        say(sender, "§aFuelled"); break;
+                    case "trip":
+                        if (t.station != null) { com.dogpound.railmap.grid.GridData d = com.dogpound.railmap.grid.GridData.get(w); BlockPos gp = t.station.genPos(); if (gp != null) t.station.trip(t.station.node(d, gp), d, "TRIPPED BY TEST (command)"); }
+                        say(sender, "§cTripped"); break;
+                    default: break;
+                }
+                say(sender, "§b" + t.label() + "§7 " + (t.station != null ? t.station.line() : t.hvdc.why) + (t.gridLive() ? "" : " §c(no grid terminal - not formed or built before R3)"));
                 return;
             }
             default: break;

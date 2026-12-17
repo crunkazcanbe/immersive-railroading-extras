@@ -53,7 +53,7 @@ public class CommonProxy implements IGuiHandler {
     public static Item container;
     /** Every block this mod registers, in order, so item registration follows automatically. */
     public static net.minecraft.item.Item multimeter;
-    public static net.minecraft.item.Item screwdriver, padlock, substationKit, instrumentWire, part;
+    public static net.minecraft.item.Item screwdriver, padlock, substationKit, tractionKit, instrumentWire, part;
     public static net.minecraft.item.Item spare;   // depot spares (depot.ItemSpare)
     public static net.minecraft.item.Item workPermit, lotoKey, studyLaptop;   // protection + permits (grid/)
     public static net.minecraft.item.Item[] trackItems = new net.minecraft.item.Item[0];   // track/ tools
@@ -76,6 +76,9 @@ public class CommonProxy implements IGuiHandler {
         gantryDeck  = add(new com.dogpound.railmap.signal.BlockGantryDeck());
         gantryRail  = add(new com.dogpound.railmap.signal.BlockGantryRail());
         gantryAntenna = add(new com.dogpound.railmap.signal.BlockGantryAntenna());
+        add(new com.dogpound.railmap.signal.BlockCrossingPanels());   // level-crossing road surface under the track
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("create"))      // 12-12 compat: Create Motor-Generator (soft)
+            for (Block b : com.dogpound.railmap.compat.create.CreateCompat.blocks()) add(b);
         // What goes under the rail.
         add(new BlockTrackCircuit(true));    // insulated joint: block boundary
         add(new BlockTrackCircuit(false));   // track circuit: detector + redstone out
@@ -103,11 +106,13 @@ public class CommonProxy implements IGuiHandler {
         add(new com.dogpound.railmap.block.BlockTicketGate());
         add(new com.dogpound.railmap.block.BlockPaSpeaker());
         add(new com.dogpound.railmap.doors.BlockStationDoors());
-        for (com.dogpound.railmap.grid.GridKind k : com.dogpound.railmap.grid.GridKind.values()) add(new com.dogpound.railmap.grid.BlockGrid(k));
+        for (com.dogpound.railmap.grid.GridKind k : com.dogpound.railmap.grid.GridKind.values()) if (!k.portOnly()) add(new com.dogpound.railmap.grid.BlockGrid(k));
         for (com.dogpound.railmap.grid.BlockInstrument.Inst i : com.dogpound.railmap.grid.BlockInstrument.Inst.values()) add(new com.dogpound.railmap.grid.BlockInstrument(i));
         // instrument wiring: wires, bundled cable, taps, radios, gauge panels
         instrumentWireBlock = add(new com.dogpound.railmap.wire.BlockWire(false));
         add(new com.dogpound.railmap.wire.BlockWire(true));
+        add(new com.dogpound.railmap.wire.BlockTrunk(false));                // 12-12: all-in-one trunk + its breakout box
+        add(new com.dogpound.railmap.wire.BlockTrunk(true));
         add(new com.dogpound.railmap.wire.BlockTap());
         add(new com.dogpound.railmap.wire.BlockRadio(false));
         add(new com.dogpound.railmap.wire.BlockRadio(true));
@@ -131,14 +136,20 @@ public class CommonProxy implements IGuiHandler {
         add(new com.dogpound.railmap.vehicle.BlockFormationDesk()); // her list 107 + 110: formation & livery desk
         add(new com.dogpound.railmap.program.BlockControlDesk());
         add(new com.dogpound.railmap.program.BlockNXDesk());
+        add(new com.dogpound.railmap.program.BlockLogicController());   // 12-10 overhaul: drag-and-connect PLC
+        add(new com.dogpound.railmap.safety.SafetyBlock("touch_screen", com.dogpound.railmap.program.TileTouchScreen::new, new double[]{0, 0, 14.3, 16, 16, 16},
+                "Touch Screen: show any machine / signal / train value, dials, lamps and touch buttons - up to 4 x 3 blocks",
+                "Sneak + right-click with an empty hand: lay it out. Buttons drive a variable or chN for Logic Controllers. 12 V"));
         for (com.dogpound.railmap.industry.IndustryKind k : com.dogpound.railmap.industry.IndustryKind.values())
-            add(new com.dogpound.railmap.industry.BlockIndustry(k));
+            add(k == com.dogpound.railmap.industry.IndustryKind.TOWN_MARKET ? new com.dogpound.railmap.industry.BlockIndustry(k)
+                    : new com.dogpound.railmap.industry.BlockBigIndustry(k));   // phase 1: production industries are full-size plants too
         add(new com.dogpound.railmap.doors.BlockPlatformDoor(false));
         add(new com.dogpound.railmap.doors.BlockPlatformDoor(true));
         // Measuring devices in the rail.
         add(new com.dogpound.railmap.block.BlockWayside(com.dogpound.railmap.block.TileWayside.Kind.SCALE));
         add(new com.dogpound.railmap.block.BlockWayside(com.dogpound.railmap.block.TileWayside.Kind.AEI));
         add(new com.dogpound.railmap.signal.BlockRailSign());
+        for (Block b : com.dogpound.railmap.ussigns.UsRail.create()) add(b);      // 12-06: US railroad signs (5 posts) + derail + signal-call radio
         for (Block b : com.dogpound.railmap.safety.SafetyBlocks.create()) add(b);   // signalling safety (#19-28 + fault lab)
         for (Block b : com.dogpound.railmap.safety.SigBlocks.create()) add(b);      // signalling batch 3 (#11-20, #46, #48, #49)
         for (Block b : com.dogpound.railmap.depot.DepotBlocks.create()) add(b);          // depots + rolling stock (her list section 8, #83, #84)
@@ -222,6 +233,7 @@ public class CommonProxy implements IGuiHandler {
         GameRegistry.registerTileEntity(com.dogpound.railmap.block.TileDataLink.class, new ResourceLocation(RailMap.MODID, "data_link"));
         GameRegistry.registerTileEntity(com.dogpound.railmap.block.TileMaintenanceDepot.class, new ResourceLocation(RailMap.MODID, "maintenance_depot"));
         GameRegistry.registerTileEntity(com.dogpound.railmap.block.TilePowerPost.class, new ResourceLocation(RailMap.MODID, "power_post"));
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("create")) com.dogpound.railmap.compat.create.CreateCompat.tiles();   // 12-12 compat
         com.dogpound.railmap.safety.SafetyBlocks.registerTiles();
         com.dogpound.railmap.safety.SigBlocks.registerTiles();                     // signalling batch 3
         com.dogpound.railmap.depot.DepotBlocks.registerTiles();
@@ -230,6 +242,7 @@ public class CommonProxy implements IGuiHandler {
         com.dogpound.railmap.crew.CrewBlocks.registerTiles();                      // batch 5 #7 #9
         com.dogpound.railmap.industry.IndustryBlocks.registerTiles();
         com.dogpound.railmap.track.TrackBlocks.registerTiles();
+        com.dogpound.railmap.ussigns.UsRail.registerTiles();
         com.dogpound.railmap.incident.IncidentBlocks.registerTiles();
         com.dogpound.railmap.planning.PlanBlocks.registerTiles();
         com.dogpound.railmap.admin.Admin.registerTiles();
@@ -240,6 +253,8 @@ public class CommonProxy implements IGuiHandler {
         com.dogpound.railmap.stn.StnBlocks.registerTiles();                         // ChatGPT batch 3 #21-35
         com.dogpound.railmap.stnlife6.LifeBlocks.registerTiles();                  // batch 6c #11-15 station life
         com.dogpound.railmap.logic.LogicBlocks.registerTiles();                    // railway logic modules (#99)
+        GameRegistry.registerTileEntity(com.dogpound.railmap.program.TileLogicController.class, new ResourceLocation(RailMap.MODID, "logic_controller"));   // 12-10 overhaul
+        GameRegistry.registerTileEntity(com.dogpound.railmap.program.TileTouchScreen.class, new ResourceLocation(RailMap.MODID, "touch_screen"));
         com.dogpound.railmap.asset.AssetBlocks.registerTiles();                    // assets + maintenance (48-next list)
         com.dogpound.railmap.build6a.B6Blocks.registerTiles();                     // batch 6a construction machines
         com.dogpound.railmap.ctl.CtlBlocks.registerTiles();                        // next-48: grid, control + comms
@@ -257,6 +272,7 @@ public class CommonProxy implements IGuiHandler {
         for (Block b : ALL_BLOCKS) {
             if (b == instrumentWireBlock || b == consolePart || b == officePart) continue;                                   // placed by the Instrument Wire item
             boolean cable = b instanceof com.dogpound.railmap.grid.BlockGrid && ((com.dogpound.railmap.grid.BlockGrid) b).kind == com.dogpound.railmap.grid.GridKind.CABLE;
+            if (b instanceof com.dogpound.railmap.big.BlockBigMachine) { e.getRegistry().register(com.dogpound.railmap.big.Big.item(b)); continue; }   // full size: places only where it fits
             e.getRegistry().register((cable ? new com.dogpound.railmap.grid.ItemPowerCable(b) : new ItemBlock(b)).setRegistryName(b.getRegistryName()));
         }
         railMap = new ItemRailMap();
@@ -268,7 +284,8 @@ public class CommonProxy implements IGuiHandler {
         screwdriver = new com.dogpound.railmap.grid.ItemScrewdriver();
         padlock = new com.dogpound.railmap.grid.ItemPadlock();
         substationKit = new com.dogpound.railmap.grid.ItemSubstationKit();
-        e.getRegistry().registerAll(screwdriver, padlock, substationKit);
+        tractionKit = new com.dogpound.railmap.grid.ItemSubstationKit(true);
+        e.getRegistry().registerAll(screwdriver, padlock, substationKit, tractionKit);
         workPermit = new com.dogpound.railmap.grid.ItemPermit();
         lotoKey = new com.dogpound.railmap.grid.ItemLotoKey();
         studyLaptop = new com.dogpound.railmap.grid.ItemStudyLaptop();
@@ -304,6 +321,9 @@ public class CommonProxy implements IGuiHandler {
     public void acceptCab(com.dogpound.railmap.network.PacketCab p) {}
 
     public void openScaleGui(net.minecraft.util.math.BlockPos pos, String what, float scale) {}
+
+    /** 12-10 overhaul: 0 = Logic Controller node editor, 1 = panel part settings, 2 = touch screen editor (client only) */
+    public void openPlcGui(int kind, net.minecraft.util.math.BlockPos pos) {}
 
     /** Settings Console data arrived (client only) */
     public void settingsData(com.dogpound.railmap.network.PacketSettings msg) {}

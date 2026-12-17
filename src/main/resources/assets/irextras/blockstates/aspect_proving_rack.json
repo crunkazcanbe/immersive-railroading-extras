@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:aspect_proving_rack"
+  },
+  "facing=east": {
+   "model": "irextras:aspect_proving_rack",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:aspect_proving_rack",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:aspect_proving_rack",
+   "y": 270
+  }
+ }
+}

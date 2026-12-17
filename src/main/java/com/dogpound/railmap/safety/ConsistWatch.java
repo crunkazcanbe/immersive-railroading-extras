@@ -218,14 +218,26 @@ public final class ConsistWatch {
         }
         String why = "DIVIDED TRAIN " + from.headcode + ": " + part.cars + " vehicle(s) (" + part.headcode + ") parted at " + Math.round(part.x) + "," + Math.round(part.z)
                 + " at " + Math.round(Math.abs(from.speed)) + " km/h";
-        lose(mc, d, from, why, now);
-        lose(mc, d, part, why, now);
+        // a coupler that bounces (slack running in and out, cars nudging each other) divides and re-couples the same
+        // train over and over: the first parting alarms and tells the crew, repeats within a minute only set the state
+        Long last = DIVIDED.get(from.id);
+        boolean quiet = last != null && now - last < 20 * 60;
+        DIVIDED.put(from.id, now);
+        lose(mc, d, from, why, now, quiet || from.integrity == 2);
+        lose(mc, d, part, why, now, true);                                   // the crew hears it once, on the train they ride
     }
 
-    static void lose(World mc, SafetyData d, SafetyData.TrainRec r, String why, long now) {
+    /** train id -> world time it last divided (chat / alarm rate limit) */
+    private static final Map<String, Long> DIVIDED = new HashMap<>();
+
+    static void lose(World mc, SafetyData d, SafetyData.TrainRec r, String why, long now) { lose(mc, d, r, why, now, r.integrity == 2); }
+
+    /** quiet: the state changes (signals, routes) but no new alarm, log line or chat - it already said so */
+    static void lose(World mc, SafetyData d, SafetyData.TrainRec r, String why, long now, boolean quiet) {
         r.integrity = 2;
         r.integrityWhy = why;
         r.integritySince = now;
+        if (quiet) return;
         AlarmManager.get(mc).raise(mc, "integrity:" + r.id, AlarmManager.Cat.INCIDENT, AlarmManager.Sev.CRITICAL, why, new BlockPos(r.x, r.y, r.z), true);
         Recorder.event(mc, "INTEGRITY LOST " + r.headcode + ": " + why);
         d.log(mc, "INTEGRITY", r.headcode, why, 2, 3);

@@ -1,0 +1,184 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/bogie_assembly_big_p1007.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_bogie_assembly_big_p7",
+"particle": "irextras:blocks/bb_bogie_assembly_big_p7"
+},
+"elements": [
+{
+"__comment": "pit light",
+"from": [
+-15.003,
+0.597,
+6.697
+],
+"to": [
+-14.397,
+1.003,
+7.003
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+0.75,
+0.75
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.25,
+0.25,
+1.75,
+0.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "pit light",
+"from": [
+-11.018,
+0.582,
+6.682
+],
+"to": [
+-10.382,
+1.018,
+7.018
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+0.75,
+0.75
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.25,
+0.25,
+1.75,
+0.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "pit light",
+"from": [
+-7.388,
+0.612,
+6.712
+],
+"to": [
+-6.812,
+0.988,
+6.988
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+0.75,
+0.75
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.25,
+0.25,
+1.75,
+0.5
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

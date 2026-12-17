@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/bof",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [1.406, -1.641, 0], "scale": [0.263, 0.263, 0.263]}}
+}

@@ -26,7 +26,7 @@ public class TileRadioMast extends SafetyTile implements IPickable {
 
     public double txDbm() { return new double[]{30, 37, 44}[Math.min(2, Math.max(0, ctl.get("s_power")))]; }
 
-    public boolean healthy() { return powered() && !term.burnt && !FaultLab.has(world, FaultLab.Kind.RADIO_CUT, pos); }
+    public boolean healthy() { return powered() && !term.burnt && !FaultLab.has(world, FaultLab.Kind.RADIO_CUT, pos) && com.dogpound.railmap.net7.Net7.cut(world, pos) == null && com.dogpound.railmap.net7.Net7.ctrlDown(world, pos) == null; }   // batch 7 G: backhaul / controller
 
     @Override public String gearState() { return !powered() ? "OFF AIR - no 12 V" : !healthy() ? "OFF AIR - link cut (fault lab)" : "on air · " + linked + " train(s) · " + radius() + " m cell"; }
     @Override public int wiredLamp() { return healthy() ? 1 : 3; }

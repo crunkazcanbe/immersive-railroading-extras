@@ -19,9 +19,13 @@ public class GridTicker {
         // a network that went dead for lack of energy comes back once its sources have some again (generators run up,
         // an intake gets fed): the "No energy" verdict is only made on a rebuild, so ask for one
         for (GridData.Net n : d.nets()) {
-            if (!n.problem.startsWith("No energy")) continue;
+            if (!n.problem.startsWith("No energy") && !n.problem.startsWith("Upstream: No energy")) continue;
             boolean refilled = false;
             for (long p : n.nodes) { GridData.Node nd = d.nodes().get(p); if (nd.energy > 0 && ((nd.kind.source() && nd.feeding()) || (nd.kind == GridKind.BATTERY && nd.batOn))) refilled = true; }
+            for (long cv : n.ins) {                                        // R3: fed through a transformer from a network that has energy again
+                GridData.Node c = d.nodes().get(cv);
+                if (c != null && c.upNet >= 0 && c.upNet < d.nets().size() && d.nets().get(c.upNet).problem.isEmpty() && d.nets().get(c.upNet).energy > 0) refilled = true;
+            }
             if (refilled) { d.touch(); break; }
         }
         GridSolver.solve(e.world, d);                                  // real electricity: P/Q/S, currents, drops, cable heat
@@ -35,6 +39,7 @@ public class GridTicker {
             Ups.tick(e.world, d);                                      // 12 V battery chargers / UPS (#41)
         } finally { Protection.flush(); }
         for (GridData.Net n : d.nets()) {
+            n.regenLast = n.regenOut; n.regenTotal += n.regenOut; n.regenOut = 0;   // R2: regen fed back up the line, for the meters
             double load = n.drawThisSecond / 20.0, rating = (double) GridData.RATING * Math.max(1, n.transformers);
             // capacitor bank: AUTO switches in the steps the load needs (4 steps cover a full rating)
             int need = (int) Math.min(4, Math.ceil(4 * load / rating));
@@ -111,7 +116,7 @@ public class GridTicker {
                 BlockPos bp = BlockPos.fromLong(p);
                 if (n.level != null && TileGrid.hasIed(d, bp)) continue;           // an IED times its own overcurrent in real amps (real networks)
                 if (e.world.isBlockLoaded(bp) && e.world.getTileEntity(bp) instanceof TileGrid t) t.checkOverload(n);
-                else if (nd.breaker == 0 && n.lastSecond > (long) TileGrid.relayRating(d, bp, nd.rating) * 20) { nd.breaker = 2; nd.lastTrip = "overload " + n.lastSecond / 20 + " FE/t"; History.log(e.world, bp, "TRIP", nd.lastTrip); d.touch(); }
+                else if (nd.breaker == 0 && TileGrid.ownLoad(nd, n) > (long) TileGrid.relayRating(d, bp, nd.rating) * 20) { nd.breaker = 2; nd.lastTrip = "overload " + TileGrid.ownLoad(nd, n) / 20 + " FE/t"; History.log(e.world, bp, "TRIP", nd.lastTrip); d.touch(); }
             }
         }
         d.balance();

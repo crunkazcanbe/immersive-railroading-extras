@@ -316,6 +316,14 @@ public final class ProgramData extends WorldSavedData {
         return SignalRegistry.mastAt(w.provider.getDimension(), new Vec3i(p.getX(), p.getY(), p.getZ()));
     }
 
+    /** 12-10: a Logic Controller's output node does one Control Desk action (same checks, alarms and audit) */
+    public void perform(World w, String owner, Rule.Act a, long lp, long lp2, int c, String text) {
+        Rule r = new Rule();
+        r.id = -1;
+        r.name = owner;
+        act(w, r, a, lp, lp2, c, text, 1);
+    }
+
     private void act(World w, Rule r, Rule.Act a, long lp, long lp2, int c, String text, int depth) {
         BlockPos p = BlockPos.fromLong(lp);
         String owner = "program#" + r.id;

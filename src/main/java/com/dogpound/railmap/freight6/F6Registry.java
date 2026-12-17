@@ -45,9 +45,9 @@ public final class F6Registry {
         b("grain_leg", TileGrainLeg::new, full,
                 "Grain Leg: bucket elevator with head house, distributor to BIN 1-6 or the DRYER, the plant MCC and control desk",
                 "Lifts grain from the pit (12 blocks) to the bin / dryer you pick. AUTO, choke alarm, ammeter, paged screen. Mains + 12 V");
-        b("grain_dryer", TileGrainDryer::new, full,
+        BLOCKS.add(new com.dogpound.railmap.big.BlockBigUnit("grain_dryer", net.minecraft.block.material.Material.IRON, TileGrainDryer::new, full, false,
                 "Grain Dryer: mixed-flow tower dryer with garner, coal burner, fan, plenum and cooling section",
-                "Fill it via the leg (DRYER), BURNER key + START: dries to the TARGET % and discharges to a bin. Coal / charcoal fuel. Mains + 12 V");
+                "Fill it via the leg (DRYER), BURNER key + START: dries to the TARGET % and discharges to a bin. Coal / charcoal fuel. Mains + 12 V"));
         b("grain_silo", TileGrainSilo::new, full,
                 "Grain Silo: corrugated steel bin on a hopper bottom - level gauge, cable thermometers, aeration fan, outlet gate",
                 "Stores 1 000 t of one grain. Wet grain heats (HOT SPOT) - aerate or dry it. Gate lever feeds the loadout. Mains + 12 V");
@@ -103,7 +103,7 @@ public final class F6Registry {
 
     @SubscribeEvent
     public static void items(RegistryEvent.Register<Item> e) {
-        for (Block x : BLOCKS) e.getRegistry().register(new ItemBlock(x).setRegistryName(x.getRegistryName()));
+        for (Block x : BLOCKS) e.getRegistry().register(com.dogpound.railmap.big.Big.item(x));   // full-size machines place only where they fit
         e.getRegistry().register(kit = new ItemHolidayKit());
     }
 

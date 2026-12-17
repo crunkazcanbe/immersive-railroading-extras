@@ -22,7 +22,9 @@ import java.util.Map;
  * It accepts a ticket travelling either way: outbound from this station, or arriving at it. A
  * spent ticket is refused, which is what makes a round trip worth the extra fare.
  */
-public class TileTicketGate extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "nl.melonstudios.create.tileentity.IDisplaySource", modid = "create")
+public class TileTicketGate extends TileEntity implements ITickable, com.dogpound.railmap.settings.ISettingsHolder, com.dogpound.railmap.wire.IWiredGear, com.dogpound.railmap.controls.IControlled, nl.melonstudios.create.tileentity.IDisplaySource {
+    @Override public String displayText() { return com.dogpound.railmap.wire.IWiredMachine.display(this); }   // 12-12: Create Display Link
     // ---- working controls (requested feature): reader lamps green / red on 12 V, staff key holds the paddles open
     private final com.dogpound.railmap.controls.ControlState ctl = new com.dogpound.railmap.controls.ControlState();
     @Override public com.dogpound.railmap.controls.ControlState controls() { return ctl; }
@@ -53,6 +55,9 @@ public class TileTicketGate extends TileEntity implements ITickable, com.dogpoun
 
     private final com.dogpound.railmap.settings.SettingsStore cfg = new com.dogpound.railmap.settings.SettingsStore(this);
     private int passed, refused;
+    /** batch 7 #66 fare console: the gate's counters */
+    public int passedCount() { return passed; }
+    public int refusedCount() { return refused; }
 
     @Override public String settingsTitle() { return "Fare Gate"; }
     @Override public com.dogpound.railmap.settings.SettingsStore settings() { return cfg; }

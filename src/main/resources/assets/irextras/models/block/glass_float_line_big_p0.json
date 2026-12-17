@@ -1,0 +1,181 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/glass_float_line_big_p1000.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_glass_float_line_big_p0",
+"particle": "irextras:blocks/bb_glass_float_line_big_p0"
+},
+"elements": [
+{
+"__comment": "peephole glow",
+"from": [
+-5.938,
+12.912,
+5.562
+],
+"to": [
+-5.262,
+13.588,
+5.588
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+1.0,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "peephole glow",
+"from": [
+-2.748,
+12.902,
+5.552
+],
+"to": [
+-2.052,
+13.598,
+5.598
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+1.0,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "peephole glow",
+"from": [
+0.442,
+12.892,
+5.542
+],
+"to": [
+1.158,
+13.608,
+5.608
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+1.0,
+1.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "peephole glow",
+"from": [
+3.632,
+12.882,
+5.532
+],
+"to": [
+4.368,
+13.618,
+5.618
+],
+"faces": {
+"north": {
+"uv": [
+0.25,
+0.25,
+1.0,
+1.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

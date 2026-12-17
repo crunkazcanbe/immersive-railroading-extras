@@ -11,6 +11,7 @@ tile.irextras.insulated_joint.name=Insulated Joint
 tile.irextras.track_circuit.name=Track Circuit
 tile.irextras.crossing_signal.name=Crossing Signal
 tile.irextras.crossing_gate.name=Crossing Gate
+tile.irextras.crossing_panels.name=Level Crossing Panels
 tile.irextras.crossing_cantilever.name=Crossing Cantilever
 tile.irextras.whistle_post.name=Whistle Post
 tile.irextras.milepost.name=Milepost
@@ -348,6 +349,9 @@ tile.irextras.industry_steel_mill.name=Steel Mill
 tile.irextras.industry_flour_mill.name=Flour Mill & Bakery
 tile.irextras.industry_cement_works.name=Cement Works
 tile.irextras.industry_power_station.name=Coal Power Station
+tile.irextras.industry_gas_station.name=Gas Turbine Power Station
+tile.irextras.industry_hydro_station.name=Hydro Power Station
+tile.irextras.industry_hvdc_station.name=HVDC Converter Station
 tile.irextras.industry_town_market.name=Town Market
 tile.irextras.channel_io.name=Redstone Interface (channels + Project Red bundled)
 tile.irextras.signal_box.name=Signal Box Computer
@@ -372,6 +376,7 @@ tile.irextras.grid_motor.name=Electric Motor (3-phase, with starter)
 item.irextras.screwdriver.name=Electrician's Screwdriver (1000 V insulated)
 item.irextras.lockout_padlock.name=Lockout Padlock + Danger Tag
 item.irextras.substation_kit.name=Unit Substation Kit (13.8 kV → 480 V)
+item.irextras.traction_substation_kit.name=Traction Substation Kit (25 kV → contact wire)
 death.attack.irextras.zap=%1$s touched something live
 tile.irextras.grid_auto.name=Auto Controller
 tile.irextras.grid_ied.name=Protection IED (50/51 · 87T · 50N · 27/59 · 81)
@@ -388,6 +393,8 @@ item.irextras.protection_laptop.name=Protection Engineer's Laptop
 item.irextras.instrument_wire.name=Instrument Wire
 tile.irextras.instrument_wire.name=Instrument Wire
 tile.irextras.bundled_cable.name=Bundled Instrument Cable
+tile.irextras.trunk_cable.name=Trunk Cable (12 V + Mains + Signals)
+tile.irextras.trunk_breakout.name=Trunk Breakout Box
 tile.irextras.grid_tap.name=Grid Tap
 tile.irextras.radio_transmitter.name=Radio Transmitter
 tile.irextras.radio_receiver.name=Radio Receiver
@@ -536,7 +543,8 @@ tile.irextras.conveyor_fast.name=Fast Belt Conveyor
 tile.irextras.conveyor_express.name=Express Belt Conveyor
 tile.irextras.borehole_pump.name=Borehole Pump Controller
 tile.irextras.water_tower.name=Water Tower Controller
-tile.irextras.pipe.name=Pride Pipe
+tile.irextras.pipe.name=Steel Pipe
+tile.irextras.belt_tunnel.name=Belt Tunnel
 tile.irextras.gate_valve.name=Gate Valve
 tile.irextras.flow_meter.name=Flow Meter
 tile.irextras.overhead_loader.name=Overhead Loading Silo Controller
@@ -840,3 +848,272 @@ tile.irextras.halloween_display.name=Halloween Display
 item.irextras.holiday_kit_xmas.name=Train Christmas Lights Kit
 item.irextras.holiday_kit_ghost.name=Ghost Train Decoration Kit
 entity.irextras.forklift.name=Forklift
+
+# batch 7 C signalling test gear (#21-30)
+tile.irextras.aspect_proving_rack.name=Signal Aspect Proving Rack
+tile.irextras.route_release_cabinet.name=Route Release Timer Cabinet
+tile.irextras.points_detection_panel.name=Points Detection Test Panel
+tile.irextras.signal_relay_room.name=Signal Relay Room Rack
+tile.irextras.braking_curve_calc.name=Braking Curve Calculator
+tile.irextras.signal_data_logger.name=Signal Data Logger
+tile.irextras.commissioning_desk.name=Interlocking Commissioning Simulator
+
+# batch 7 B #11 #12 #14 #15 #18 #20: control room
+tile.irextras.ops_wall.name=Regional Operations Wall
+tile.irextras.regulation_desk.name=Train Regulation Desk
+tile.irextras.recovery_calculator.name=Timetable Recovery Calculator
+tile.irextras.partition_controller.name=Network Partition Controller
+tile.irextras.priority_selector.name=Traffic Priority Selector
+tile.irextras.handover_terminal.name=Dispatcher Handover Terminal
+
+# batch 7 D #32 #35 #37 #38 #73 #74: load bank, mimic panel, cable fault bench, cell monitor, motor bench, brake dyno
+tile.irextras.load_bank.name=Load Bank Test Cabinet
+tile.irextras.mimic_panel.name=Substation Mimic Panel
+tile.irextras.cable_fault_bench.name=Cable Fault Location Bench
+tile.irextras.battery_cell_monitor.name=Battery Cell Monitoring Cabinet
+tile.irextras.motor_test_bench.name=Traction Motor Test Bench
+tile.irextras.brake_dyno.name=Brake Dynamometer
+
+# batch 7 F #72-80 workshop: alignment rig, vibration analyzer, wiring test rack, parts washer, reliability dashboard
+tile.irextras.bogie_align_rig.name=Bogie Alignment Rig
+tile.irextras.wiring_test_rack.name=Train Wiring Test Rack
+tile.irextras.parts_washer.name=Automatic Parts Washer
+tile.irextras.reliability_dashboard.name=Fleet Reliability Dashboard
+item.irextras.vibration_analyzer.name=Bearing Vibration Analyzer
+
+# batch 7 A: locomotive cab equipment
+tile.irextras.cab_master_controller.name=Master Traction Controller
+tile.irextras.cab_air_brake_console.name=Dual Air-Brake Console
+tile.irextras.cab_hv_cabinet.name=HV Traction Cabinet
+tile.irextras.cab_driver_display.name=Multifunction Driver Display
+tile.irextras.cab_mode_selector.name=Traction Mode Selector
+tile.irextras.cab_shunt_console.name=Shunting Joystick Console
+tile.irextras.cab_fault_board.name=Cab Fault-Injection Switchboard
+
+# batch 7 E #101-106: factory automation - DCS station, PID panel, recipe controller, batch sequencer, vision station, teach pendant
+tile.irextras.dcs_station.name=DCS Operator Station
+tile.irextras.pid_panel.name=PID Loop Tuning Panel
+tile.irextras.recipe_controller.name=Industrial Recipe Controller
+tile.irextras.batch_sequencer.name=Batch Sequencer Cabinet
+tile.irextras.vision_station.name=Machine Vision Inspection Station
+item.irextras.teach_pendant.name=Robot Teach Pendant
+
+# batch 7 H #107-110 + #57: weigh-feeder, compressor sequencer, waste heat recovery, energy optimizer, bulk cargo flow control room
+tile.irextras.weigh_feeder.name=Industrial Weigh-Feeder Controller
+tile.irextras.compressor_seq.name=Compressor Sequencing Cabinet
+tile.irextras.heat_recovery.name=Waste Heat Recovery Control Panel
+tile.irextras.energy_optimizer.name=Factory Energy Optimization Console
+tile.irextras.bulk_flow.name=Bulk Cargo Flow Control Room
+
+# batch 7 L #111 #112 #114 #115 #120: digital twin, scenario desk, training simulator, desk builder, master console
+tile.irextras.digital_twin.name=3D Railway Digital Twin
+tile.irextras.scenario_desk.name=Scenario Selector Desk
+tile.irextras.master_console.name=Master Railway Systems Engineering Console
+tile.irextras.training_simulator.name=Operator Training Simulator Cabinet
+tile.irextras.desk_controller.name=Desk Builder Controller
+tile.irextras.desk_mod_screen.name=Desk Module: Screen
+tile.irextras.desk_mod_buttons.name=Desk Module: Button Bank
+tile.irextras.desk_mod_encoder.name=Desk Module: Rotary Encoders
+tile.irextras.desk_mod_key.name=Desk Module: Key Switch
+tile.irextras.desk_mod_gauge.name=Desk Module: Gauges
+tile.irextras.desk_mod_joystick.name=Desk Module: Joystick
+
+# batch 7 G #81 #82 #83 #85 #90: patch cabinet, switch console, spectrum analyzer, changeover panel, SOC console
+tile.irextras.fiber_patch_cabinet.name=Fibre Network Patch Cabinet
+tile.irextras.network_switch_console.name=Network Switch Console
+tile.irextras.radio_spectrum_analyzer.name=Radio Spectrum Analyzer
+tile.irextras.controller_changeover_panel.name=Redundant Controller Changeover Panel
+tile.irextras.cyber_soc_console.name=Cybersecurity Operations Console
+
+# batch 7 K #43 #44 #45 #16 #118: ballast regulator, rail renewal train, bridge inspection winch, restart panel, scenario generator
+tile.irextras.ballast_regulator.name=Ballast Regulator Control Desk
+tile.irextras.rail_renewal_train.name=Rail Renewal Train Console
+tile.irextras.bridge_inspection_winch.name=Bridge Inspection Winch Controller
+tile.irextras.controlled_restart_panel.name=Controlled Restart Panel
+tile.irextras.blackout_scenario_gen.name=Blackout and Recovery Scenario Generator
+
+# batch 7 J #91 #92 #93 #97 #99: flood barrier desk + gate, slope console, wind park desk, noise station, water treatment desk
+tile.irextras.flood_barrier_desk.name=Flood Barrier Control Desk
+tile.irextras.flood_gate.name=Flood Gate
+tile.irextras.slope_console.name=Slope Stability Monitoring Console
+tile.irextras.wind_park_desk.name=Wind Turbine Park Control Room
+tile.irextras.noise_station.name=Noise and Vibration Monitoring Station
+tile.irextras.water_plant_desk.name=Water Treatment Plant Desk
+
+# batch 7 I #53 #58 #64 #66 #67 #69: AGV dispatcher, DG panel, station HVAC, fare console, energy desk, accessibility panel
+tile.irextras.agv_dispatcher.name=AGV Dispatcher
+tile.irextras.dg_panel.name=Dangerous Goods Monitoring Panel
+tile.irextras.station_hvac.name=Station HVAC Control Cabinet
+tile.irextras.fare_console.name=Fare Inspection Gate Console
+tile.irextras.energy_desk.name=Station Energy Management Desk
+tile.irextras.access_test_panel.name=Station Accessibility Test Panel
+entity.irextras.agv.name=Automated Guided Vehicle
+
+# batch 8 D #14-16: battery cell factory, semiconductor fab, textile mill
+tile.irextras.cell_electrode_line.name=Battery Cell Factory - Electrode Line
+tile.irextras.formation_rack.name=Battery Formation Charging Rack
+tile.irextras.fab_cleanroom.name=Semiconductor Fab Cleanroom Bay
+tile.irextras.wafer_prober.name=Wafer Prober + Packaging Cell
+tile.irextras.textile_mill.name=Textile Mill (Spinning + Weaving)
+tile.irextras.dye_vat.name=Dye Vat + Finishing
+item.irextras.tech8_material.name=High-Tech Factory Material
+
+# batch 8 F #21-24: quality lab, MES / OEE dashboard, food bottling line, factory fire + gas safety
+tile.irextras.quality_lab.name=Quality Control Lab
+tile.irextras.mes_dashboard.name=MES / OEE Dashboard
+tile.irextras.bottling_line.name=Food Bottling Line
+tile.irextras.fg_panel.name=Factory Fire + Gas Safety Panel
+tile.irextras.fg_detector.name=Factory F+G Detector (flame / heat / gas)
+item.irextras.qm8_drink.water.name=Pride Spring Water
+item.irextras.qm8_drink.water.case.name=Pride Spring Water (case of 6)
+item.irextras.qm8_drink.lemonade.name=Pride Lemonade
+item.irextras.qm8_drink.lemonade.case.name=Pride Lemonade (case of 6)
+item.irextras.qm8_drink.cola.name=Pride Cola
+item.irextras.qm8_drink.cola.case.name=Pride Cola (case of 6)
+item.irextras.qm8_drink.apple_juice.name=Pride Apple Juice
+item.irextras.qm8_drink.apple_juice.case.name=Pride Apple Juice (case of 6)
+item.irextras.qm8_drink.melon_soda.name=Pride Melon Soda
+item.irextras.qm8_drink.melon_soda.case.name=Pride Melon Soda (case of 6)
+
+# batch 8 E #17-20: overhead crane, AS/RS, factory AGVs, paint shop
+tile.irextras.bridge_crane.name=Overhead Bridge Crane
+item.irextras.crane_remote.name=Crane Radio Remote (Belly Box)
+tile.irextras.asrs_controller.name=AS/RS Controller
+tile.irextras.asrs_bay.name=AS/RS High-Bay Rack Module
+tile.irextras.asrs_io.name=AS/RS P&D Conveyor Station
+tile.irextras.factory_agv_desk.name=Factory AGV Fleet Desk
+entity.irextras.factory_agv.name=Factory Tote AGV
+tile.irextras.paint_booth.name=Paint Booth
+tile.irextras.curing_oven.name=Paint Curing Oven
+
+# batch 8 C #9-13: glass float line, cement kiln, chemical reactor + column, paper mill, plastics moulding shop
+tile.irextras.glass_float_line.name=Glass Float Line
+tile.irextras.cement_kiln.name=Cement Kiln (Preheater, Rotary Kiln, Cooler, Mill)
+tile.irextras.chem_reactor.name=Chemical Reactor + Distillation Column
+tile.irextras.paper_mill.name=Paper Mill
+tile.irextras.plastic_moulding.name=Plastics Moulding Shop (Injection + Pipe Extrusion)
+item.irextras.proc8_float_glass.name=Float Glass Sheet
+item.irextras.proc8_clinker.name=Cement Clinker
+item.irextras.proc8_portland_cement.name=Portland Cement (bag)
+item.irextras.proc8_paper_roll.name=Paper Roll
+item.irextras.proc8_plastic_pellets.name=Plastic Pellets
+item.irextras.proc8_plastic_housing.name=Moulded Plastic Housing
+item.irextras.proc8_plastic_gear.name=Moulded Plastic Gear
+item.irextras.proc8_plastic_pipe.name=Plastic Pipe (6 m)
+fluid.pi_naphtha=Naphtha
+fluid.pi_glycerol=Glycerol
+
+# batch 8 B #5-8 metal shaping: cold rolling + galvanizing line, foundry, forge shop, CNC machining center
+tile.irextras.cold_galv_line.name=Cold Rolling + Galvanizing Line
+tile.irextras.foundry.name=Railway Foundry
+tile.irextras.forge_press.name=Forge Shop (5000 t Press + Drop Hammer)
+tile.irextras.cnc_center.name=CNC Turn-Mill Machining Center
+item.irextras.shape8.name=Metal Shaping Product
+
+# batch 8 A #1-4 steelworks: BOF, ladle furnace, ladle crane, continuous caster, hot strip mill
+tile.irextras.bof.name=Basic Oxygen Furnace
+tile.irextras.ladle_furnace.name=Ladle Furnace
+tile.irextras.ladle_crane.name=220 t Ladle Crane
+tile.irextras.continuous_caster.name=Continuous Caster
+tile.irextras.hot_strip_mill.name=Hot Strip Mill
+item.irextras.steel_ladle.name=Steel Ladle
+item.irextras.steel_mat.name=Steel Material
+
+# batch 9 #11: process-control panels for Immersive Railroading's own multiblocks
+tile.irextras.irmb_hammer_panel.name=Steam Hammer Control Panel (IR)
+tile.irextras.irmb_plate_panel.name=Plate Mill Control Panel (IR)
+tile.irextras.irmb_rail_panel.name=Rail Mill Control Panel (IR)
+tile.irextras.irmb_casting_panel.name=Casting Basin Control Panel (IR)
+tile.irextras.irmb_boiler_panel.name=Boiler Rolls Control Panel (IR)
+
+# batch 9 #6-7 rolling stock works: boiler shop, carbody welding hall
+tile.irextras.boiler_shop.name=Boiler Shop
+tile.irextras.carbody_hall.name=Carbody Welding Hall
+item.irextras.body9.name=Rolling Stock Body Product
+
+# batch 9 track works: rail rolling mill, concrete sleeper plant, turnout shop
+tile.irextras.rail_mill.name=Rail Rolling Mill
+tile.irextras.sleeper_plant.name=Concrete Sleeper Plant
+tile.irextras.turnout_shop.name=Turnout Shop (Frogs, Blades, Layout Bed)
+item.irextras.track9.name=Track Works Product
+
+# batch 9 #4-5 wheelsets + bogies: wheelset shop, bogie frame shop, bogie assembly line
+tile.irextras.wheelset_shop.name=Wheelset Shop (Boring Mill, Axle Lathe, 300 t Press, Balancer, UT)
+tile.irextras.bogie_frame_shop.name=Bogie Frame Shop (Welding Robots, Stress-Relief Furnace, CMM)
+tile.irextras.bogie_assembly.name=Bogie Assembly Line + Load Test Rig
+item.irextras.wheel9.name=Bogie Frame
+
+# batch 9 #8-9 rolling stock works: diesel engine works, traction motor works
+tile.irextras.engine_works.name=Diesel Engine Works (Assembly Line + Test Cell)
+tile.irextras.motor_works.name=Traction Motor Works (Winding, VPI, Balancing)
+item.irextras.engine9.name=Diesel Engine
+
+# batch 9 #10 final assembly hall, static test bay, test track controller
+tile.irextras.final_assembly_hall.name=Final Assembly Hall
+tile.irextras.static_test_bay.name=Static Test Bay
+tile.irextras.test_track_controller.name=Test Track Controller
+
+# batch 10 A furniture factory: sawmill, lathe + CNC, finishing line, upholstery, glass shop
+tile.irextras.pf_sawmill.name=Sawmill + Panel Saw Line
+tile.irextras.pf_lathe_cnc.name=Wood Lathe + CNC Router
+tile.irextras.pf_finish_line.name=Furniture Finishing Line
+tile.irextras.pf_upholstery.name=Upholstery + Foam Shop
+tile.irextras.pf_glass_shop.name=Glass Shop (Cut, Temper, Mirror)
+item.irextras.pf_part.name=Furniture Part
+
+# batch 10 B #6-10 furniture factory: sheet metal, stone fab, porcelain, electronics, final assembly line, order terminal
+tile.irextras.sheet_metal_shop.name=Sheet Metal Shop
+tile.irextras.stone_fab_shop.name=Stone Fabrication Shop
+tile.irextras.porcelain_works.name=Porcelain Works
+tile.irextras.appliance_electronics.name=Appliance Electronics Line
+tile.irextras.furniture_assembly_line.name=Furniture Final Assembly Line
+tile.irextras.furniture_order_terminal.name=Furniture Order Entry Terminal
+item.irextras.furn10b_part.name=Furniture Part
+
+# full-size machines (big): the invisible solid parts of a full-size machine
+tile.irextras.big_part.name=Machine (part of a full-size machine)
+tile.irextras.big_port_ctl.name=12 V Control Port
+tile.irextras.big_port_pwr.name=Power Inlet (machine mains)
+item.irextras.guide_book.name=IR Extras Engineer's Handbook
+key.irextras.guide=Engineer's Handbook (open / page of the hovered item)
+tile.irextras.us_sign_crossing.name=US Grade Crossing Sign
+tile.irextras.us_sign_authority.name=US Operating Limit Sign
+tile.irextras.us_sign_speed.name=US Speed + Slow Order Sign
+tile.irextras.us_sign_lineside.name=US Lineside Marker
+tile.irextras.us_sign_station.name=US Station Board
+tile.irextras.derail_device.name=Hand-Thrown Derail (working)
+tile.irextras.signal_radio.name=Signal Call Radio
+
+# signalling batch 3 part C (#46 #48 #49)
+tile.irextras.panel_lever.name=Control Panel Lever
+tile.irextras.panel_selector.name=Control Panel 3-Position Selector
+tile.irextras.panel_key.name=Control Panel Key Switch
+tile.irextras.panel_estop.name=Control Panel Emergency Stop
+tile.irextras.panel_knob.name=Control Panel Setpoint Knob
+tile.irextras.panel_display.name=Control Panel Digital Readout
+
+# 12-10 overhaul: logic controller + touch screen
+tile.irextras.logic_controller.name=Logic Controller (PLC)
+tile.irextras.touch_screen.name=Touch Screen
+
+# 12-11 factory systems: SCADA hub, twin wall, condition monitor, production cell, optical sorter, sprinkler, fire door
+tile.irextras.scada_hub.name=Plant SCADA Hub
+tile.irextras.twin_wall.name=Factory Digital Twin Wall
+tile.irextras.cond_monitor.name=Condition Monitoring + Auto-Lube
+tile.irextras.cell_controller.name=Production Cell Controller
+tile.irextras.optical_sorter.name=Optical Sorter
+tile.irextras.sprinkler_head.name=Sprinkler Head
+tile.irextras.fire_door.name=Fire Door
+tile.irextras.motor_generator.name=Motor-Generator (Create shaft <-> 480 V grid)
+
+# R1 signalling brain (12-12)
+tile.irextras.ctc_desk.name=CTC Dispatcher Desk
+tile.irextras.cab_code_rack.name=Cab Signal Code Rack
+
+# R3 power system (12-15)
+item.irextras.arc_flash_hood.name=Arc Flash Hood (40 cal)
+item.irextras.arc_flash_coat.name=Arc Flash Coat (40 cal)
+item.irextras.arc_flash_trousers.name=Arc Flash Trousers (40 cal)
+item.irextras.arc_flash_boots.name=Arc Flash Boots (40 cal)
+death.attack.irextras.arcflash=%1$s was caught in an arc flash
+death.attack.irextras.arcflash.player=%1$s was caught in an arc flash

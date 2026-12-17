@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CGC",
+    "RAR",
+    "PFP"
+  ],
+  "key": {
+    "C": {
+      "item": "irextras:part",
+      "data": 2
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "A": {
+      "item": "minecraft:anvil",
+      "data": 0
+    },
+    "P": {
+      "item": "irextras:part",
+      "data": 0
+    },
+    "F": {
+      "item": "irextras:part",
+      "data": 1
+    }
+  },
+  "result": {
+    "item": "irextras:irmb_hammer_panel"
+  }
+}

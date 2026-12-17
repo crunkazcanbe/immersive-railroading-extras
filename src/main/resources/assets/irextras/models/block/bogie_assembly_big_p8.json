@@ -1,0 +1,361 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/bogie_assembly_big_p1008.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_bogie_assembly_big_p8",
+"particle": "irextras:blocks/bb_bogie_assembly_big_p8"
+},
+"elements": [
+{
+"__comment": "crane bridge",
+"from": [
+14.012,
+23.412,
+7.412
+],
+"to": [
+15.988,
+24.388,
+15.388
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+0.5,
+10.0,
+1.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+0.5,
+10.0,
+1.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+11.0,
+0.5,
+15.0,
+1.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+11.0,
+0.5,
+15.0,
+1.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+0.5,
+1.5,
+4.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+0.5,
+1.5,
+4.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "crane hoist",
+"from": [
+14.402,
+21.402,
+10.002
+],
+"to": [
+15.598,
+23.398,
+11.598
+],
+"faces": {
+"north": {
+"uv": [
+4.0,
+0.5,
+4.5,
+1.5
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+4.0,
+0.5,
+4.5,
+1.5
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+5.5,
+0.5,
+6.5,
+1.5
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+5.5,
+0.5,
+6.5,
+1.5
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+7.5,
+0.5,
+8.0,
+1.5
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+7.5,
+0.5,
+8.0,
+1.5
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "hoist rope",
+"from": [
+14.882,
+15.982,
+10.682
+],
+"to": [
+15.118,
+21.418,
+10.918
+],
+"faces": {
+"north": {
+"uv": [
+2.5,
+0.5,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+2.5,
+0.5,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+2.5,
+0.5,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+2.5,
+0.5,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+0.5,
+5.5,
+1.0,
+6.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+0.5,
+5.5,
+1.0,
+6.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "hook block",
+"from": [
+14.392,
+15.392,
+10.192
+],
+"to": [
+15.608,
+16.008,
+11.408
+],
+"faces": {
+"north": {
+"uv": [
+2.0,
+5.5,
+2.5,
+6.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+2.0,
+5.5,
+2.5,
+6.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+2.0,
+5.5,
+2.5,
+6.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+2.0,
+5.5,
+2.5,
+6.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+3.5,
+5.5,
+4.0,
+6.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+3.5,
+5.5,
+4.0,
+6.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

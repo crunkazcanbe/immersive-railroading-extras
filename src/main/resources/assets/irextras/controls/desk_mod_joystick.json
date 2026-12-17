@@ -1,0 +1,170 @@
+{
+ "title": "desk_mod_joystick",
+ "surfaces": [
+  {
+   "side": "up",
+   "face": 4.0,
+   "title": "JOYSTICK",
+   "controls": [
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 14.6,
+     "v": 8.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.6,
+     "v": 8.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "bnd",
+     "t": "lamp",
+     "u": 13.0,
+     "v": 8.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "8ad4ff",
+     "label": "BOUND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 8.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BOUND"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 1.6,
+     "v": 8.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.6,
+     "v": 7.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "j1",
+     "t": "lever",
+     "u": 9.0,
+     "v": 4.4,
+     "w": 0.8,
+     "h": 2.6,
+     "col": "202020",
+     "label": "JOYSTICK"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 9.0,
+     "v": 7.2,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "JOYSTICK"
+    },
+    {
+     "id": "u1",
+     "t": "push",
+     "u": 4.0,
+     "v": 3.0,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "2050d0",
+     "label": "THUMB 1"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.0,
+     "v": 2.1,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "THUMB 1"
+    },
+    {
+     "id": "u2",
+     "t": "push",
+     "u": 4.0,
+     "v": 5.6,
+     "w": 1.0,
+     "h": 1.0,
+     "col": "e0a020",
+     "label": "THUMB 2"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 4.0,
+     "v": 4.7,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "THUMB 2"
+    },
+    {
+     "id": "l1",
+     "t": "lamp",
+     "u": 13.0,
+     "v": 3.0,
+     "w": 0.5,
+     "h": 0.5,
+     "col": "30e060",
+     "label": "BOUND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 2.4,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BOUND"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 9.9,
+   "title": "UPRIGHT",
+   "controls": [
+    {
+     "id": "d1",
+     "t": "digits",
+     "u": 8.0,
+     "v": 16.0,
+     "w": 12.0,
+     "h": 1.0,
+     "col": "e040e0",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  }
+ ]
+}

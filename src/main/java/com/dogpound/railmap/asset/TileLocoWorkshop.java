@@ -77,8 +77,14 @@ public class TileLocoWorkshop extends TileFurniture {
         return new String[]{"AS BUILT", "REBUILT - NOT ACCEPTED", "TEST RUN", "ACCEPTED", "FAILED TEST"}[Math.max(0, Math.min(4, u.rebuild))];
     }
 
+    /** full size: the shop needs its 240 V supply (compact ones never did) */
+    final com.dogpound.railmap.big.BigMains mains = new com.dogpound.railmap.big.BigMains();
+
+    @Override protected void serverTick() { if (mains.tick(this, term, wiredName(), 0)) controlsChanged(); }
+
     @Override
     protected String press(String id, EntityPlayer who) {
+        if (!id.equals("test") && !mains.ok(this)) return "§cNo mains (" + mains.what(this) + ")";
         Locomotive l = loco();
         FleetData.Unit u = unit(l);
         switch (id) {
@@ -242,7 +248,10 @@ public class TileLocoWorkshop extends TileFurniture {
         return ch;
     }
 
-    @Override public int controlValue(String id) { return term.powered() && ctl.get("lamptest") == 1 && !mechanical(id) ? Math.max(1, ctl.get(id)) : super.controlValue(id); }
+    @Override public int controlValue(String id) {
+        if (id.equals("sup")) return term.powered() && mains.ok(this) ? 1 : 0;
+        return term.powered() && ctl.get("lamptest") == 1 && !mechanical(id) ? Math.max(1, ctl.get(id)) : super.controlValue(id);
+    }
 
     private void print(Locomotive l, FleetData.Unit u) {
         List<String> o = new ArrayList<>();
@@ -264,6 +273,6 @@ public class TileLocoWorkshop extends TileFurniture {
         if (!Stores.put(storage(5), book)) world.spawnEntity(new EntityItem(world, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, book));
     }
 
-    @Override protected void writeExtra(NBTTagCompound t) { if (linked != null) t.setUniqueId("linked", linked); t.setString("last", last); }
-    @Override protected void readExtra(NBTTagCompound t) { linked = t.hasUniqueId("linked") ? t.getUniqueId("linked") : null; last = t.getString("last"); }
+    @Override protected void writeExtra(NBTTagCompound t) { if (linked != null) t.setUniqueId("linked", linked); t.setString("last", last); mains.write(t); }
+    @Override protected void readExtra(NBTTagCompound t) { linked = t.hasUniqueId("linked") ? t.getUniqueId("linked") : null; last = t.getString("last"); mains.read(t); }
 }

@@ -32,10 +32,11 @@ public class BlockWire extends Block {
     public final boolean bundled;
     private static final AxisAlignedBB THIN = new AxisAlignedBB(0, 0, 0, 1, 1 / 16.0, 1), FAT = new AxisAlignedBB(0.25, 0, 0.25, 0.75, 3 / 16.0, 0.75);
 
-    public BlockWire(boolean bundled) {
+    public BlockWire(boolean bundled) { this(bundled, bundled ? "bundled_cable" : "instrument_wire"); }
+
+    protected BlockWire(boolean bundled, String id) {
         super(Material.CIRCUITS);
         this.bundled = bundled;
-        String id = bundled ? "bundled_cable" : "instrument_wire";
         setRegistryName(RailMap.MODID, id);
         setTranslationKey(RailMap.MODID + "." + id);
         if (bundled) setCreativeTab(RailMapTab.INSTANCE);

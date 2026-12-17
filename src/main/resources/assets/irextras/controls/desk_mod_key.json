@@ -1,0 +1,136 @@
+{
+ "title": "desk_mod_key",
+ "surfaces": [
+  {
+   "side": "up",
+   "face": 4.0,
+   "title": "KEY SWITCH",
+   "controls": [
+    {
+     "id": "pwr",
+     "t": "lamp",
+     "u": 14.6,
+     "v": 8.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "30e060",
+     "label": "12V"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 14.6,
+     "v": 8.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "12V"
+    },
+    {
+     "id": "bnd",
+     "t": "lamp",
+     "u": 13.0,
+     "v": 8.6,
+     "w": 0.45,
+     "h": 0.45,
+     "col": "8ad4ff",
+     "label": "BOUND"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 13.0,
+     "v": 8.025,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "BOUND"
+    },
+    {
+     "id": "test",
+     "t": "push",
+     "u": 1.6,
+     "v": 8.6,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "e0e0e0",
+     "label": "TEST"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 1.6,
+     "v": 7.85,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "TEST"
+    },
+    {
+     "id": "k_1",
+     "t": "key",
+     "u": 8.0,
+     "v": 4.0,
+     "w": 2.0,
+     "h": 2.0,
+     "col": "c0a040",
+     "label": "KEY",
+     "pos": [
+      "OFF",
+      "ON",
+      "POS 3",
+      "POS 4"
+     ]
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 8.0,
+     "v": 2.6,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "KEY"
+    },
+    {
+     "id": "en",
+     "t": "lamp",
+     "u": 3.4,
+     "v": 4.0,
+     "w": 0.7,
+     "h": 0.7,
+     "col": "ffb020",
+     "label": "ENABLED"
+    },
+    {
+     "id": "",
+     "t": "label",
+     "u": 3.4,
+     "v": 3.3,
+     "w": 0,
+     "h": 0,
+     "col": "e8e8e8",
+     "label": "ENABLED"
+    }
+   ]
+  },
+  {
+   "side": "north",
+   "face": 9.9,
+   "title": "UPRIGHT",
+   "controls": [
+    {
+     "id": "d1",
+     "t": "digits",
+     "u": 8.0,
+     "v": 16.0,
+     "w": 12.0,
+     "h": 1.0,
+     "col": "ffb020",
+     "label": "",
+     "fmt": "%s"
+    }
+   ]
+  }
+ ]
+}

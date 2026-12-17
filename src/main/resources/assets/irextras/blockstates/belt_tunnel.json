@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=z": {
+   "model": "irextras:belt_tunnel"
+  },
+  "axis=x": {
+   "model": "irextras:belt_tunnel",
+   "y": 90
+  }
+ }
+}

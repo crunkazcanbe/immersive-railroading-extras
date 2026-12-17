@@ -1,0 +1,292 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/porcelain_works_big_p1007.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_porcelain_works_big_p7",
+"particle": "irextras:blocks/bb_porcelain_works_big_p7"
+},
+"elements": [
+{
+"__comment": "cooled kiln car",
+"from": [
+26.612,
+0.812,
+12.212
+],
+"to": [
+31.388,
+1.988,
+14.788
+],
+"faces": {
+"north": {
+"uv": [
+9.0,
+6.0,
+14.0,
+7.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+9.0,
+6.0,
+14.0,
+7.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+1.0,
+10.0,
+4.0,
+11.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+1.0,
+10.0,
+4.0,
+11.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+6.0,
+4.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+6.0,
+4.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "fired toilet",
+"from": [
+26.997,
+1.997,
+12.597
+],
+"to": [
+29.003,
+4.203,
+14.403
+],
+"faces": {
+"north": {
+"uv": [
+8.0,
+1.0,
+10.0,
+3.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+8.0,
+1.0,
+10.0,
+3.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+12.0,
+1.0,
+14.0,
+3.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+12.0,
+1.0,
+14.0,
+3.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+6.0,
+3.0,
+8.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+6.0,
+3.0,
+8.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "fired sink",
+"from": [
+29.382,
+1.982,
+12.582
+],
+"to": [
+31.018,
+3.018,
+14.418
+],
+"faces": {
+"north": {
+"uv": [
+6.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+6.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+6.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+6.0,
+10.0,
+8.0,
+11.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+5.0,
+6.0,
+7.0,
+8.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+5.0,
+6.0,
+7.0,
+8.0
+],
+"texture": "#0"
+}
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

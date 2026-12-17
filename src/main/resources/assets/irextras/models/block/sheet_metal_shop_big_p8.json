@@ -1,0 +1,232 @@
+{
+"credit": "IR Extras - built with bbkit, open blockbench/models/sheet_metal_shop_big_p1020.bbmodel in Blockbench",
+"ambientocclusion": false,
+"textures": {
+"0": "irextras:blocks/bb_sheet_metal_shop_big_p8",
+"particle": "irextras:blocks/bb_sheet_metal_shop_big_p8"
+},
+"elements": [
+{
+"__comment": "molten zinc",
+"from": [
+-8.77,
+8.562,
+10.83
+],
+"to": [
+-7.23,
+8.618,
+12.37
+],
+"faces": {
+"north": {
+"uv": [
+5.0,
+1.0,
+7.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+5.0,
+1.0,
+7.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+5.0,
+1.0,
+7.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+5.0,
+1.0,
+7.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+3.0,
+3.0
+],
+"texture": "#0"
+}
+}
+},
+{
+"__comment": "molten zinc",
+"from": [
+-8.8,
+8.532,
+10.8
+],
+"to": [
+-7.2,
+8.648,
+12.4
+],
+"faces": {
+"north": {
+"uv": [
+5.0,
+1.0,
+7.0,
+2.0
+],
+"texture": "#0"
+},
+"south": {
+"uv": [
+5.0,
+1.0,
+7.0,
+2.0
+],
+"texture": "#0"
+},
+"east": {
+"uv": [
+5.0,
+1.0,
+7.0,
+2.0
+],
+"texture": "#0"
+},
+"west": {
+"uv": [
+5.0,
+1.0,
+7.0,
+2.0
+],
+"texture": "#0"
+},
+"up": {
+"uv": [
+1.0,
+1.0,
+3.0,
+3.0
+],
+"texture": "#0"
+},
+"down": {
+"uv": [
+1.0,
+1.0,
+3.0,
+3.0
+],
+"texture": "#0"
+}
+},
+"rotation": {
+"origin": [
+-8.0,
+8.59,
+11.6
+],
+"axis": "y",
+"angle": 45
+}
+}
+],
+"display": {
+"gui": {
+"rotation": [
+30,
+225,
+0
+],
+"scale": [
+0.625,
+0.625,
+0.625
+]
+},
+"ground": {
+"translation": [
+0,
+3,
+0
+],
+"scale": [
+0.25,
+0.25,
+0.25
+]
+},
+"fixed": {
+"scale": [
+0.5,
+0.5,
+0.5
+]
+},
+"thirdperson_righthand": {
+"rotation": [
+75,
+45,
+0
+],
+"translation": [
+0,
+2.5,
+0
+],
+"scale": [
+0.375,
+0.375,
+0.375
+]
+},
+"firstperson_righthand": {
+"rotation": [
+0,
+45,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+},
+"firstperson_lefthand": {
+"rotation": [
+0,
+225,
+0
+],
+"scale": [
+0.4,
+0.4,
+0.4
+]
+}
+},
+"_zf": true
+}

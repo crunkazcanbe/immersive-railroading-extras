@@ -6,9 +6,9 @@ runs driverless trains, real signalling and interlocking, stations full of passe
 grid where voltage, current, cable size and short circuits really matter. Almost every machine has a detailed model
 whose buttons, levers, lamps, keys and gauges actually work.
 
-> **Beta / development version (0.7.0-beta).** A huge release with hundreds of new blocks. Most machines pass their
-> in-game self-tests and were tried on test rigs, but have not had long survival play yet, and some models and textures
-> are still being polished. **Back up your world first.** Bug reports, crash logs and screenshots are very welcome:
+> **PREVIEW: Beta / development version (0.8.0-beta).** A very large release (see *What's new in 0.8.0* below). Most
+> machines pass their in-game self-tests and were tried on test rigs, but have not had long survival play yet, and some
+> models and textures are still being polished. **Back up your world first.** Bug reports, crash logs and screenshots are very welcome:
 > please [open an issue](https://github.com/crunkazcanbe/immersive-railroading-extras/issues).
 
 ![A line-up of new machines: track laying machine, tunnel boring machine, locomotive works and more](docs/images/batch6-lineup.png)
@@ -24,13 +24,40 @@ whose buttons, levers, lamps, keys and gauges actually work.
 | ![OHLE fault locator](docs/images/ohle-fault-locator.jpg) | ![Machine cabinet with its doors open](docs/images/cabinet-open-doors.jpg) | ![Control panels](images/panels.png) |
 | OHLE fault locator | Cabinet doors open onto working internals | Real control panels |
 
+## What's new in 0.8.0
+
+- **Logic Controller and Touch Screens.** Program a PLC with a drag-and-connect node editor (37 node types), build your own
+  touch screens (up to 4x3 blocks) and bind panel parts (levers, key switches, E-stops, knobs, readouts) to channels and variables.
+- **Machines rebuilt.** All 88 full-size machines have a dedicated Power Inlet and 12 V Control Port, part breakdowns with hand
+  repair, and Minecraft-style models; 90 more factory machines (steel, glass, cement, battery, textile, furniture ...).
+- **Cables.** Real 3D cables, glands and ports, 16-colour looms, Trunk Cable and Breakout Box, power through Wire Chase walls.
+- **Engineer's Handbook.** In-game guide book (key G) with 226 entries, a 3D layer viewer and a build hologram.
+- **Signalling, electrification and power.** Overlap and flank locking, ARS, CTC desk, cab signals with ATC; visible
+  pantographs, traction substation, regeneration; island frequency, power stations, HVDC, line protection, arc flash, black start.
+- **Operations.** Timetabled driverless trains, automatic work orders with maintenance crews, real lightning and surge arresters.
+- **Factory systems.** Plant SCADA hub, digital twin wall, condition monitoring, production cells, optical sorter, fire protection.
+- **Signs and devices.** American sign posts (about 80 faces), derail, signal-call radio, hot-box detector.
+- **Compatibility.** Traincraft and Create trains work with IR Extras signals and crossings; Create Motor-Generator.
+
+Full notes: [CHANGELOG.md](CHANGELOG.md).
+
+### Screenshots (0.8.0)
+
+| | |
+|:-:|:-:|
+| ![Logic Controller node editor](docs/images/logic_controller_editor.png) | ![Touch Screen layout editor](docs/images/touch_screen_layout_editor.png) |
+| Logic Controller: program a plant by drag and connect | Touch Screen layout editor |
+| ![SCADA black start page](docs/images/scada_black_start_page.png) | ![Engineer's Handbook voltage ladder](docs/images/handbook_voltage_ladder.png) |
+| SCADA black-start checklist after a blackout | Engineer's Handbook |
+
 ## What's in it
 
-About 460 blocks, 40 items and 80+ systems. Below are the headline groups; **the complete plain-language list is in
+About 600 blocks, 45 items and 90+ systems. Below are the headline groups; **the complete plain-language list is in
 [docs/FEATURES.md](docs/FEATURES.md).**
 
+- **Logic Controller, touch screens and panels.** Node-graph PLC, custom touch screens, lever / key / knob / E-stop panel parts.
 - **Control center and driverless trains.** A 3x2 Control Center Console with a live map screen and a desk of working
-  buttons, a 30-tab Control Center, driverless lines, shuttles and on-call trains, timetables, OpenTTD-style orders,
+  buttons, a 30-tab Control Center, driverless lines, shuttles and on-call trains, timetables (booked departures, lateness regulation), OpenTTD-style orders,
   disruption recovery, and **moving-block signalling (CBTC)** with a driver cab display.
 - **Signals.** American color light, searchlight, PRR position light, B&O color position light, dwarf and semaphore
   signals, signal bridges, track circuits, axle counters, balises, trip cocks, CTC / NX route setting, interlocking, a
@@ -43,10 +70,10 @@ About 460 blocks, 40 items and 80+ systems. Below are the headline groups; **the
   transformers, rectifiers, inverters, breakers with kA ratings, generators that synchronise, motors that drive any mod's
   machines, overhead line, third rail, regenerative braking. Almost every machine needs **12 V control power** through
   Instrument Wire, and big ones also need real mains.
-- **Factory** (formerly the separate *Pride Industry* mod, now merged in): walk-in multiblock plants for ore
-  processing, steel, rail and sleeper mills, conveyors, pipes and assembly lines, driven by electric motors.
+- **Factory** (formerly a separate mod, now merged in): walk-in multiblock plants for ore
+  processing, steel, rail and sleeper mills, glass, cement, furniture, conveyors, pipes and assembly lines, driven by electric motors.
 - **CCTV.** 9 camera types with live feeds, monitors that merge into video walls, NVR recording and playback, a CCTV desk.
-- **Pride OS desks.** 26 desk computers with notepad, calculator, paint, games, railway status, a terminal and music.
+- **Desk computers.** 26 desk computers with notepad, calculator, paint, games, railway status, a terminal and music.
 - **Furniture and storage.** Working drawers, filing cabinets, cupboards and display shelves that show what's on them.
 - **Depots and maintenance.** Wear on wheels, brakes and engines, maintenance depot, inspection, spares, washout plant,
   rail grinder and welder.
@@ -59,7 +86,7 @@ About 460 blocks, 40 items and 80+ systems. Below are the headline groups; **the
 - **Model railway** table with its own control desk, and a **cinematic camera** / director desk.
 - **Batch 6 (new in 0.7.0):**
   - *Building machines:* track laying machine, tunnel boring machine, ballast tamper, locomotive works, hi-rail truck.
-  - *Travel:* Pride Card with card readers and top-up, a phone app, left-luggage lockers, baggage check-in and
+  - *Travel:* travel card with card readers and top-up, a phone app, left-luggage lockers, baggage check-in and
     carousel, park and ride.
   - *Station life:* bus station, taxis, hotel, pub with kitchen, boarding lift and gap filler.
   - *New railways:* rack railway, train ferry, motorail, garden railway, avalanche galleries.
@@ -76,14 +103,14 @@ About 460 blocks, 40 items and 80+ systems. Below are the headline groups; **the
   Immersive Railroading those features are designed to switch themselves off with a log warning instead of crashing,
   but that combination has had less testing.
 - Optional: Land of Signals, Dynmap, OpenComputers 1.8.9, Project Red (bundled cables), Immersive Vehicles (motorail),
-  Traincraft.
+  Traincraft, Create (Legacy+; trains and Motor-Generator).
 
 ## Install
 
 1. Install Forge 1.12.2 (or Cleanroom), Immersive Railroading and UniversalModCore.
 2. Download `immersive-railroading-extras-<version>.jar` from the
    [Releases](https://github.com/crunkazcanbe/immersive-railroading-extras/releases) page and put it in `mods/`.
-3. If you used the old *Pride Industry* mod, remove its jar: its blocks and items are remapped into IR Extras automatically.
+3. If you used the old separate factory mod, remove its jar: its blocks and items are remapped into IR Extras automatically.
 
 ## How to start
 
@@ -141,7 +168,7 @@ their authors and are not included.
 
 Made by crunkazcanbe.
 
-Made with [Claude Code](https://claude.com/claude-code) and [Blockbench](https://www.blockbench.net).
+- Made with AI (Claude Opus 5.5), directed by Josie. Built with Claude Code and Blockbench.
 
 ## Compile-only jars
 

@@ -57,7 +57,17 @@ public class TileWaterColumn extends com.dogpound.railmap.depot.DepotTile {
         double rain = b.getRainfall(), temp = b.getDefaultTemperature();
         return (int) Math.max(40, Math.min(450, 60 + 330 * (1 - rain) * (temp > 1.5 ? 1.2 : temp < 0.3 ? 0.6 : 1)));
     }
-    int ppm() { return treating() ? Math.min(rawPpm(), 35) : rawPpm(); }
+    int ppm() { int base = mainsUntil > world.getTotalWorldTime() ? Math.min(rawPpm(), mainsPpm) : rawPpm(); return treating() ? Math.min(base, 35) : base; }
+
+    // batch 7 J #99: the water treatment plant's main fills the tank with treated (softened) water
+    private int mainsPpm = 999;
+    private long mainsUntil;
+    /** treated water from the main: litres offered at a hardness (ppm); returns litres taken */
+    public int fromMains(int litres, int ppm) {
+        int got = tank.fill(new FluidStack(FluidRegistry.WATER, litres), true);
+        if (got > 0) { mainsPpm = ppm; mainsUntil = world.getTotalWorldTime() + 24000; }
+        return got;
+    }
 
     FreightTank stock() { return Stock.nearest(world, pos, 5, FreightTank.class, s -> Stock.steamStock(s) || s.theTank.allows(cam72cam.mod.fluid.Fluid.WATER)); }
 

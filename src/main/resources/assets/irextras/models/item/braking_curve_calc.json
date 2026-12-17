@@ -1,0 +1,4 @@
+{
+ "parent": "irextras:block/braking_curve_calc",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -1.875, 0], "scale": [0.469, 0.469, 0.469]}}
+}

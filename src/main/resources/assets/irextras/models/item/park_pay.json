@@ -1,3 +1,4 @@
 {
- "parent": "irextras:block/park_pay"
+ "parent": "irextras:block/park_pay",
+  "display": {"gui": {"rotation": [30, 225, 0], "translation": [0.25, -3, 0], "scale": [0.4, 0.4, 0.4]}}
 }

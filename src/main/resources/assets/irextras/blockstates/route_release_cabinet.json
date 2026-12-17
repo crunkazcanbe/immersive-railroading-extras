@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "irextras:route_release_cabinet"
+  },
+  "facing=east": {
+   "model": "irextras:route_release_cabinet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "irextras:route_release_cabinet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "irextras:route_release_cabinet",
+   "y": 270
+  }
+ }
+}
